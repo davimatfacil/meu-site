@@ -1,7 +1,7 @@
 ---
 title: "Jogos"
 subtitle: "Jogos educativos gratuitos, criados para aprender brincando"
-description: "Jogos educativos gratuitos de Davi Rocha: Trilha de Abraão, Arca da Tabuada, A Arca de Noé, Divisão, Balança do Peso Justo e Batalha de Funções. Abrem direto no navegador."
+description: "Jogos educativos gratuitos de Davi Rocha: Trilha de Abraão, Arca da Tabuada, Conquista da Grade, A Arca de Noé, Divisão, Balança do Peso Justo e Batalha de Funções. Abrem direto no navegador."
 image: img/trilha-de-abraao.png
 toc: false
 ---
@@ -34,6 +34,20 @@ Jogo de trilha sobre **Gênesis 12–50**. Os jogadores partem de Ur dos Caldeus
 Para o adulto e a criança jogarem juntos. A criança resolve problemas da **tabuada do 2 ao 10** em histórias sobre Noé, e o adulto lê a cena e faz perguntas de conversa. A cada acerto, um animal entra na arca. No final, a família pega a Bíblia para encontrar um versículo.
 
 [▶ Jogar](https://davimatfacil.github.io/arca-da-tabuada/){.btn .btn-success target="_blank"}
+:::
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6}
+::: {.card .h-100 .shadow-sm}
+::: {.card-body}
+#### 🏁 Conquista da Grade
+
+[Matemática]{.badge .text-bg-success} [Porcentagem]{.badge .text-bg-secondary} [Com um adulto]{.badge .text-bg-secondary}
+
+Para a criança entender que **porcentagem é uma parte de 100**: numa grade 10×10, 1 quadradinho vale 1%. Ela pinta e confere os palpites nas *Missões* (50%, 25%, 10% e outros valores), joga cartas para completar exatamente 100% e responder "quanto falta?" na *Conquista*, e no *Mercadinho* usa a porcentagem como desconto em reais. O jogo traz um guia para o adulto conduzir a conversa, e dá para personalizar os nomes pelo link.
+
+[▶ Jogar](https://davimatfacil.github.io/conquista-da-grade/){.btn .btn-success target="_blank"}
 :::
 :::
 :::
