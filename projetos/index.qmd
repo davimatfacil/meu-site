@@ -180,6 +180,24 @@ Análise estatística completa aplicando parallel slopes regression para modelar
 [Ver Análise Completa →](regressao-parallel-slopes.html){.btn .btn-info}
 :::
 
+::: {.g-col-12 .g-col-md-6}
+### Paradoxo de Simpson
+**Quando o total conta a história errada**
+
+Por que um hospital (ou tratamento) pode ser melhor em cada grupo de pacientes e, mesmo assim, parecer pior no total. Exemplo feito à mão com os dados clássicos dos cálculos renais, simulação em R com o efeito verdadeiro conhecido e lições para indicadores hospitalares.
+
+**Técnicas aplicadas:**
+- Confundimento e DAG
+- Padronização (ajuste direto)
+- Regressão logística bruta vs ajustada
+- Simulação com efeito conhecido
+- Checagem de vazamento de dados
+
+**Tecnologias:** R, ggplot2
+
+[Ver Análise Completa →](paradoxo-de-simpson.html){.btn .btn-info}
+:::
+
 :::
 
 
