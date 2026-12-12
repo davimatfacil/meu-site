@@ -1,8 +1,8 @@
 ---
 title: "Regressão de Inclinações Paralelas"
-subtitle: "Predição de Pressão Arterial por Idade e Gênero"
+subtitle: "Um exemplo didático com pressão arterial, idade e gênero"
 author: "Davi Rocha"
-date: today
+date: "2026-06-23"
 lang: pt
 format:
   html:
@@ -19,9 +19,11 @@ format:
 ---
 
 ::: {.callout-warning}
-## ⚠️ IMPORTANTE: Dados Simulados
+## ⚠️ IMPORTANTE: Post didático com dados fictícios
 
-Este projeto utiliza **dados fictícios** criados exclusivamente para fins educacionais e demonstração de técnicas estatísticas. As conclusões **NÃO devem ser aplicadas** em contextos clínicos reais sem validação adequada em dados autênticos.
+Este é um **post didático**: o objetivo é só ensinar como funciona a **regressão de inclinações paralelas** (e, no próximo passo, o modelo com interação). Os 30 pacientes são **fictícios**, digitados para o exemplo. O modelo **não foi testado em dados reais** e **não deve ser usado** em contextos clínicos. Os números servem para acompanhar as contas, não para tirar conclusões sobre pressão arterial.
+
+Ao longo do post você vê **para que o método serve** (comparar grupos na mesma idade, separando o efeito do grupo do efeito de uma variável contínua) e **onde ele tem limites** (ele supõe que as retas dos grupos são paralelas, e essa suposição precisa ser testada).
 :::
 
 # Introdução {#sec-intro}
@@ -34,11 +36,11 @@ O envelhecimento está associado ao aumento da rigidez arterial, o que eleva a P
 
 ## Objetivos
 
-Este projeto visa:
+Este projeto didático visa:
 
 1. Modelar a relação linear entre idade e pressão arterial sistólica
 2. Comparar o impacto do gênero na linha de base da pressão arterial (intercepto)
-3. Fornecer uma ferramenta de predição baseada em **regressão de inclinações paralelas** (*parallel slopes*)
+3. Mostrar como montar um modelo de predição baseado em **regressão de inclinações paralelas** (*parallel slopes*)
 4. Avaliar a performance preditiva utilizando métricas robustas
 
 ---
@@ -109,7 +111,7 @@ knitr::kable(stats_desc, digits = 2, caption = "Estatísticas descritivas por g�
 
 Ambos os grupos têm **desvio padrão idêntico** (12.4 mmHg), indicando mesma variabilidade absoluta. Porém, o **coeficiente de variação** revela que o sexo feminino apresenta maior variabilidade **relativa** (9.7% vs 9.1%), significando que o sexo feminino tem pressão um pouco menos consistente (diferença de 6.6%).
 
-A amplitude similar (38 vs 40 mmHg) confirma que os dados têm variação semelhante. A variabilidade moderada (~9% CV) em ambos os grupos sugere que idade e gênero podem ser bons preditores, pois os dados não apresentam dispersão excessiva.
+A amplitude similar (38 vs 40 mmHg) confirma que os dados têm variação semelhante. A dispersão de cada grupo, sozinha, não diz se idade e gênero são bons preditores: isso só aparece quando ajustamos os modelos, logo abaixo.
 :::
 
 ## Visualização Exploratória
@@ -247,7 +249,7 @@ ggplot(blood_pressure, aes(x = age, y = systolic_bp, color = gender)) +
 - **Intercepto Homens:** 96.1 mmHg
 - **Diferença entre gêneros:** 96.1 - 86.3 = **9.8 mmHg**
 
-**Conclusão:** Homens apresentam pressão arterial aproximadamente **10 mmHg superior** às mulheres em qualquer idade. Apesar dessa diferença basal, o **efeito do envelhecimento é idêntico** em ambos os grupos: a cada ano de vida, a pressão aumenta 0.831 mmHg.
+**Conclusão:** Nestes dados fictícios, o modelo estima que homens têm pressão arterial cerca de **10 mmHg superior** à das mulheres de mesma idade. A **mesma inclinação** para os dois grupos (0.831 mmHg por ano) é uma **suposição do modelo**, não um achado: ela precisa ser testada, por exemplo com um termo de interação idade × gênero.
 :::
 
 ## Comparação de Performance dos Modelos
@@ -336,14 +338,14 @@ knitr::kable(pacientes_exemplo, digits = 1, caption = "Predições para casos es
 ::: {.callout-note}
 ## Observação Clínica
 
-O modelo prevê que pacientes acima de 60 anos, especialmente homens, têm alta probabilidade de apresentar pressão arterial na faixa de hipertensão (≥140 mmHg), necessitando acompanhamento médico regular.
+Nestes dados fictícios, a PAS **média** prevista passa de 140 mmHg por volta dos 53 anos nos homens e dos 65 anos nas mulheres. O modelo estima médias, não a probabilidade de cada paciente ter hipertensão, e não foi testado em dados reais. Por isso essas predições servem para ilustrar o método, não para orientar conduta clínica.
 :::
 
-## Ferramenta de Triagem
+## Grade de Predições
 
-Criamos um grid de predições para auxiliar na triagem em diferentes idades:
+Criamos um grid de predições para visualizar o que o modelo prevê em diferentes idades:
 
-```{r prediction-grid, fig.width=10, fig.height=6, fig.cap="Ferramenta de triagem visual para idades 25-75 anos"}
+```{r prediction-grid, fig.width=10, fig.height=6, fig.cap="Grade de predições do modelo para idades 25-75 anos"}
 # Grid de predições
 prediction_grid <- expand_grid(
   age = seq(25, 75, by = 5),
@@ -388,7 +390,7 @@ ggplot(blood_pressure, aes(x = age, y = systolic_bp, color = gender)) +
   ) +
   scale_x_continuous(breaks = seq(25, 75, 10)) +
   labs(
-    title = "Ferramenta de Triagem de Pressão Arterial",
+    title = "Predições do Modelo de Pressão Arterial (dados fictícios)",
     subtitle = "Quadrados: predições do modelo | Linha vermelha: limite de hipertensão (140 mmHg)",
     x = "Idade (anos)",
     y = "Pressão Arterial Sistólica (mmHg)",
@@ -423,7 +425,7 @@ ggplot(blood_pressure_residuals, aes(x = fitted, y = residuals)) +
   geom_smooth(method = "loess", se = FALSE, color = "blue", linewidth = 0.8) +
   labs(
     title = "Análise de Resíduos",
-    subtitle = "Distribuição aleatória confirma adequação do modelo linear",
+    subtitle = "A linha azul ajuda a ver padrões: curvatura indica algo que o modelo não capturou",
     x = "Valores Ajustados (mmHg)",
     y = "Resíduos (mmHg)"
   ) +
@@ -439,11 +441,11 @@ O gráfico de resíduos sugere que o modelo linear captura a maior parte da vari
 
 2. **Homocedasticidade satisfatória:** A dispersão vertical dos resíduos mantém-se razoavelmente constante ao longo do eixo dos valores ajustados. Não há um padrão de "funil" evidente, o que valida a suposição de variância homogênea para fins práticos.
 
-3. **Magnitude clinicamente aceitável:** Apesar do desvio estrutural mencionado no item 1, a magnitude dos erros permanece clinicamente baixa. Com resíduos contidos em ±3 mmHg e um erro padrão residual (RSE) de 1.25 mmHg (< 2% da média de ~132 mmHg), o modelo possui alta precisão preditiva adequada para triagem clínica.
+3. **Magnitude dos erros:** Os resíduos ficam dentro de ±3 mmHg e o erro padrão residual (RSE) é de 1.25 mmHg (< 2% da média de ~132 mmHg). Esse erro tão pequeno vem de dados fictícios digitados quase em linha reta e medidos nos mesmos dados do ajuste; em dados clínicos reais, a variação entre pacientes e entre medidas seria bem maior.
 
 4. **Pontos de atenção:** Observam-se dois casos com resíduos mais elevados (> 2 e < -2 mmHg). Embora não invalidem o modelo, esses casos representam potenciais pontos de influência ou variações biológicas atípicas que merecem investigação adicional em estudos futuros.
 
-**Conclusão:** O modelo de inclinações paralelas é **funcionalmente adequado e robusto** para uso em triagem clínica, embora a relação exata entre idade e pressão arterial possa apresentar uma complexidade adicional (aceleração não-linear com a idade) que uma função linear simples não descreve integralmente. Para aplicações de alta precisão, modelos não-lineares (ex: splines ou polinômios) poderiam capturar melhor essa curvatura.
+**Conclusão:** Nestes dados fictícios, o modelo de inclinações paralelas descreve bem a tendência geral, mas a curvatura dos resíduos mostra que a relação entre idade e pressão pode não ser linear. Termos não-lineares (ex: idade², splines ou polinômios) poderiam capturar melhor essa curvatura. Nada aqui valida o modelo para uso clínico: para isso ele precisaria ser testado em dados reais e independentes.
 :::
 
 ## Casos com Maior Erro
@@ -470,7 +472,7 @@ casos_extremos <- blood_pressure_residuals %>%
 knitr::kable(casos_extremos, caption = "Três casos com maior erro de predição", format = "html")
 ```
 
-**Análise:** Mesmo nos casos com maior erro, os resíduos permanecem abaixo de **3 mmHg**, o que é clinicamente aceitável e não compromete a utilidade do modelo para triagem.
+**Análise:** Mesmo nos casos com maior erro, os resíduos permanecem abaixo de **3 mmHg** nestes dados fictícios. Em dados reais não se deve esperar erros tão pequenos.
 
 ---
 
@@ -478,17 +480,17 @@ knitr::kable(casos_extremos, caption = "Três casos com maior erro de predição
 
 ## Principais Achados
 
-1. **Idade como preditor dominante:** A cada ano de vida, a PAS aumenta aproximadamente **0.83 mmHg**, refletindo o processo natural de envelhecimento vascular e aumento da rigidez arterial.
+1. **Idade como preditor dominante:** Nos dados fictícios, a cada ano de vida a PAS média aumenta aproximadamente **0.83 mmHg**. Na literatura, o aumento da PAS com a idade costuma ser associado ao enrijecimento arterial, mas estes dados não permitem testar essa explicação.
 
-2. **Efeito do gênero como deslocador:** Homens apresentam pressão arterial cerca de **10 mmHg superior** às mulheres na mesma faixa etária, mesmo com taxas de envelhecimento similares (inclinações paralelas). Isso pode estar relacionado a diferenças hormonais, composição corporal e fatores fisiológicos.
+2. **Efeito do gênero como deslocador:** No modelo, homens têm pressão arterial cerca de **10 mmHg superior** às mulheres de mesma idade. As inclinações paralelas foram assumidas, não testadas; verificar essa suposição com um termo de interação é o próximo passo natural.
 
-3. **Excelente acurácia preditiva:** O modelo combinado (idade + gênero) apresenta erro médio de apenas **±1.25 mmHg**, adequado para aplicações de triagem clínica em larga escala.
+3. **Erro baixo nestes dados:** O modelo combinado (idade + gênero) apresenta erro padrão residual de **1.25 mmHg**. Esse valor foi medido nos mesmos dados fictícios usados no ajuste e não indica desempenho em pacientes reais.
 
 4. **Melhoria substancial:** Incluir gênero no modelo reduz o erro em **74.5%** comparado ao uso isolado de idade, demonstrando a importância de considerar características demográficas na predição.
 
-## Aplicações Práticas
+## Aplicações Possíveis (após validação em dados reais)
 
-O modelo desenvolvido pode ser utilizado para:
+Este modelo é didático e **não deve ser usado na prática clínica**. Um modelo desse tipo, construído e validado em dados reais e com as variáveis omitidas abaixo, poderia ajudar em:
 
 - **Identificação precoce:** Detectar pacientes em risco de desenvolver hipertensão antes que sintomas apareçam
 - **Estratificação de risco:** Priorizar grupos que necessitam rastreamento mais frequente
