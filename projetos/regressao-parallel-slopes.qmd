@@ -2,7 +2,7 @@
 title: "Regressão de Inclinações Paralelas"
 subtitle: "Um exemplo didático com pressão arterial, idade e gênero"
 author: "Davi Rocha"
-date: "2026-06-23"
+date: "2026-03-04"
 lang: pt
 format:
   html:
