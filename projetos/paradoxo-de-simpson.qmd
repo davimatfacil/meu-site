@@ -4,7 +4,6 @@ subtitle: "Confundimento explicado à mão, com simulação em R e lições para
 author: "Davi Rocha"
 date: "2026-12-14"
 lang: pt
-draft: true
 format:
   html:
     theme: cosmo

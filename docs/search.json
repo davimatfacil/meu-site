@@ -487,7 +487,7 @@
     "href": "projetos/index.html#projetos-de-data-science",
     "title": "Projetos",
     "section": "📊 Projetos de Data Science",
-    "text": "📊 Projetos de Data Science\n\n\n\n\n\n\nNota🔬 Análises Completas & Reproduzíveis\n\n\n\nProjetos de Data Science com código executável, análises detalhadas e interpretações clínicas/práticas.\n\n\n\n\nRegressão de Inclinações Paralelas\nPredição de Pressão Arterial por Idade e Gênero\nAnálise estatística completa aplicando parallel slopes regression para modelar a relação entre idade, gênero e pressão arterial. Inclui análise exploratória, comparação de modelos, validação e interpretações clínicas.\nTécnicas aplicadas: - Regressão linear múltipla - Parallel slopes regression - Análise de resíduos - Validação estatística - Visualizações com ggplot2\nTecnologias: R, tidyverse, broom, moderndive\nVer Análise Completa →"
+    "text": "📊 Projetos de Data Science\n\n\n\n\n\n\nNota🔬 Análises Completas & Reproduzíveis\n\n\n\nProjetos de Data Science com código executável, análises detalhadas e interpretações clínicas/práticas.\n\n\n\n\nRegressão de Inclinações Paralelas\nPredição de Pressão Arterial por Idade e Gênero\nAnálise estatística completa aplicando parallel slopes regression para modelar a relação entre idade, gênero e pressão arterial. Inclui análise exploratória, comparação de modelos, validação e interpretações clínicas.\nTécnicas aplicadas: - Regressão linear múltipla - Parallel slopes regression - Análise de resíduos - Validação estatística - Visualizações com ggplot2\nTecnologias: R, tidyverse, broom, moderndive\nVer Análise Completa →\n\n\nParadoxo de Simpson\nQuando o total conta a história errada\nPor que um hospital (ou tratamento) pode ser melhor em cada grupo de pacientes e, mesmo assim, parecer pior no total. Exemplo feito à mão com os dados clássicos dos cálculos renais, simulação em R com o efeito verdadeiro conhecido e lições para indicadores hospitalares.\nTécnicas aplicadas: - Confundimento e DAG - Padronização (ajuste direto) - Regressão logística bruta vs ajustada - Simulação com efeito conhecido - Checagem de vazamento de dados\nTecnologias: R, ggplot2\nVer Análise Completa →"
   },
   {
     "objectID": "projetos/index.html#estudos-análises-rpubs",
@@ -586,5 +586,47 @@
     "title": "Jogos",
     "section": "💬 Sugestões e uso em sala",
     "text": "💬 Sugestões e uso em sala\nTem uma ideia de jogo ou de pergunta, quer usar algum deles com a sua turma ou grupo, ou é professor ou desenvolvedor e quer replicar um dos jogos? Escreva para mim.\nEnviar mensagem"
+  },
+  {
+    "objectID": "projetos/paradoxo-de-simpson.html",
+    "href": "projetos/paradoxo-de-simpson.html",
+    "title": "Paradoxo de Simpson: quando o total conta a história errada",
+    "section": "",
+    "text": "Nota📌 Ciclo 01 de 12\n\n\n\nEste é o primeiro projeto do meu plano “um projeto a cada 15 dias”. Os dados usados aqui são públicos e agregados (estudo clássico dos cálculos renais) ou 100% simulados. Nenhum dado de paciente.\nRepositório completo: github.com/davimatfacil/ciclo-01-confundimento · App interativo"
+  },
+  {
+    "objectID": "projetos/paradoxo-de-simpson.html#por-que-inverte",
+    "href": "projetos/paradoxo-de-simpson.html#por-que-inverte",
+    "title": "Paradoxo de Simpson: quando o total conta a história errada",
+    "section": "3.1 Por que inverte?",
+    "text": "3.1 Por que inverte?\nOlhe quem recebeu cada tratamento:\n\nTratamento A: 263 de 350 pacientes tinham pedra grande, ou seja, 75% de casos difíceis.\nTratamento B: 80 de 350 tinham pedra grande, ou seja, 23% de casos difíceis.\n\nA taxa total é uma média ponderada das taxas de cada estrato. O peso é a proporção de pacientes em cada estrato:\n\\[\n\\text{Taxa total} = (\\text{\\% de pequenas}) \\times \\text{taxa nas pequenas} + (\\text{\\% de grandes}) \\times \\text{taxa nas grandes}\n\\]\nPara A: \\(0{,}25 \\times 93{,}1\\% + 0{,}75 \\times 73{,}0\\% \\approx 78{,}0\\%\\). O total de A fica “puxado para baixo” porque 75% do peso está no estrato difícil.\nPara B: \\(0{,}77 \\times 86{,}7\\% + 0{,}23 \\times 68{,}8\\% \\approx 82{,}6\\%\\). O total de B fica “puxado para cima” porque quase todo o peso está no estrato fácil.\nOu seja, o total mistura duas coisas: a qualidade do tratamento e a dificuldade dos casos que ele recebeu."
+  },
+  {
+    "objectID": "projetos/paradoxo-de-simpson.html#corrigindo-padronização",
+    "href": "projetos/paradoxo-de-simpson.html#corrigindo-padronização",
+    "title": "Paradoxo de Simpson: quando o total conta a história errada",
+    "section": "3.2 Corrigindo: padronização",
+    "text": "3.2 Corrigindo: padronização\nA ideia da padronização (ajuste direto) é simples: comparar os dois tratamentos com a mesma mistura de pacientes. Usamos como referência a população inteira (A + B juntos):\n\nPedras pequenas: 87 + 270 = 357, ou seja, 357/700 = 51%\nPedras grandes: 263 + 80 = 343, ou seja, 343/700 = 49%\n\nAgora aplicamos os mesmos pesos aos dois tratamentos:\n\\[\nA_{\\text{ajustado}} = 0{,}51 \\times 0{,}931 + 0{,}49 \\times 0{,}730 \\approx 83{,}3\\%\n\\]\n\\[\nB_{\\text{ajustado}} = 0{,}51 \\times 0{,}867 + 0{,}49 \\times 0{,}688 \\approx 77{,}9\\%\n\\]\n\n\n\n\nA\nB\nA − B\n\n\n\n\nTaxa bruta\n78,0%\n82,6%\n−4,6 p.p. (B parece melhor)\n\n\nTaxa padronizada\n83,3%\n77,9%\n+5,4 p.p. (A é melhor)\n\n\n\nO sinal da diferença inverte. Depois do ajuste, o total fica coerente com o que vemos dentro de cada estrato.\nO mesmo cálculo em R, linha a linha:\n\n# Sucessos e pacientes por tratamento e tipo de pedra\nsucA_peq &lt;- 81;  nA_peq &lt;- 87      # A, pedra pequena\nsucA_gra &lt;- 192; nA_gra &lt;- 263     # A, pedra grande\nsucB_peq &lt;- 234; nB_peq &lt;- 270     # B, pedra pequena\nsucB_gra &lt;- 55;  nB_gra &lt;- 80      # B, pedra grande\n\n# Taxa dentro de cada estrato\ntA_peq &lt;- sucA_peq / nA_peq; tA_gra &lt;- sucA_gra / nA_gra\ntB_peq &lt;- sucB_peq / nB_peq; tB_gra &lt;- sucB_gra / nB_gra\n\n# Taxa bruta (ignora o tipo de pedra)\nbruta_A &lt;- (sucA_peq + sucA_gra) / (nA_peq + nA_gra)\nbruta_B &lt;- (sucB_peq + sucB_gra) / (nB_peq + nB_gra)\n\n# Pesos da população de referência (A + B juntos)\nn_peq &lt;- nA_peq + nB_peq; n_gra &lt;- nA_gra + nB_gra\nw_peq &lt;- n_peq / (n_peq + n_gra); w_gra &lt;- n_gra / (n_peq + n_gra)\n\n# Taxa padronizada: mesma mistura de pedras nos dois grupos\najust_A &lt;- w_peq * tA_peq + w_gra * tA_gra\najust_B &lt;- w_peq * tB_peq + w_gra * tB_gra\n\nround(c(bruta_A = bruta_A, bruta_B = bruta_B,\n        ajust_A = ajust_A, ajust_B = ajust_B), 3)\n\nbruta_A bruta_B ajust_A ajust_B \n  0.780   0.826   0.833   0.779"
+  },
+  {
+    "objectID": "projetos/paradoxo-de-simpson.html#o-paradoxo-aparece",
+    "href": "projetos/paradoxo-de-simpson.html#o-paradoxo-aparece",
+    "title": "Paradoxo de Simpson: quando o total conta a história errada",
+    "section": "5.1 O paradoxo aparece",
+    "text": "5.1 O paradoxo aparece\n\n\n\n\nTratamento A\nTratamento B\nQuem vence\n\n\n\n\nLeve\n92,5%\n87,8%\nA\n\n\nGrave\n70,8%\n59,6%\nA\n\n\nTotal\n76,3%\n80,8%\nB\n\n\n\nA vence nos dois estratos e perde no total. A origem é a mesma dos cálculos renais: 74,3% dos pacientes de A eram graves, contra 24,8% dos de B.\n\n# Taxa no total e por estrato (linhas: grave 0/1; colunas: trat_A 0/1)\ntapply(dados$sucesso, dados$trat_A, mean)\n\n        0         1 \n0.8082917 0.7634635 \n\ntapply(dados$sucesso, list(grave = dados$grave, trat_A = dados$trat_A), mean)\n\n     trat_A\ngrave         0         1\n    0 0.8781200 0.9250878\n    1 0.5960452 0.7076882\n\n# % de graves em cada tratamento: a origem do confundimento\ntapply(dados$grave, dados$trat_A, mean)\n\n        0         1 \n0.2475524 0.7434434 \n\n\n\nlibrary(ggplot2)\n\nest &lt;- aggregate(sucesso ~ trat_A + grave, data = dados, FUN = mean)\nest$grupo &lt;- ifelse(est$grave == 1, \"Grave\", \"Leve\")\ntot &lt;- aggregate(sucesso ~ trat_A, data = dados, FUN = mean)\ntot$grupo &lt;- \"Total\"\n\ngraf &lt;- rbind(est[, c(\"trat_A\", \"grupo\", \"sucesso\")],\n              tot[, c(\"trat_A\", \"grupo\", \"sucesso\")])\ngraf$trat  &lt;- ifelse(graf$trat_A == 1, \"A\", \"B\")\ngraf$grupo &lt;- factor(graf$grupo, levels = c(\"Leve\", \"Grave\", \"Total\"))\n\nggplot(graf, aes(x = grupo, y = sucesso, fill = trat)) +\n  geom_col(position = \"dodge\") +\n  labs(title = \"Paradoxo de Simpson (dados simulados)\",\n       x = NULL, y = \"Taxa de sucesso\", fill = \"Tratamento\")\n\n\n\n\nTaxa de sucesso por gravidade e no total (dados simulados)"
+  },
+  {
+    "objectID": "projetos/paradoxo-de-simpson.html#o-modelo-recupera-o-efeito-verdadeiro",
+    "href": "projetos/paradoxo-de-simpson.html#o-modelo-recupera-o-efeito-verdadeiro",
+    "title": "Paradoxo de Simpson: quando o total conta a história errada",
+    "section": "5.2 O modelo recupera o efeito verdadeiro?",
+    "text": "5.2 O modelo recupera o efeito verdadeiro?\n\nm_bruto    &lt;- glm(sucesso ~ trat_A,         data = dados, family = binomial)\nm_ajustado &lt;- glm(sucesso ~ trat_A + grave, data = dados, family = binomial)\n\nround(c(bruto      = exp(coef(m_bruto)[\"trat_A\"]),\n        ajustado   = exp(coef(m_ajustado)[\"trat_A\"]),\n        verdadeiro = exp(0.5)), 2)\n\n   bruto.trat_A ajustado.trat_A      verdadeiro \n           0.77            1.66            1.65 \n\n\n\n\n\nEstimativa\nOdds ratio de A vs B\nLeitura\n\n\n\n\nBruto (sem gravidade)\n0,77\nA parece pior\n\n\nAjustado por gravidade\n1,66\nA é melhor\n\n\nVerdadeiro (simulação)\n1,65\no que escolhemos\n\n\n\nO modelo bruto erra até o sinal do efeito. Ajustado pela gravidade, ele acerta com erro de 0,01. A padronização conta a mesma história: com o peso de graves da população (0,495), A fica com 81,7% de sucesso e B com 73,8%.\n\n\n\n\n\n\nNotaDetalhe técnico: o OR é não-colapsável\n\n\n\nMesmo sem confundimento algum, o odds ratio bruto e o ajustado podem diferir um pouco. Isso é uma propriedade matemática do OR. Aqui, porém, a maior parte da distância entre 0,77 e 1,66 vem do confundimento."
+  },
+  {
+    "objectID": "projetos/paradoxo-de-simpson.html#checagem-de-vazamento-de-dados-argumento-circular",
+    "href": "projetos/paradoxo-de-simpson.html#checagem-de-vazamento-de-dados-argumento-circular",
+    "title": "Paradoxo de Simpson: quando o total conta a história errada",
+    "section": "5.3 Checagem de vazamento de dados / argumento circular",
+    "text": "5.3 Checagem de vazamento de dados / argumento circular\nAntes de confiar num modelo, sempre pergunto: alguma variável preditora contém ou deriva do desfecho, ou só estaria disponível depois dele?\n\ngrave é definida antes do tratamento e não depende nem do tratamento nem do desfecho.\ntrat_A depende só de grave.\nsucesso é gerado por último e não alimenta nenhuma outra variável.\n\nLogo, não há vazamento nem argumento circular, e ajustar por grave é legítimo."
   }
 ]
