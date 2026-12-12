@@ -1,0 +1,275 @@
+---
+title: "Paradoxo de Simpson: quando o total conta a história errada"
+subtitle: "Confundimento explicado à mão, com simulação em R e lições para indicadores hospitalares"
+author: "Davi Rocha"
+date: "2026-12-14"
+lang: pt
+draft: true
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-location: left
+    toc-title: "Sumário"
+    code-fold: false
+    code-tools: true
+    code-block-bg: true
+    code-block-border-left: "#31BAE9"
+    smooth-scroll: true
+    number-sections: true
+---
+
+::: {.callout-note}
+## 📌 Ciclo 01 de 12
+
+Este é o primeiro projeto do meu plano "um projeto a cada 15 dias". Os dados usados aqui são **públicos e agregados** (estudo clássico dos cálculos renais) ou **100% simulados**. Nenhum dado de paciente.
+
+Repositório completo: [github.com/davimatfacil/ciclo-01-confundimento](https://github.com/davimatfacil/ciclo-01-confundimento) · [App interativo](https://davimatfacil.github.io/ciclo-01-confundimento/)
+:::
+
+# A pergunta {#sec-pergunta}
+
+Imagine dois hospitais. No relatório mensal, o Hospital B tem taxa de sucesso maior que o Hospital A. A conclusão parece óbvia: B é melhor.
+
+Agora alguém separa os pacientes em **leves** e **graves**. E descobre que o Hospital A é melhor **nos leves** e também **nos graves**.
+
+Como A pode ganhar nos dois grupos e perder no total? Isso não é erro de conta. É o **Paradoxo de Simpson**, e entender por que ele acontece é uma das lições mais importantes para quem lê indicadores.
+
+# Dois conceitos antes de começar {#sec-conceitos}
+
+- **Confundidor**: uma variável que influencia **a exposição** (qual tratamento ou hospital o paciente recebe) **e o desfecho** (sucesso ou óbito), sem ser consequência da exposição. A gravidade do caso é o exemplo clássico.
+- **Paradoxo de Simpson**: a associação no total tem **sinal oposto** ao da associação dentro de cada grupo (estrato).
+
+O confundimento é a explicação mais comum para essa inversão.
+
+# O exemplo feito à mão: cálculos renais {#sec-manual}
+
+Os dados abaixo são do estudo clássico de Charig et al. (1986, *BMJ*), que comparou dois tratamentos para pedra nos rins. O desfecho é o sucesso do tratamento.
+
+| Pedra | Tratamento A | Tratamento B |
+|---|---|---|
+| Pequena | 81/87 = 93,1% | 234/270 = 86,7% |
+| Grande | 192/263 = 73,0% | 55/80 = 68,8% |
+| **Total** | 273/350 = **78,0%** | 289/350 = **82,6%** |
+
+**Leitura:** A é melhor com pedra pequena (93,1% contra 86,7%) e com pedra grande (73,0% contra 68,8%). Mas, no total, B parece melhor (82,6% contra 78,0%).
+
+## Por que inverte?
+
+Olhe **quem** recebeu cada tratamento:
+
+- Tratamento A: 263 de 350 pacientes tinham pedra grande, ou seja, **75%** de casos difíceis.
+- Tratamento B: 80 de 350 tinham pedra grande, ou seja, **23%** de casos difíceis.
+
+A taxa total é uma **média ponderada** das taxas de cada estrato. O peso é a proporção de pacientes em cada estrato:
+
+$$
+\text{Taxa total} = (\text{\% de pequenas}) \times \text{taxa nas pequenas} + (\text{\% de grandes}) \times \text{taxa nas grandes}
+$$
+
+Para A: $0{,}25 \times 93{,}1\% + 0{,}75 \times 73{,}0\% \approx 78{,}0\%$. O total de A fica "puxado para baixo" porque 75% do peso está no estrato difícil.
+
+Para B: $0{,}77 \times 86{,}7\% + 0{,}23 \times 68{,}8\% \approx 82{,}6\%$. O total de B fica "puxado para cima" porque quase todo o peso está no estrato fácil.
+
+Ou seja, o total mistura duas coisas: **a qualidade do tratamento** e **a dificuldade dos casos que ele recebeu**.
+
+## Corrigindo: padronização
+
+A ideia da padronização (ajuste direto) é simples: **comparar os dois tratamentos com a mesma mistura de pacientes**. Usamos como referência a população inteira (A + B juntos):
+
+- Pedras pequenas: 87 + 270 = 357, ou seja, 357/700 = **51%**
+- Pedras grandes: 263 + 80 = 343, ou seja, 343/700 = **49%**
+
+Agora aplicamos **os mesmos pesos** aos dois tratamentos:
+
+$$
+A_{\text{ajustado}} = 0{,}51 \times 0{,}931 + 0{,}49 \times 0{,}730 \approx 83{,}3\%
+$$
+
+$$
+B_{\text{ajustado}} = 0{,}51 \times 0{,}867 + 0{,}49 \times 0{,}688 \approx 77{,}9\%
+$$
+
+| | A | B | A − B |
+|---|---|---|---|
+| Taxa bruta | 78,0% | 82,6% | **−4,6 p.p.** (B parece melhor) |
+| Taxa padronizada | 83,3% | 77,9% | **+5,4 p.p.** (A é melhor) |
+
+O sinal da diferença inverte. Depois do ajuste, o total fica coerente com o que vemos dentro de cada estrato.
+
+O mesmo cálculo em R, linha a linha:
+
+```{r padronizacao}
+# Sucessos e pacientes por tratamento e tipo de pedra
+sucA_peq <- 81;  nA_peq <- 87      # A, pedra pequena
+sucA_gra <- 192; nA_gra <- 263     # A, pedra grande
+sucB_peq <- 234; nB_peq <- 270     # B, pedra pequena
+sucB_gra <- 55;  nB_gra <- 80      # B, pedra grande
+
+# Taxa dentro de cada estrato
+tA_peq <- sucA_peq / nA_peq; tA_gra <- sucA_gra / nA_gra
+tB_peq <- sucB_peq / nB_peq; tB_gra <- sucB_gra / nB_gra
+
+# Taxa bruta (ignora o tipo de pedra)
+bruta_A <- (sucA_peq + sucA_gra) / (nA_peq + nA_gra)
+bruta_B <- (sucB_peq + sucB_gra) / (nB_peq + nB_gra)
+
+# Pesos da população de referência (A + B juntos)
+n_peq <- nA_peq + nB_peq; n_gra <- nA_gra + nB_gra
+w_peq <- n_peq / (n_peq + n_gra); w_gra <- n_gra / (n_peq + n_gra)
+
+# Taxa padronizada: mesma mistura de pedras nos dois grupos
+ajust_A <- w_peq * tA_peq + w_gra * tA_gra
+ajust_B <- w_peq * tB_peq + w_gra * tB_gra
+
+round(c(bruta_A = bruta_A, bruta_B = bruta_B,
+        ajust_A = ajust_A, ajust_B = ajust_B), 3)
+```
+
+# O desenho causal (DAG) {#sec-dag}
+
+Um DAG (grafo acíclico dirigido) mostra quem causa quem:
+
+```{mermaid}
+flowchart LR
+  G[Gravidade do caso] --> T[Tratamento]
+  G --> S[Sucesso]
+  T --> S
+```
+
+A gravidade causa as duas coisas: casos graves recebem mais o tratamento A **e** têm menos sucesso. Por isso ela é um confundidor. Ajustar por ela "fecha" esse caminho indireto (o chamado caminho *backdoor*) e deixa só o efeito do tratamento.
+
+# Simulação em R: quando sabemos a resposta certa {#sec-simulacao}
+
+Com dados reais, nunca sabemos o efeito verdadeiro. Numa simulação, **nós escolhemos** o efeito verdadeiro e depois conferimos se o método o recupera.
+
+A receita segue a ordem do DAG (primeiro a causa, depois o efeito), com semente 2027 e n = 20.000:
+
+1. **Gravidade** (confundidor): 50% de casos graves.
+2. **Tratamento depende da gravidade**: $\text{logit}\,P(A) = -1{,}1 + 2{,}2 \cdot \text{grave}$. Isso dá $P(A) = 0{,}25$ nos leves e $0{,}75$ nos graves.
+3. **Sucesso depende do tratamento e da gravidade**: $\text{logit}\,P(\text{sucesso}) = 1{,}9 + 0{,}5 \cdot A - 1{,}5 \cdot \text{grave}$.
+
+O efeito **verdadeiro** de A é o coeficiente 0,5. Em odds ratio: $e^{0{,}5} \approx 1{,}65$. Ou seja, A aumenta a chance de sucesso em cerca de 65%.
+
+::: {.callout-tip}
+## Lembrete rápido: o que é logit?
+
+O logit transforma uma probabilidade $p$ (entre 0 e 1) num número sem limites: $\text{logit}(p) = \ln\frac{p}{1-p}$. A volta é $p = \frac{1}{1+e^{-x}}$ (a função `plogis` do R).
+
+Exemplo: nos leves, $\text{logit}\,P(A) = -1{,}1$, então $P(A) = \frac{1}{1+e^{1{,}1}} = \frac{1}{1+3{,}0} \approx 0{,}25$.
+:::
+
+```{r simulacao}
+set.seed(2027)
+n <- 20000
+
+grave   <- rbinom(n, 1, 0.5)                                  # 1) confundidor
+trat_A  <- rbinom(n, 1, plogis(-1.1 + 2.2 * grave))           # 2) tratamento
+sucesso <- rbinom(n, 1, plogis(1.9 + 0.5 * trat_A - 1.5 * grave))  # 3) desfecho
+
+dados <- data.frame(grave, trat_A, sucesso)
+```
+
+## O paradoxo aparece
+
+| | Tratamento A | Tratamento B | Quem vence |
+|---|---|---|---|
+| Leve | 92,5% | 87,8% | A |
+| Grave | 70,8% | 59,6% | A |
+| **Total** | **76,3%** | **80,8%** | **B** |
+
+A vence nos dois estratos e perde no total. A origem é a mesma dos cálculos renais: **74,3%** dos pacientes de A eram graves, contra **24,8%** dos de B.
+
+```{r tabelas}
+# Taxa no total e por estrato (linhas: grave 0/1; colunas: trat_A 0/1)
+tapply(dados$sucesso, dados$trat_A, mean)
+tapply(dados$sucesso, list(grave = dados$grave, trat_A = dados$trat_A), mean)
+
+# % de graves em cada tratamento: a origem do confundimento
+tapply(dados$grave, dados$trat_A, mean)
+```
+
+```{r grafico}
+#| fig-cap: "Taxa de sucesso por gravidade e no total (dados simulados)"
+library(ggplot2)
+
+est <- aggregate(sucesso ~ trat_A + grave, data = dados, FUN = mean)
+est$grupo <- ifelse(est$grave == 1, "Grave", "Leve")
+tot <- aggregate(sucesso ~ trat_A, data = dados, FUN = mean)
+tot$grupo <- "Total"
+
+graf <- rbind(est[, c("trat_A", "grupo", "sucesso")],
+              tot[, c("trat_A", "grupo", "sucesso")])
+graf$trat  <- ifelse(graf$trat_A == 1, "A", "B")
+graf$grupo <- factor(graf$grupo, levels = c("Leve", "Grave", "Total"))
+
+ggplot(graf, aes(x = grupo, y = sucesso, fill = trat)) +
+  geom_col(position = "dodge") +
+  labs(title = "Paradoxo de Simpson (dados simulados)",
+       x = NULL, y = "Taxa de sucesso", fill = "Tratamento")
+```
+
+## O modelo recupera o efeito verdadeiro?
+
+```{r modelos}
+m_bruto    <- glm(sucesso ~ trat_A,         data = dados, family = binomial)
+m_ajustado <- glm(sucesso ~ trat_A + grave, data = dados, family = binomial)
+
+round(c(bruto      = exp(coef(m_bruto)["trat_A"]),
+        ajustado   = exp(coef(m_ajustado)["trat_A"]),
+        verdadeiro = exp(0.5)), 2)
+```
+
+| Estimativa | Odds ratio de A vs B | Leitura |
+|---|---|---|
+| Bruto (sem gravidade) | 0,77 | A parece **pior** |
+| Ajustado por gravidade | 1,66 | A é **melhor** |
+| Verdadeiro (simulação) | 1,65 | o que escolhemos |
+
+O modelo bruto erra até o **sinal** do efeito. Ajustado pela gravidade, ele acerta com erro de 0,01. A padronização conta a mesma história: com o peso de graves da população (0,495), A fica com 81,7% de sucesso e B com 73,8%.
+
+::: {.callout-note}
+## Detalhe técnico: o OR é não-colapsável
+
+Mesmo sem confundimento algum, o odds ratio bruto e o ajustado podem diferir um pouco. Isso é uma propriedade matemática do OR. Aqui, porém, a maior parte da distância entre 0,77 e 1,66 vem do confundimento.
+:::
+
+## Checagem de vazamento de dados / argumento circular
+
+Antes de confiar num modelo, sempre pergunto: **alguma variável preditora contém ou deriva do desfecho, ou só estaria disponível depois dele?**
+
+- `grave` é definida **antes** do tratamento e não depende nem do tratamento nem do desfecho.
+- `trat_A` depende só de `grave`.
+- `sucesso` é gerado **por último** e não alimenta nenhuma outra variável.
+
+Logo, não há vazamento nem argumento circular, e ajustar por `grave` é legítimo.
+
+# Quando NÃO estratificar {#sec-nao-estratificar}
+
+Estratificar não é regra automática. Só o desenho causal diz se o ajuste ajuda ou atrapalha:
+
+- **Mediador** (está no caminho entre exposição e desfecho): se um tratamento funciona porque baixa a pressão arterial, ajustar pela pressão medida **depois** do tratamento apaga justamente o efeito que queremos medir.
+- **Colisor** (efeito comum da exposição e do desfecho): se analisamos só pacientes internados, e a internação depende tanto da exposição quanto da doença, podemos criar uma associação que não existe na população (o viés de Berkson).
+
+O mesmo padrão de números pode pedir a análise agregada ou a estratificada. Quem decide é o DAG, não a tabela.
+
+# O que isso ensina para indicadores hospitalares {#sec-indicadores}
+
+Troque "tratamento A" por "hospital de referência" e "gravidade" por "risco do paciente". O hospital que recebe os casos mais complexos tende a ter mortalidade bruta maior, permanência maior e mais readmissões, **mesmo que trate melhor cada tipo de paciente**.
+
+Por isso, na leitura de indicadores:
+
+1. **Desconfie da comparação bruta** entre unidades, hospitais ou períodos com perfis de paciente diferentes.
+2. **Pergunte pelo case mix**: qual a proporção de casos graves em cada grupo? Se ela é muito diferente, o total mistura qualidade com dificuldade.
+3. **Ajuste pelo risco** (padronização ou modelo com as variáveis de gravidade), usando só variáveis medidas **antes** do desfecho.
+4. **Desenhe o DAG** antes de ajustar, para não ajustar por mediador ou colisor.
+
+# Experimente {#sec-app}
+
+No [app interativo](https://davimatfacil.github.io/ciclo-01-confundimento/) você controla a força do confundimento. Com o controle em 0, o paradoxo some. Ele aparece a partir de cerca de 1,4 e fica mais forte conforme o valor sobe.
+
+# Referências {#sec-referencias}
+
+- Charig, C. R. et al. (1986). Comparison of treatment of renal calculi by open surgery, percutaneous nephrolithotomy, and extracorporeal shockwave lithotripsy. *BMJ*.
+- Pearl, J. (2009). *Causality*. E Pearl, J. & Mackenzie, D. (2018). *The Book of Why*.
+- Hernán, M. A. & Robins, J. M. *Causal Inference: What If*.
