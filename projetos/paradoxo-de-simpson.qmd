@@ -254,13 +254,13 @@ O mesmo padrão de números pode pedir a análise agregada ou a estratificada. Q
 
 # O que isso ensina para indicadores hospitalares {#sec-indicadores}
 
-Troque "tratamento A" por "hospital de referência" e "gravidade" por "risco do paciente". O hospital que recebe os casos mais complexos tende a ter mortalidade bruta maior, permanência maior e mais readmissões, **mesmo que trate melhor cada tipo de paciente**.
+Troque "tratamento A" por "hospital de referência" e "gravidade" por "risco do paciente". O hospital que recebe os casos mais complexos tende a ter mortalidade bruta maior e permanência maior, **mesmo que trate melhor cada tipo de paciente**.
 
 Por isso, na leitura de indicadores:
 
 1. **Desconfie da comparação bruta** entre unidades, hospitais ou períodos com perfis de paciente diferentes.
 2. **Pergunte pelo case mix**: qual a proporção de casos graves em cada grupo? Se ela é muito diferente, o total mistura qualidade com dificuldade.
-3. **Ajuste pelo risco** (padronização ou modelo com as variáveis de gravidade), usando só variáveis medidas **antes** do desfecho.
+3. **Ajuste pelo risco** (padronização ou modelo com as variáveis de gravidade), usando só variáveis medidas **antes** do tratamento (na chegada do paciente).
 4. **Desenhe o DAG** antes de ajustar, para não ajustar por mediador ou colisor.
 
 # Experimente {#sec-app}
