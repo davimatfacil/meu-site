@@ -198,6 +198,24 @@ Por que um hospital (ou tratamento) pode ser melhor em cada grupo de pacientes e
 [Ver Análise Completa →](paradoxo-de-simpson.html){.btn .btn-info}
 :::
 
+::: {.g-col-12 .g-col-md-6}
+### k-means na prática
+**Quatro hospitais empatados em 70%. Merecem o mesmo plano de ação?**
+
+Como a clusterização separa hospitais que parecem iguais no ranking, olhando o caminho e não só o ponto de chegada. O k-means feito à mão com 6 hospitais fictícios, a silhueta calculada passo a passo e o código em Python que confirma k = 3.
+
+**Técnicas aplicadas:**
+- Clusterização k-means
+- Distância euclidiana e padronização
+- Coeficiente de silhueta
+- Método do cotovelo
+- Checagem de vazamento de dados
+
+**Tecnologias:** Python, scikit-learn, matplotlib
+
+[Ver Análise Completa →](kmeans-hospitais.html){.btn .btn-info}
+:::
+
 :::
 
 

@@ -1,0 +1,497 @@
+---
+title: "Quatro hospitais empatados em 70%. Merecem o mesmo plano de ação?"
+subtitle: "k-means na prática: a conta à mão, a silhueta e o código em Python"
+author: "Davi Rocha"
+date: "2026-09-30"
+lang: pt
+jupyter: python3
+execute:
+  freeze: auto
+  warning: false
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-location: left
+    toc-title: "Sumário"
+    code-fold: false
+    code-tools: true
+    code-block-bg: true
+    code-block-border-left: "#31BAE9"
+    smooth-scroll: true
+    number-sections: true
+---
+
+::: {.callout-note}
+## 📌 Post didático com dados fictícios
+
+A ideia veio de uma pesquisa de mestrado em qualidade hospitalar que eu ajudei. Todos os hospitais, notas e números deste post são **inventados**, escolhidos para a conta à mão ficar limpa. Nenhum número vem da pesquisa real.
+:::
+
+# A pergunta {#sec-pergunta}
+
+Imagine uma rede que acompanha 40 hospitais. Uma vez por ano, uma equipe visita cada um com um **checklist de segurança do paciente**:
+
+- O paciente usa pulseira de identificação?
+- As mãos são higienizadas antes do contato com o paciente?
+- O risco de queda foi avaliado na internação?
+
+A nota é o **percentual de itens cumpridos**, de 0 a 100.
+
+Depois de três anos, quatro hospitais aparecem empatados com **70%**. A primeira ideia é mandar o mesmo plano de melhoria para os quatro.
+
+Mas olhe o caminho de cada um:
+
+- Dois começaram em **50%** e ganharam cerca de **20 pontos**.
+- Os outros dois começaram em **80%** e perderam cerca de **10 pontos**.
+
+Para os primeiros, a pergunta é *o que está funcionando?* Para os segundos, *o que mudou?* São conversas diferentes, e um plano único serve mal aos dois.
+
+O ranking olha só o **ponto de chegada**. Para olhar o **caminho**, usamos clusterização.
+
+# O que é clusterização {#sec-conceito}
+
+**Clusterizar** é juntar em grupos os casos parecidos, **sem dizer antes quais são os grupos**. Não existe uma coluna "resposta certa", como na regressão. Por isso se diz que é aprendizado **não supervisionado**.
+
+O **k-means** é o método mais conhecido. Ele funciona assim:
+
+1. Você escolhe quantos grupos quer: esse número é o **k**.
+2. Coloca um **centro** para cada grupo.
+3. Cada caso vai para o grupo do **centro mais próximo**.
+4. Cada centro é recalculado como a **média** dos casos do seu grupo. Daí o nome: *means* = médias.
+5. Repete os passos 3 e 4 até ninguém trocar de grupo.
+
+O "mais próximo" é medido pela **distância euclidiana**, a mesma régua da geometria do ensino médio: entre os pontos $(x_1; y_1)$ e $(x_2; y_2)$,
+
+$$
+d = \sqrt{(x_1 - x_2)^2 + (y_1 - y_2)^2}
+$$
+
+# Os dados {#sec-dados}
+
+Seis hospitais fictícios. Para cada um, guardamos duas variáveis que descrevem o **caminho**:
+
+- **1ª visita**: a nota (%) na primeira visita;
+- **Evolução**: quantos pontos ganhou ou perdeu até a última visita.
+
+| Hospital | 1ª visita (%) | Evolução (pontos) | Nota final (%) |
+|---|---:|---:|---:|
+| A | 50 | +20 | 70 |
+| B | 52 | +18 | 70 |
+| C | 85 | +2 | 87 |
+| D | 88 | 0 | 88 |
+| E | 80 | −10 | 70 |
+| F | 82 | −12 | 70 |
+
+A, B, E e F terminam **empatados em 70%**. C e D têm nota alta e estável.
+
+A coluna **nota final** está na tabela só para leitura. Ela **não entra** no agrupamento, e a @sec-limitacoes explica por quê.
+
+# O k-means feito à mão {#sec-manual}
+
+## Passo 1: escolher k e os centros iniciais
+
+Escolho **k = 3** e uso três hospitais como centros iniciais: **A, C e E**.
+
+- Centro 1 = A = (50; 20)
+- Centro 2 = C = (85; 2)
+- Centro 3 = E = (80; −10)
+
+## Passo 2: cada hospital vai para o centro mais próximo
+
+Calculo a distância de cada hospital até os três centros. Para **B** = (52; 18):
+
+- até A: $\sqrt{(52-50)^2 + (18-20)^2} = \sqrt{4 + 4} = \sqrt{8} \approx 2{,}8$
+- até C: $\sqrt{(52-85)^2 + (18-2)^2} = \sqrt{1089 + 256} = \sqrt{1345} \approx 36{,}7$
+- até E: $\sqrt{(52-80)^2 + (18-(-10))^2} = \sqrt{784 + 784} = \sqrt{1568} \approx 39{,}6$
+
+A menor é 2,8, então **B vai para o grupo de A**. Fazendo o mesmo para todos:
+
+| Hospital | até A | até C | até E | Grupo |
+|---|---:|---:|---:|---|
+| A | **0,0** | 39,4 | 42,4 | 1 |
+| B | **2,8** | 36,7 | 39,6 | 1 |
+| C | 39,4 | **0,0** | 13,0 | 2 |
+| D | 42,9 | **3,6** | 12,8 | 2 |
+| E | 42,4 | 13,0 | **0,0** | 3 |
+| F | 45,3 | 14,3 | **2,8** | 3 |
+
+## Passo 3: recalcular os centros pela média
+
+Cada centro vira a média dos hospitais do seu grupo, coordenada por coordenada:
+
+- Grupo 1 {A, B}: $\left(\frac{50+52}{2}; \frac{20+18}{2}\right) = (51; 19)$
+- Grupo 2 {C, D}: $\left(\frac{85+88}{2}; \frac{2+0}{2}\right) = (86{,}5; 1)$
+- Grupo 3 {E, F}: $\left(\frac{80+82}{2}; \frac{-10-12}{2}\right) = (81; -11)$
+
+## Passo 4: repetir até ninguém trocar
+
+Com os centros novos, refaço as distâncias:
+
+| Hospital | até (51; 19) | até (86,5; 1) | até (81; −11) | Grupo |
+|---|---:|---:|---:|---|
+| A | **1,4** | 41,1 | 43,8 | 1 |
+| B | **1,4** | 38,5 | 41,0 | 1 |
+| C | 38,0 | **1,8** | 13,6 | 2 |
+| D | 41,6 | **1,8** | 13,0 | 2 |
+| E | 41,0 | 12,8 | **1,4** | 3 |
+| F | 43,8 | 13,8 | **1,4** | 3 |
+
+Ninguém trocou de grupo, então o algoritmo **parou na primeira volta**.
+
+::: {.callout-tip}
+## O resultado
+
+A, B, E e F têm a **mesma nota final** e ficaram em **grupos diferentes**. O algoritmo separou pelo caminho, não pelo ponto de chegada:
+
+- **Grupo 1 {A, B}**: começaram baixo e estão melhorando.
+- **Grupo 2 {C, D}**: nota alta e estável.
+- **Grupo 3 {E, F}**: começaram alto e estão caindo.
+:::
+
+# O agrupamento é bom? A silhueta {#sec-silhueta}
+
+O k-means **sempre** devolve k grupos, mesmo quando os dados não têm grupo nenhum. Por isso precisamos de uma nota para o agrupamento. A mais usada é a **silhueta**.
+
+Para cada hospital:
+
+$$
+s = \frac{b - a}{\max(a;\ b)}
+$$
+
+- $a$ = distância **média** até os outros membros do **próprio** grupo;
+- $b$ = distância **média** até os membros do **grupo vizinho mais próximo**.
+
+Como ler:
+
+- $s$ perto de **1**: o hospital está bem perto do seu grupo e longe dos outros;
+- $s$ perto de **0**: está na fronteira entre dois grupos;
+- $s$ **negativo**: provavelmente está no grupo errado.
+
+## A silhueta de A, à mão
+
+- **a**: o grupo de A tem só B. Então $a = d(A, B) = 2{,}8$.
+- **b**: calculo a distância média até cada um dos outros grupos e fico com a menor:
+  - até {C, D}: $(39{,}4 + 42{,}9) / 2 = 41{,}2$
+  - até {E, F}: $(42{,}4 + 45{,}3) / 2 = 43{,}8$
+  - O vizinho mais próximo é {C, D}, então $b = 41{,}2$.
+
+$$
+s_A = \frac{41{,}2 - 2{,}8}{41{,}2} = \frac{38{,}4}{41{,}2} \approx 0{,}93
+$$
+
+Muito perto de 1: A está no grupo certo, com folga.
+
+## A silhueta de todos
+
+Repetindo a conta para os seis (na escala original das variáveis):
+
+| Hospital | a | b | s |
+|---|---:|---:|---:|
+| A | 2,8 | 41,2 | 0,93 |
+| B | 2,8 | 38,5 | 0,93 |
+| C | 3,6 | 13,6 | 0,74 |
+| D | 3,6 | 13,1 | 0,73 |
+| E | 2,8 | 12,9 | 0,78 |
+| F | 2,8 | 13,9 | 0,80 |
+
+A **silhueta média** é a média da última coluna: **0,82**.
+
+Repare que C, D, E e F têm silhueta menor que A e B. O motivo é que os grupos {C, D} e {E, F} estão **perto um do outro**: E fica a 13 pontos de C, enquanto A fica a 39.
+
+# Em Python {#sec-python}
+
+O código abaixo é o mesmo do post no LinkedIn. Ele roda o k-means para k = 2, 3 e 4 e mostra, para cada k, a **inércia** e a **silhueta média**.
+
+```{python}
+#| label: kmeans-k
+import numpy as np
+from sklearn.cluster import KMeans
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import silhouette_score
+
+# colunas: % na 1ª visita, pontos ganhos ou perdidos
+X = np.array([[50, 20], [52, 18], [85, 2], [88, 0], [80, -10], [82, -12]])
+Xs = StandardScaler().fit_transform(X)
+
+for k in range(2, 5):
+    km = KMeans(n_clusters=k, n_init=10, random_state=42).fit(Xs)
+    print(k, round(km.inertia_, 2), round(silhouette_score(Xs, km.labels_), 3))
+```
+
+Em cada linha: o k testado, a inércia e a silhueta média.
+
+## Linha por linha
+
+- `StandardScaler()` **padroniza** cada coluna: subtrai a média e divide pelo desvio padrão. Explico o porquê logo abaixo.
+- `KMeans(n_clusters=k, ...)` roda o algoritmo da @sec-manual. Uma diferença: em vez de A, C e E, o scikit-learn escolhe os centros iniciais com o método *k-means++*, que sorteia centros afastados entre si.
+- `n_init=10` roda o algoritmo 10 vezes, com 10 sorteios de centros iniciais, e fica com o melhor resultado. Isso protege contra um começo azarado.
+- `random_state=42` fixa o sorteio, para você obter os mesmos números que eu.
+- `km.inertia_` é a **inércia**: a soma das distâncias ao quadrado de cada hospital até o centro do seu grupo. Quanto menor, mais "apertados" os grupos.
+- `silhouette_score` é a média das silhuetas dos seis hospitais.
+
+## Por que padronizar?
+
+As duas variáveis têm escalas diferentes. A 1ª visita varia de 50 a 88; a evolução, de −12 a +20. Sem padronizar, a variável que varia mais manda mais na distância.
+
+Padronizar põe as duas na mesma régua: em **desvios padrão**. Com os nossos dados:
+
+- 1ª visita: média 72,83 e desvio padrão 15,65;
+- Evolução: média 3,00 e desvio padrão 12,37.
+
+Para o hospital A:
+
+$$
+\text{1ª visita: } \frac{50 - 72{,}83}{15{,}65} = -1{,}46 \qquad \text{Evolução: } \frac{20 - 3}{12{,}37} = 1{,}37
+$$
+
+Ou seja, A está 1,46 desvio padrão **abaixo** da média na 1ª visita e 1,37 desvio padrão **acima** na evolução.
+
+```{python}
+#| label: padronizado
+scaler = StandardScaler().fit(X)
+print("médias:", scaler.mean_.round(2))
+print("desvios padrão:", scaler.scale_.round(2))
+print(Xs.round(2))
+```
+
+::: {.callout-note}
+## Detalhe: qual desvio padrão?
+
+O `StandardScaler` divide por $n$, não por $n-1$. Por isso o desvio padrão da 1ª visita sai 15,65 e não 17,14, que é o valor do `std()` do pandas ou do `sd()` do R. Para o agrupamento isso não muda nada, porque as duas colunas são divididas pelo mesmo tipo de desvio.
+:::
+
+## Onde entra a conta à mão (k = 3)
+
+Vale conferir se o Python chegou no mesmo lugar que a mão.
+
+```{python}
+#| label: conferencia-k3
+from sklearn.metrics import silhouette_samples
+
+km3 = KMeans(n_clusters=3, n_init=10, random_state=42).fit(Xs)
+nomes = ["A", "B", "C", "D", "E", "F"]
+s_pad = silhouette_samples(Xs, km3.labels_)
+
+for nome, grupo, s in zip(nomes, km3.labels_, s_pad):
+    print(nome, "grupo", grupo, "silhueta", round(s, 3))
+print("silhueta média:", round(s_pad.mean(), 3))
+```
+
+- **Os grupos são os mesmos da mão**: {A, B}, {C, D} e {E, F}. Os números dos grupos (0, 1, 2) podem sair em outra ordem; o que importa é quem está junto de quem.
+- **A silhueta de A**: à mão deu 0,93; na escala padronizada deu 0,926. Quase igual, porque padronizar mudou pouco a forma dos grupos.
+- **A silhueta média**: na escala original deu 0,82 (a nossa tabela à mão) e na padronizada deu 0,828. É esse 0,828 que aparece na linha do k = 3.
+
+## Por que a inércia é tão pequena (0,07)?
+
+Na escala original, a inércia do k = 3 é fácil de calcular à mão:
+
+- {A, B}, centro (51; 19): A fica a $1^2 + 1^2 = 2$ do centro, e B também. O grupo soma **4**.
+- {C, D}, centro (86,5; 1): C fica a $1{,}5^2 + 1^2 = 3{,}25$, e D também. O grupo soma **6,5**.
+- {E, F}, centro (81; −11): cada um fica a $1^2 + 1^2 = 2$. O grupo soma **4**.
+
+Total: $4 + 6{,}5 + 4 = 14{,}5$.
+
+Depois de padronizar, cada unidade vale cerca de 12 a 16 pontos originais. Como a inércia soma distâncias **ao quadrado**, cada parte encolhe pelo **quadrado** do desvio padrão:
+
+- parte da 1ª visita: as diferenças em x somam $1^2 + 1^2 + 1{,}5^2 + 1{,}5^2 + 1^2 + 1^2 = 8{,}5$, e $8{,}5 / 15{,}65^2 = 0{,}035$;
+- parte da evolução: as diferenças em y somam $6$, e $6 / 12{,}37^2 = 0{,}039$.
+
+Somando: $0{,}035 + 0{,}039 = 0{,}074$, o **0,07** da saída.
+
+Moral: o valor da inércia depende da escala. Ela serve para **comparar** valores de k nos mesmos dados, não como nota absoluta.
+
+# Os gráficos {#sec-graficos}
+
+O código dos gráficos está recolhido. Clique em "Código" para ver.
+
+## O algoritmo em dois quadros
+
+```{python}
+#| label: fig-passos
+#| fig-cap: "À esquerda, os centros iniciais (A, C e E) e o primeiro agrupamento. À direita, os centros recalculados pela média. Ninguém troca de grupo, e o algoritmo para."
+#| code-fold: true
+import matplotlib.pyplot as plt
+
+cores = ["#2E86AB", "#3BB273", "#E15554"]  # melhorando, estável, caindo
+grupo = np.array([0, 0, 1, 1, 2, 2])       # grupos da conta à mão
+centros_ini = X[[0, 2, 4]]
+centros_fim = np.array([X[grupo == g].mean(axis=0) for g in range(3)])
+
+fig, axes = plt.subplots(1, 2, figsize=(11, 4.6), sharex=True, sharey=True)
+for ax, centros, titulo in zip(
+    axes,
+    [centros_ini, centros_fim],
+    ["Passos 1 e 2: centros iniciais = A, C, E", "Passo 3: centros = médias dos grupos"],
+):
+    for g in range(3):
+        pts = X[grupo == g]
+        ax.scatter(pts[:, 0], pts[:, 1], s=90, color=cores[g], zorder=3)
+        for p in pts:
+            ax.plot([p[0], centros[g, 0]], [p[1], centros[g, 1]],
+                    color=cores[g], lw=1, alpha=0.6, zorder=2)
+    ax.scatter(centros[:, 0], centros[:, 1], marker="X", s=220,
+               color="black", zorder=4, label="centro")
+    for nome, (x, y) in zip(nomes, X):
+        ax.annotate(nome, (x, y), xytext=(8, 9), textcoords="offset points", fontsize=11)
+    ax.axhline(0, color="gray", lw=0.8, ls="--")
+    ax.set_title(titulo, fontsize=11)
+    ax.set_xlabel("Nota na 1ª visita (%)")
+    ax.grid(alpha=0.3)
+axes[0].set_ylabel("Evolução (pontos)")
+axes[0].legend(loc="lower left")
+plt.tight_layout()
+plt.show()
+```
+
+## O mapa dos grupos
+
+```{python}
+#| label: fig-mapa
+#| fig-cap: "Os seis hospitais e os três grupos do k-means. A linha pontilhada liga os pontos com nota final 70%: quem está nela terminou igual, mas veio por caminhos diferentes."
+#| code-fold: true
+rotulos = ["Melhorando {A, B}", "Estável alto {C, D}", "Caindo {E, F}"]
+
+fig, ax = plt.subplots(figsize=(8, 5))
+xs = np.linspace(45, 92, 50)
+ax.plot(xs, 70 - xs, color="gray", lw=1, ls=":")
+ax.text(63, 70 - 63 + 1.5, "nota final = 70%", color="gray", rotation=-33, fontsize=9)
+for g in range(3):
+    pts = X[grupo == g]
+    ax.scatter(pts[:, 0], pts[:, 1], s=110, color=cores[g], label=rotulos[g], zorder=3)
+ax.scatter(centros_fim[:, 0], centros_fim[:, 1], marker="X", s=220,
+           color="black", zorder=4, label="centro (média)")
+for nome, (x, y) in zip(nomes, X):
+    ax.annotate(nome, (x, y), xytext=(6, 6), textcoords="offset points", fontsize=11)
+ax.axhline(0, color="gray", lw=0.8, ls="--")
+ax.set_xlabel("Nota na 1ª visita (%)")
+ax.set_ylabel("Evolução (pontos)")
+ax.set_xlim(45, 92)
+ax.set_ylim(-16, 24)
+ax.grid(alpha=0.3)
+ax.legend(loc="upper right", fontsize=9)
+plt.tight_layout()
+plt.show()
+```
+
+A linha pontilhada mostra o ponto central do post: A, B, E e F estão **na mesma linha de nota final**, mas em cantos opostos do gráfico.
+
+## A silhueta de cada hospital
+
+```{python}
+#| label: fig-silhueta
+#| fig-cap: "Silhueta de cada hospital para k = 3 (escala padronizada). Todas as barras ficam perto de 1, e a linha tracejada é a média (0,828)."
+#| code-fold: true
+# reordena os grupos do Python para a ordem da conta à mão: {A,B}, {C,D}, {E,F}
+mapa = {km3.labels_[0]: 0, km3.labels_[2]: 1, km3.labels_[4]: 2}
+grupo_py = np.array([mapa[l] for l in km3.labels_])
+
+fig, ax = plt.subplots(figsize=(8, 4))
+ordem = np.argsort(grupo_py * 10 - s_pad)  # agrupa por grupo, maior silhueta primeiro
+y = np.arange(len(ordem))[::-1]
+ax.barh(y, s_pad[ordem], color=[cores[grupo_py[i]] for i in ordem])
+for yi, i in zip(y, ordem):
+    ax.text(s_pad[i] - 0.02, yi, f"{nomes[i]}  {s_pad[i]:.2f}".replace(".", ","),
+            va="center", ha="right", color="white", fontsize=10, fontweight="bold")
+ax.axvline(s_pad.mean(), color="black", ls="--", lw=1)
+ax.text(s_pad.mean() + 0.01, len(ordem) - 0.45, "média 0,83", fontsize=9)
+ax.set_ylim(-0.6, len(ordem) - 0.1)
+ax.set_yticks([])
+ax.set_xlim(0, 1)
+ax.set_xlabel("Silhueta (s)")
+ax.grid(axis="x", alpha=0.3)
+plt.tight_layout()
+plt.show()
+```
+
+# Quantos grupos? O cotovelo e a silhueta {#sec-k}
+
+Escolhi k = 3 na conta à mão porque eu já sabia a história. Na vida real a gente não sabe. Para escolher k, olhamos as duas métricas juntas.
+
+```{python}
+#| label: fig-cotovelo
+#| fig-cap: "À esquerda, a inércia cai muito de 2 para 3 grupos e quase nada depois: é o 'cotovelo'. À direita, a silhueta média é maior em k = 3."
+#| code-fold: true
+ks = range(2, 6)
+inercias, silhuetas = [], []
+for k in ks:
+    km = KMeans(n_clusters=k, n_init=10, random_state=42).fit(Xs)
+    inercias.append(km.inertia_)
+    silhuetas.append(silhouette_score(Xs, km.labels_))
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4))
+ax1.plot(ks, inercias, "o-", color="#2E86AB")
+ax1.plot(3, inercias[1], "o", ms=14, mfc="none", mec="#E15554", mew=2)
+ax1.set_xlabel("k (número de grupos)")
+ax1.set_ylabel("Inércia")
+ax1.set_title("Método do cotovelo", fontsize=11)
+ax2.plot(ks, silhuetas, "o-", color="#3BB273")
+ax2.plot(3, silhuetas[1], "o", ms=14, mfc="none", mec="#E15554", mew=2)
+ax2.set_xlabel("k (número de grupos)")
+ax2.set_ylabel("Silhueta média")
+ax2.set_title("Silhueta média por k", fontsize=11)
+for ax in (ax1, ax2):
+    ax.set_xticks(list(ks))
+    ax.grid(alpha=0.3)
+plt.tight_layout()
+plt.show()
+
+for k, i, s in zip(ks, inercias, silhuetas):
+    print(k, round(i, 3), round(s, 3))
+```
+
+Lendo cada k:
+
+- **k = 1** (fora do gráfico): tudo num grupo só. A inércia é 12, porque com dados padronizados ela vale $n \times$ número de variáveis $= 6 \times 2$. A silhueta não existe, porque não há grupo vizinho.
+- **k = 2**: junta C, D, E e F num grupo só, ou seja, os **estáveis** com os que estão **caindo**. A inércia ainda é 1,14 e a silhueta é 0,797. É justamente o erro da reunião: tratar como iguais hospitais com histórias diferentes.
+- **k = 3**: os três grupos da conta à mão. A inércia despenca para 0,07 e a silhueta é a maior, 0,828.
+- **k = 4**: quebra um par que era parecido (C e D). A inércia quase não cai (0,07 para 0,04), e a silhueta despenca para 0,571.
+- **k = 5**: com 6 hospitais, quase cada um vira o próprio grupo. A silhueta cai para 0,31.
+
+As duas métricas apontam para **k = 3**. A inércia sempre diminui quando k aumenta (com k = 6, cada hospital seria o próprio centro e a inércia seria 0), por isso não procuramos o menor valor, e sim o "joelho" onde ela para de cair muito. A silhueta, ao contrário, penaliza grupos demais, e por isso vale olhar as duas.
+
+::: {.callout-warning}
+## Cuidado com a escala do gráfico do cotovelo
+
+Deixei o k = 1 fora de propósito. Com ele, o eixo vai até 12, a queda de 12 para 1,14 domina o desenho e o "joelho" parece estar em k = 2. Em números relativos, porém, a queda de 2 para 3 é de 94% (1,14 para 0,07), e a de 3 para 4 é de 43% (0,07 para 0,04). O cotovelo é uma leitura visual e depende da escala; por isso a silhueta entra como segunda opinião.
+:::
+
+# As limitações: {#sec-limitacoes}
+
+- **Os dados foram escolhidos bem separados** para a conta à mão ficar limpa. Na prática, com dezenas de hospitais, a silhueta varia bastante e costuma ser **bem menor** do que aqui, porque as informações dos hospitais se sobrepõem: muitos ficam na fronteira entre dois grupos, e a separação deixa de ser nítida.
+- **Padronizei as variáveis.** Sem isso, a de maior escala manda na distância. Padronizar também é uma escolha: dá o mesmo peso às duas variáveis, e isso deve fazer sentido para o problema.
+- **A nota final ficou fora de propósito.** Ela é a soma das outras duas: $\text{nota final} = \text{1ª visita} + \text{evolução}$. Se entrasse como terceira variável, contaria a mesma informação duas vezes e puxaria o agrupamento de volta para o ponto de chegada, que é justamente o que o ranking já faz.
+- **O cluster descreve, não explica.** O algoritmo diz que A e B são parecidos. O *porquê* de cada grupo vem de conversar com os hospitais, não do algoritmo.
+- **O k-means tem preferências.** Ele procura grupos "redondos" e de tamanho parecido, e é sensível a valores extremos, porque usa a média. Para grupos alongados ou com muitos valores atípicos, há métodos melhores, como o agrupamento hierárquico ou o DBSCAN.
+- **Duas visitas não fazem uma trajetória completa.** Com só "início" e "evolução", um hospital que subiu e depois caiu parece estável. Com mais visitas, vale olhar a curva inteira.
+
+## Checagem de vazamento / argumento circular
+
+Aqui não há desfecho para prever, mas a pergunta continua valendo: **alguma variável contém ou deriva de outra que eu quero explicar?**
+
+- A nota final deriva das outras duas. Por isso ficou fora.
+- Se os grupos forem usados depois para **prever** alguma coisa (por exemplo, a nota do ano seguinte), o agrupamento só pode usar visitas **anteriores** a esse desfecho. Clusterizar com dados do futuro e depois "prever" o futuro com o cluster é argumento circular.
+
+# De volta à reunião {#sec-reuniao}
+
+Os quatro hospitais empatados em 70% não precisam do mesmo plano:
+
+- **A e B (melhorando)**: entender o que está funcionando e manter. Talvez virem exemplo para outros.
+- **E e F (caindo)**: investigar o que mudou. Troca de equipe? Mudança de processo? Aumento de demanda?
+- **C e D (estáveis no alto)**: acompanhar, sem alarme.
+
+O ranking mostra **onde** cada hospital chegou. A clusterização mostra **como** ele chegou, e isso muda a conversa.
+
+# Experimente {#sec-desafio}
+
+Copie o código da @sec-python e:
+
+1. Troque o hospital F para (82; +12). Em que grupo ele cai? A silhueta de F sobe ou desce?
+2. Rode sem o `StandardScaler`. Os grupos mudam? E a inércia?
+3. Coloque a nota final como terceira coluna e veja o que acontece com os grupos.
+
+# Referências {#sec-referencias}
+
+- James, G., Witten, D., Hastie, T., Tibshirani, R. & Taylor, J. (2023). *An Introduction to Statistical Learning with Applications in Python*. Capítulo 12 (aprendizado não supervisionado).
+- Rousseeuw, P. J. (1987). Silhouettes: a graphical aid to the interpretation and validation of cluster analysis. *Journal of Computational and Applied Mathematics*, 20, 53–65.
+- Documentação do scikit-learn: [KMeans](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html) e [silhouette_score](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.silhouette_score.html).

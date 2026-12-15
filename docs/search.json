@@ -487,7 +487,7 @@
     "href": "projetos/index.html#projetos-de-data-science",
     "title": "Projetos",
     "section": "📊 Projetos de Data Science",
-    "text": "📊 Projetos de Data Science\n\n\n\n\n\n\nNota🔬 Análises Completas & Reproduzíveis\n\n\n\nProjetos de Data Science com código executável, análises detalhadas e interpretações clínicas/práticas.\n\n\n\n\nRegressão de Inclinações Paralelas\nPredição de Pressão Arterial por Idade e Gênero\nAnálise estatística completa aplicando parallel slopes regression para modelar a relação entre idade, gênero e pressão arterial. Inclui análise exploratória, comparação de modelos, validação e interpretações clínicas.\nTécnicas aplicadas: - Regressão linear múltipla - Parallel slopes regression - Análise de resíduos - Validação estatística - Visualizações com ggplot2\nTecnologias: R, tidyverse, broom, moderndive\nVer Análise Completa →\n\n\nParadoxo de Simpson\nQuando o total conta a história errada\nPor que um hospital (ou tratamento) pode ser melhor em cada grupo de pacientes e, mesmo assim, parecer pior no total. Exemplo feito à mão com os dados clássicos dos cálculos renais, simulação em R com o efeito verdadeiro conhecido e lições para indicadores hospitalares.\nTécnicas aplicadas: - Confundimento e DAG - Padronização (ajuste direto) - Regressão logística bruta vs ajustada - Simulação com efeito conhecido - Checagem de vazamento de dados\nTecnologias: R, ggplot2\nVer Análise Completa →"
+    "text": "📊 Projetos de Data Science\n\n\n\n\n\n\nNota🔬 Análises Completas & Reproduzíveis\n\n\n\nProjetos de Data Science com código executável, análises detalhadas e interpretações clínicas/práticas.\n\n\n\n\nRegressão de Inclinações Paralelas\nPredição de Pressão Arterial por Idade e Gênero\nAnálise estatística completa aplicando parallel slopes regression para modelar a relação entre idade, gênero e pressão arterial. Inclui análise exploratória, comparação de modelos, validação e interpretações clínicas.\nTécnicas aplicadas: - Regressão linear múltipla - Parallel slopes regression - Análise de resíduos - Validação estatística - Visualizações com ggplot2\nTecnologias: R, tidyverse, broom, moderndive\nVer Análise Completa →\n\n\nParadoxo de Simpson\nQuando o total conta a história errada\nPor que um hospital (ou tratamento) pode ser melhor em cada grupo de pacientes e, mesmo assim, parecer pior no total. Exemplo feito à mão com os dados clássicos dos cálculos renais, simulação em R com o efeito verdadeiro conhecido e lições para indicadores hospitalares.\nTécnicas aplicadas: - Confundimento e DAG - Padronização (ajuste direto) - Regressão logística bruta vs ajustada - Simulação com efeito conhecido - Checagem de vazamento de dados\nTecnologias: R, ggplot2\nVer Análise Completa →\n\n\nk-means na prática\nQuatro hospitais empatados em 70%. Merecem o mesmo plano de ação?\nComo a clusterização separa hospitais que parecem iguais no ranking, olhando o caminho e não só o ponto de chegada. O k-means feito à mão com 6 hospitais fictícios, a silhueta calculada passo a passo e o código em Python que confirma k = 3.\nTécnicas aplicadas: - Clusterização k-means - Distância euclidiana e padronização - Coeficiente de silhueta - Método do cotovelo - Checagem de vazamento de dados\nTecnologias: Python, scikit-learn, matplotlib\nVer Análise Completa →"
   },
   {
     "objectID": "projetos/index.html#estudos-análises-rpubs",
@@ -642,5 +642,110 @@
     "title": "Regressão de Inclinações Paralelas",
     "section": "6.2 Aplicações Possíveis (após validação em dados reais)",
     "text": "6.2 Aplicações Possíveis (após validação em dados reais)\nEste modelo é didático e não deve ser usado na prática clínica. Um modelo desse tipo, construído e validado em dados reais e com as variáveis omitidas abaixo, poderia ajudar em:\n\nIdentificação precoce: Detectar pacientes em risco de desenvolver hipertensão antes que sintomas apareçam\nEstratificação de risco: Priorizar grupos que necessitam rastreamento mais frequente\nEducação de pacientes: Demonstrar trajetórias esperadas de PAS ao longo da vida\nAlocação de recursos: Auxiliar na distribuição eficiente de recursos de saúde pública"
+  },
+  {
+    "objectID": "projetos/kmeans-hospitais.html",
+    "href": "projetos/kmeans-hospitais.html",
+    "title": "Quatro hospitais empatados em 70%. Merecem o mesmo plano de ação?",
+    "section": "",
+    "text": "Nota📌 Post didático com dados fictícios\n\n\n\nA ideia veio de uma pesquisa de mestrado em qualidade hospitalar que eu ajudei. Todos os hospitais, notas e números deste post são inventados, escolhidos para a conta à mão ficar limpa. Nenhum número vem da pesquisa real."
+  },
+  {
+    "objectID": "projetos/kmeans-hospitais.html#passo-1-escolher-k-e-os-centros-iniciais",
+    "href": "projetos/kmeans-hospitais.html#passo-1-escolher-k-e-os-centros-iniciais",
+    "title": "Quatro hospitais empatados em 70%. Merecem o mesmo plano de ação?",
+    "section": "4.1 Passo 1: escolher k e os centros iniciais",
+    "text": "4.1 Passo 1: escolher k e os centros iniciais\nEscolho k = 3 e uso três hospitais como centros iniciais: A, C e E.\n\nCentro 1 = A = (50; 20)\nCentro 2 = C = (85; 2)\nCentro 3 = E = (80; −10)"
+  },
+  {
+    "objectID": "projetos/kmeans-hospitais.html#passo-2-cada-hospital-vai-para-o-centro-mais-próximo",
+    "href": "projetos/kmeans-hospitais.html#passo-2-cada-hospital-vai-para-o-centro-mais-próximo",
+    "title": "Quatro hospitais empatados em 70%. Merecem o mesmo plano de ação?",
+    "section": "4.2 Passo 2: cada hospital vai para o centro mais próximo",
+    "text": "4.2 Passo 2: cada hospital vai para o centro mais próximo\nCalculo a distância de cada hospital até os três centros. Para B = (52; 18):\n\naté A: \\(\\sqrt{(52-50)^2 + (18-20)^2} = \\sqrt{4 + 4} = \\sqrt{8} \\approx 2{,}8\\)\naté C: \\(\\sqrt{(52-85)^2 + (18-2)^2} = \\sqrt{1089 + 256} = \\sqrt{1345} \\approx 36{,}7\\)\naté E: \\(\\sqrt{(52-80)^2 + (18-(-10))^2} = \\sqrt{784 + 784} = \\sqrt{1568} \\approx 39{,}6\\)\n\nA menor é 2,8, então B vai para o grupo de A. Fazendo o mesmo para todos:\n\n\n\nHospital\naté A\naté C\naté E\nGrupo\n\n\n\n\nA\n0,0\n39,4\n42,4\n1\n\n\nB\n2,8\n36,7\n39,6\n1\n\n\nC\n39,4\n0,0\n13,0\n2\n\n\nD\n42,9\n3,6\n12,8\n2\n\n\nE\n42,4\n13,0\n0,0\n3\n\n\nF\n45,3\n14,3\n2,8\n3"
+  },
+  {
+    "objectID": "projetos/kmeans-hospitais.html#passo-3-recalcular-os-centros-pela-média",
+    "href": "projetos/kmeans-hospitais.html#passo-3-recalcular-os-centros-pela-média",
+    "title": "Quatro hospitais empatados em 70%. Merecem o mesmo plano de ação?",
+    "section": "4.3 Passo 3: recalcular os centros pela média",
+    "text": "4.3 Passo 3: recalcular os centros pela média\nCada centro vira a média dos hospitais do seu grupo, coordenada por coordenada:\n\nGrupo 1 {A, B}: \\(\\left(\\frac{50+52}{2}; \\frac{20+18}{2}\\right) = (51; 19)\\)\nGrupo 2 {C, D}: \\(\\left(\\frac{85+88}{2}; \\frac{2+0}{2}\\right) = (86{,}5; 1)\\)\nGrupo 3 {E, F}: \\(\\left(\\frac{80+82}{2}; \\frac{-10-12}{2}\\right) = (81; -11)\\)"
+  },
+  {
+    "objectID": "projetos/kmeans-hospitais.html#passo-4-repetir-até-ninguém-trocar",
+    "href": "projetos/kmeans-hospitais.html#passo-4-repetir-até-ninguém-trocar",
+    "title": "Quatro hospitais empatados em 70%. Merecem o mesmo plano de ação?",
+    "section": "4.4 Passo 4: repetir até ninguém trocar",
+    "text": "4.4 Passo 4: repetir até ninguém trocar\nCom os centros novos, refaço as distâncias:\n\n\n\nHospital\naté (51; 19)\naté (86,5; 1)\naté (81; −11)\nGrupo\n\n\n\n\nA\n1,4\n41,1\n43,8\n1\n\n\nB\n1,4\n38,5\n41,0\n1\n\n\nC\n38,0\n1,8\n13,6\n2\n\n\nD\n41,6\n1,8\n13,0\n2\n\n\nE\n41,0\n12,8\n1,4\n3\n\n\nF\n43,8\n13,8\n1,4\n3\n\n\n\nNinguém trocou de grupo, então o algoritmo parou na primeira volta.\n\n\n\n\n\n\nDicaO resultado\n\n\n\nA, B, E e F têm a mesma nota final e ficaram em grupos diferentes. O algoritmo separou pelo caminho, não pelo ponto de chegada:\n\nGrupo 1 {A, B}: começaram baixo e estão melhorando.\nGrupo 2 {C, D}: nota alta e estável.\nGrupo 3 {E, F}: começaram alto e estão caindo."
+  },
+  {
+    "objectID": "projetos/kmeans-hospitais.html#a-silhueta-de-a-à-mão",
+    "href": "projetos/kmeans-hospitais.html#a-silhueta-de-a-à-mão",
+    "title": "Quatro hospitais empatados em 70%. Merecem o mesmo plano de ação?",
+    "section": "5.1 A silhueta de A, à mão",
+    "text": "5.1 A silhueta de A, à mão\n\na: o grupo de A tem só B. Então \\(a = d(A, B) = 2{,}8\\).\nb: calculo a distância média até cada um dos outros grupos e fico com a menor:\n\naté {C, D}: \\((39{,}4 + 42{,}9) / 2 = 41{,}2\\)\naté {E, F}: \\((42{,}4 + 45{,}3) / 2 = 43{,}8\\)\nO vizinho mais próximo é {C, D}, então \\(b = 41{,}2\\).\n\n\n\\[\ns_A = \\frac{41{,}2 - 2{,}8}{41{,}2} = \\frac{38{,}4}{41{,}2} \\approx 0{,}93\n\\]\nMuito perto de 1: A está no grupo certo, com folga."
+  },
+  {
+    "objectID": "projetos/kmeans-hospitais.html#a-silhueta-de-todos",
+    "href": "projetos/kmeans-hospitais.html#a-silhueta-de-todos",
+    "title": "Quatro hospitais empatados em 70%. Merecem o mesmo plano de ação?",
+    "section": "5.2 A silhueta de todos",
+    "text": "5.2 A silhueta de todos\nRepetindo a conta para os seis (na escala original das variáveis):\n\n\n\nHospital\na\nb\ns\n\n\n\n\nA\n2,8\n41,2\n0,93\n\n\nB\n2,8\n38,5\n0,93\n\n\nC\n3,6\n13,6\n0,74\n\n\nD\n3,6\n13,1\n0,73\n\n\nE\n2,8\n12,9\n0,78\n\n\nF\n2,8\n13,9\n0,80\n\n\n\nA silhueta média é a média da última coluna: 0,82.\nRepare que C, D, E e F têm silhueta menor que A e B. O motivo é que os grupos {C, D} e {E, F} estão perto um do outro: E fica a 13 pontos de C, enquanto A fica a 39."
+  },
+  {
+    "objectID": "projetos/kmeans-hospitais.html#linha-por-linha",
+    "href": "projetos/kmeans-hospitais.html#linha-por-linha",
+    "title": "Quatro hospitais empatados em 70%. Merecem o mesmo plano de ação?",
+    "section": "6.1 Linha por linha",
+    "text": "6.1 Linha por linha\n\nStandardScaler() padroniza cada coluna: subtrai a média e divide pelo desvio padrão. Explico o porquê logo abaixo.\nKMeans(n_clusters=k, ...) roda o algoritmo da Seção 4. Uma diferença: em vez de A, C e E, o scikit-learn escolhe os centros iniciais com o método k-means++, que sorteia centros afastados entre si.\nn_init=10 roda o algoritmo 10 vezes, com 10 sorteios de centros iniciais, e fica com o melhor resultado. Isso protege contra um começo azarado.\nrandom_state=42 fixa o sorteio, para você obter os mesmos números que eu.\nkm.inertia_ é a inércia: a soma das distâncias ao quadrado de cada hospital até o centro do seu grupo. Quanto menor, mais “apertados” os grupos.\nsilhouette_score é a média das silhuetas dos seis hospitais."
+  },
+  {
+    "objectID": "projetos/kmeans-hospitais.html#por-que-padronizar",
+    "href": "projetos/kmeans-hospitais.html#por-que-padronizar",
+    "title": "Quatro hospitais empatados em 70%. Merecem o mesmo plano de ação?",
+    "section": "6.2 Por que padronizar?",
+    "text": "6.2 Por que padronizar?\nAs duas variáveis têm escalas diferentes. A 1ª visita varia de 50 a 88; a evolução, de −12 a +20. Sem padronizar, a variável que varia mais manda mais na distância.\nPadronizar põe as duas na mesma régua: em desvios padrão. Com os nossos dados:\n\n1ª visita: média 72,83 e desvio padrão 15,65;\nEvolução: média 3,00 e desvio padrão 12,37.\n\nPara o hospital A:\n\\[\n\\text{1ª visita: } \\frac{50 - 72{,}83}{15{,}65} = -1{,}46 \\qquad \\text{Evolução: } \\frac{20 - 3}{12{,}37} = 1{,}37\n\\]\nOu seja, A está 1,46 desvio padrão abaixo da média na 1ª visita e 1,37 desvio padrão acima na evolução.\n\nscaler = StandardScaler().fit(X)\nprint(\"médias:\", scaler.mean_.round(2))\nprint(\"desvios padrão:\", scaler.scale_.round(2))\nprint(Xs.round(2))\n\nmédias: [72.83  3.  ]\ndesvios padrão: [15.65 12.37]\n[[-1.46  1.37]\n [-1.33  1.21]\n [ 0.78 -0.08]\n [ 0.97 -0.24]\n [ 0.46 -1.05]\n [ 0.59 -1.21]]\n\n\n\n\n\n\n\n\nNotaDetalhe: qual desvio padrão?\n\n\n\nO StandardScaler divide por \\(n\\), não por \\(n-1\\). Por isso o desvio padrão da 1ª visita sai 15,65 e não 17,14, que é o valor do std() do pandas ou do sd() do R. Para o agrupamento isso não muda nada, porque as duas colunas são divididas pelo mesmo tipo de desvio."
+  },
+  {
+    "objectID": "projetos/kmeans-hospitais.html#onde-entra-a-conta-à-mão-k-3",
+    "href": "projetos/kmeans-hospitais.html#onde-entra-a-conta-à-mão-k-3",
+    "title": "Quatro hospitais empatados em 70%. Merecem o mesmo plano de ação?",
+    "section": "6.3 Onde entra a conta à mão (k = 3)",
+    "text": "6.3 Onde entra a conta à mão (k = 3)\nVale conferir se o Python chegou no mesmo lugar que a mão.\n\nfrom sklearn.metrics import silhouette_samples\n\nkm3 = KMeans(n_clusters=3, n_init=10, random_state=42).fit(Xs)\nnomes = [\"A\", \"B\", \"C\", \"D\", \"E\", \"F\"]\ns_pad = silhouette_samples(Xs, km3.labels_)\n\nfor nome, grupo, s in zip(nomes, km3.labels_, s_pad):\n    print(nome, \"grupo\", grupo, \"silhueta\", round(s, 3))\nprint(\"silhueta média:\", round(s_pad.mean(), 3))\n\nA grupo 1 silhueta 0.926\nB grupo 1 silhueta 0.921\nC grupo 0 silhueta 0.769\nD grupo 0 silhueta 0.749\nE grupo 2 silhueta 0.792\nF grupo 2 silhueta 0.812\nsilhueta média: 0.828\n\n\n\nOs grupos são os mesmos da mão: {A, B}, {C, D} e {E, F}. Os números dos grupos (0, 1, 2) podem sair em outra ordem; o que importa é quem está junto de quem.\nA silhueta de A: à mão deu 0,93; na escala padronizada deu 0,926. Quase igual, porque padronizar mudou pouco a forma dos grupos.\nA silhueta média: na escala original deu 0,82 (a nossa tabela à mão) e na padronizada deu 0,828. É esse 0,828 que aparece na linha do k = 3."
+  },
+  {
+    "objectID": "projetos/kmeans-hospitais.html#por-que-a-inércia-é-tão-pequena-007",
+    "href": "projetos/kmeans-hospitais.html#por-que-a-inércia-é-tão-pequena-007",
+    "title": "Quatro hospitais empatados em 70%. Merecem o mesmo plano de ação?",
+    "section": "6.4 Por que a inércia é tão pequena (0,07)?",
+    "text": "6.4 Por que a inércia é tão pequena (0,07)?\nNa escala original, a inércia do k = 3 é fácil de calcular à mão:\n\n{A, B}, centro (51; 19): A fica a \\(1^2 + 1^2 = 2\\) do centro, e B também. O grupo soma 4.\n{C, D}, centro (86,5; 1): C fica a \\(1{,}5^2 + 1^2 = 3{,}25\\), e D também. O grupo soma 6,5.\n{E, F}, centro (81; −11): cada um fica a \\(1^2 + 1^2 = 2\\). O grupo soma 4.\n\nTotal: \\(4 + 6{,}5 + 4 = 14{,}5\\).\nDepois de padronizar, cada unidade vale cerca de 12 a 16 pontos originais. Como a inércia soma distâncias ao quadrado, cada parte encolhe pelo quadrado do desvio padrão:\n\nparte da 1ª visita: as diferenças em x somam \\(1^2 + 1^2 + 1{,}5^2 + 1{,}5^2 + 1^2 + 1^2 = 8{,}5\\), e \\(8{,}5 / 15{,}65^2 = 0{,}035\\);\nparte da evolução: as diferenças em y somam \\(6\\), e \\(6 / 12{,}37^2 = 0{,}039\\).\n\nSomando: \\(0{,}035 + 0{,}039 = 0{,}074\\), o 0,07 da saída.\nMoral: o valor da inércia depende da escala. Ela serve para comparar valores de k nos mesmos dados, não como nota absoluta."
+  },
+  {
+    "objectID": "projetos/kmeans-hospitais.html#o-algoritmo-em-dois-quadros",
+    "href": "projetos/kmeans-hospitais.html#o-algoritmo-em-dois-quadros",
+    "title": "Quatro hospitais empatados em 70%. Merecem o mesmo plano de ação?",
+    "section": "7.1 O algoritmo em dois quadros",
+    "text": "7.1 O algoritmo em dois quadros\n\n\nCódigo\nimport matplotlib.pyplot as plt\n\ncores = [\"#2E86AB\", \"#3BB273\", \"#E15554\"]  # melhorando, estável, caindo\ngrupo = np.array([0, 0, 1, 1, 2, 2])       # grupos da conta à mão\ncentros_ini = X[[0, 2, 4]]\ncentros_fim = np.array([X[grupo == g].mean(axis=0) for g in range(3)])\n\nfig, axes = plt.subplots(1, 2, figsize=(11, 4.6), sharex=True, sharey=True)\nfor ax, centros, titulo in zip(\n    axes,\n    [centros_ini, centros_fim],\n    [\"Passos 1 e 2: centros iniciais = A, C, E\", \"Passo 3: centros = médias dos grupos\"],\n):\n    for g in range(3):\n        pts = X[grupo == g]\n        ax.scatter(pts[:, 0], pts[:, 1], s=90, color=cores[g], zorder=3)\n        for p in pts:\n            ax.plot([p[0], centros[g, 0]], [p[1], centros[g, 1]],\n                    color=cores[g], lw=1, alpha=0.6, zorder=2)\n    ax.scatter(centros[:, 0], centros[:, 1], marker=\"X\", s=220,\n               color=\"black\", zorder=4, label=\"centro\")\n    for nome, (x, y) in zip(nomes, X):\n        ax.annotate(nome, (x, y), xytext=(8, 9), textcoords=\"offset points\", fontsize=11)\n    ax.axhline(0, color=\"gray\", lw=0.8, ls=\"--\")\n    ax.set_title(titulo, fontsize=11)\n    ax.set_xlabel(\"Nota na 1ª visita (%)\")\n    ax.grid(alpha=0.3)\naxes[0].set_ylabel(\"Evolução (pontos)\")\naxes[0].legend(loc=\"lower left\")\nplt.tight_layout()\nplt.show()\n\n\n\n\n\n\n\n\nFigura 1: À esquerda, os centros iniciais (A, C e E) e o primeiro agrupamento. À direita, os centros recalculados pela média. Ninguém troca de grupo, e o algoritmo para."
+  },
+  {
+    "objectID": "projetos/kmeans-hospitais.html#o-mapa-dos-grupos",
+    "href": "projetos/kmeans-hospitais.html#o-mapa-dos-grupos",
+    "title": "Quatro hospitais empatados em 70%. Merecem o mesmo plano de ação?",
+    "section": "7.2 O mapa dos grupos",
+    "text": "7.2 O mapa dos grupos\n\n\nCódigo\nrotulos = [\"Melhorando {A, B}\", \"Estável alto {C, D}\", \"Caindo {E, F}\"]\n\nfig, ax = plt.subplots(figsize=(8, 5))\nxs = np.linspace(45, 92, 50)\nax.plot(xs, 70 - xs, color=\"gray\", lw=1, ls=\":\")\nax.text(63, 70 - 63 + 1.5, \"nota final = 70%\", color=\"gray\", rotation=-33, fontsize=9)\nfor g in range(3):\n    pts = X[grupo == g]\n    ax.scatter(pts[:, 0], pts[:, 1], s=110, color=cores[g], label=rotulos[g], zorder=3)\nax.scatter(centros_fim[:, 0], centros_fim[:, 1], marker=\"X\", s=220,\n           color=\"black\", zorder=4, label=\"centro (média)\")\nfor nome, (x, y) in zip(nomes, X):\n    ax.annotate(nome, (x, y), xytext=(6, 6), textcoords=\"offset points\", fontsize=11)\nax.axhline(0, color=\"gray\", lw=0.8, ls=\"--\")\nax.set_xlabel(\"Nota na 1ª visita (%)\")\nax.set_ylabel(\"Evolução (pontos)\")\nax.set_xlim(45, 92)\nax.set_ylim(-16, 24)\nax.grid(alpha=0.3)\nax.legend(loc=\"upper right\", fontsize=9)\nplt.tight_layout()\nplt.show()\n\n\n\n\n\n\n\n\nFigura 2: Os seis hospitais e os três grupos do k-means. A linha pontilhada liga os pontos com nota final 70%: quem está nela terminou igual, mas veio por caminhos diferentes.\n\n\n\n\n\nA linha pontilhada mostra o ponto central do post: A, B, E e F estão na mesma linha de nota final, mas em cantos opostos do gráfico."
+  },
+  {
+    "objectID": "projetos/kmeans-hospitais.html#a-silhueta-de-cada-hospital",
+    "href": "projetos/kmeans-hospitais.html#a-silhueta-de-cada-hospital",
+    "title": "Quatro hospitais empatados em 70%. Merecem o mesmo plano de ação?",
+    "section": "7.3 A silhueta de cada hospital",
+    "text": "7.3 A silhueta de cada hospital\n\n\nCódigo\n# reordena os grupos do Python para a ordem da conta à mão: {A,B}, {C,D}, {E,F}\nmapa = {km3.labels_[0]: 0, km3.labels_[2]: 1, km3.labels_[4]: 2}\ngrupo_py = np.array([mapa[l] for l in km3.labels_])\n\nfig, ax = plt.subplots(figsize=(8, 4))\nordem = np.argsort(grupo_py * 10 - s_pad)  # agrupa por grupo, maior silhueta primeiro\ny = np.arange(len(ordem))[::-1]\nax.barh(y, s_pad[ordem], color=[cores[grupo_py[i]] for i in ordem])\nfor yi, i in zip(y, ordem):\n    ax.text(s_pad[i] - 0.02, yi, f\"{nomes[i]}  {s_pad[i]:.2f}\".replace(\".\", \",\"),\n            va=\"center\", ha=\"right\", color=\"white\", fontsize=10, fontweight=\"bold\")\nax.axvline(s_pad.mean(), color=\"black\", ls=\"--\", lw=1)\nax.text(s_pad.mean() + 0.01, len(ordem) - 0.45, \"média 0,83\", fontsize=9)\nax.set_ylim(-0.6, len(ordem) - 0.1)\nax.set_yticks([])\nax.set_xlim(0, 1)\nax.set_xlabel(\"Silhueta (s)\")\nax.grid(axis=\"x\", alpha=0.3)\nplt.tight_layout()\nplt.show()\n\n\n\n\n\n\n\n\nFigura 3: Silhueta de cada hospital para k = 3 (escala padronizada). Todas as barras ficam perto de 1, e a linha tracejada é a média (0,828)."
+  },
+  {
+    "objectID": "projetos/kmeans-hospitais.html#checagem-de-vazamento-argumento-circular",
+    "href": "projetos/kmeans-hospitais.html#checagem-de-vazamento-argumento-circular",
+    "title": "Quatro hospitais empatados em 70%. Merecem o mesmo plano de ação?",
+    "section": "9.1 Checagem de vazamento / argumento circular",
+    "text": "9.1 Checagem de vazamento / argumento circular\nAqui não há desfecho para prever, mas a pergunta continua valendo: alguma variável contém ou deriva de outra que eu quero explicar?\n\nA nota final deriva das outras duas. Por isso ficou fora.\nSe os grupos forem usados depois para prever alguma coisa (por exemplo, a nota do ano seguinte), o agrupamento só pode usar visitas anteriores a esse desfecho. Clusterizar com dados do futuro e depois “prever” o futuro com o cluster é argumento circular."
   }
 ]
