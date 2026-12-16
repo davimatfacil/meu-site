@@ -59,6 +59,21 @@ Como construir um modelo de regressão múltipla para precificar imóveis: da co
 
 :::
 
+### 🔢 Matemática Básica
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-6}
+#### [Comparando Números Naturais](comparando-numeros-naturais.html)
+*Números Naturais | Maior, Menor e Igual*
+
+Uma cesta de compras, quatro símbolos e a dica do 7 e do 4 para nunca mais confundir o maior com o menor.
+
+[Ler artigo →](comparando-numeros-naturais.html){.btn .btn-outline-primary}
+:::
+
+:::
+
 ---
 
 ## 🎥 Aulas Demonstrativas

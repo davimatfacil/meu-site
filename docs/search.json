@@ -347,7 +347,7 @@
     "href": "ensino/index.html#artigos",
     "title": "Ensino",
     "section": "📝 Artigos",
-    "text": "📝 Artigos\nReflexões e explicações sobre matemática aplicada e aplicações reais.\n\n✝️ Fé e Ciência\n\n\nO Galinheiro de Descartes\nOtimização | Cálculo Diferencial\nComo um problema simples de galinheiro revela o poder da derivada — e por que o homem de exatas é um Imitador do Criador.\nLer artigo →\n\n\nNúmeros Primos, Átomos e Criação\nTeoria dos Números | Criptografia | Reflexão\nOs números que não se misturam com ninguém — e o que o Teorema Fundamental da Aritmética revela sobre o Criador.\nLer artigo →\n\n\n\n\n📊 Estatística\n\n\nQuanto Vale uma Casa? A Estatística que Responde\nRegressão | Estatística | R\nComo construir um modelo de regressão múltipla para precificar imóveis: da correlação até a previsão.\nLer artigo →"
+    "text": "📝 Artigos\nReflexões e explicações sobre matemática aplicada e aplicações reais.\n\n✝️ Fé e Ciência\n\n\nO Galinheiro de Descartes\nOtimização | Cálculo Diferencial\nComo um problema simples de galinheiro revela o poder da derivada — e por que o homem de exatas é um Imitador do Criador.\nLer artigo →\n\n\nNúmeros Primos, Átomos e Criação\nTeoria dos Números | Criptografia | Reflexão\nOs números que não se misturam com ninguém — e o que o Teorema Fundamental da Aritmética revela sobre o Criador.\nLer artigo →\n\n\n\n\n📊 Estatística\n\n\nQuanto Vale uma Casa? A Estatística que Responde\nRegressão | Estatística | R\nComo construir um modelo de regressão múltipla para precificar imóveis: da correlação até a previsão.\nLer artigo →\n\n\n\n\n🔢 Matemática Básica\n\n\nComparando Números Naturais\nNúmeros Naturais | Maior, Menor e Igual\nUma cesta de compras, quatro símbolos e a dica do 7 e do 4 para nunca mais confundir o maior com o menor.\nLer artigo →"
   },
   {
     "objectID": "ensino/index.html#aulas-particulares",
@@ -747,5 +747,96 @@
     "title": "Quatro hospitais empatados em 70%. Merecem o mesmo plano de ação?",
     "section": "9.1 Checagem de vazamento / argumento circular",
     "text": "9.1 Checagem de vazamento / argumento circular\nAqui não há desfecho para prever, mas a pergunta continua valendo: alguma variável contém ou deriva de outra que eu quero explicar?\n\nA nota final deriva das outras duas. Por isso ficou fora.\nSe os grupos forem usados depois para prever alguma coisa (por exemplo, a nota do ano seguinte), o agrupamento só pode usar visitas anteriores a esse desfecho. Clusterizar com dados do futuro e depois “prever” o futuro com o cluster é argumento circular."
+  },
+  {
+    "objectID": "ensino/comparando-numeros-naturais.html",
+    "href": "ensino/comparando-numeros-naturais.html",
+    "title": "Comparando Números Naturais: maior, menor, igual ou diferente?",
+    "section": "",
+    "text": "E aí, pessoal, tudo bem?\nVocê já parou para pensar quantas vezes por dia você compara números? No supermercado, quando olha qual produto está mais barato. No relógio, quando vê se ainda dá tempo de chegar. No placar do jogo, quando confere quem está ganhando.\nComparar números é uma das primeiras coisas que aprendemos em matemática, e também uma das mais usadas pelo resto da vida. Hoje vamos ver isso com calma, numa aula rapidinha, bem curtinha. Você vai gostar!"
+  },
+  {
+    "objectID": "ensino/comparando-numeros-naturais.html#uma-cesta-de-compras",
+    "href": "ensino/comparando-numeros-naturais.html#uma-cesta-de-compras",
+    "title": "Comparando Números Naturais: maior, menor, igual ou diferente?",
+    "section": "Uma cesta de compras",
+    "text": "Uma cesta de compras\nImagine que, na cesta de compras do supermercado, temos os seguintes alimentos:\n\n10 maçãs\n5 peras\n2 abacaxis\n12 bananas\n12 ovos\n\n\n\n\n\n\nOlhando para essa cesta, dá para fazer várias comparações. Vamos uma por uma."
+  },
+  {
+    "objectID": "ensino/comparando-numeros-naturais.html#maior-que-o-sinal",
+    "href": "ensino/comparando-numeros-naturais.html#maior-que-o-sinal",
+    "title": "Comparando Números Naturais: maior, menor, igual ou diferente?",
+    "section": "Maior que: o sinal >",
+    "text": "Maior que: o sinal &gt;\nVocê provavelmente vai concordar comigo que o número de maçãs é maior que o número de peras, não é verdade? Temos 10 maçãs e só 5 peras.\nMatematicamente, eu escrevo assim:\n\\[10 &gt; 5\\]\nE leio: “dez é maior que cinco”. Esse símbolo \\(&gt;\\) é o sinal de maior."
+  },
+  {
+    "objectID": "ensino/comparando-numeros-naturais.html#menor-que-o-sinal",
+    "href": "ensino/comparando-numeros-naturais.html#menor-que-o-sinal",
+    "title": "Comparando Números Naturais: maior, menor, igual ou diferente?",
+    "section": "Menor que: o sinal <",
+    "text": "Menor que: o sinal &lt;\nVocê também vai concordar que o número de abacaxis é menor que o número de peras. São 2 abacaxis contra 5 peras.\nA representação matemática fica:\n\\[2 &lt; 5\\]\nE leio: “dois é menor que cinco”. Esse símbolo \\(&lt;\\) é o sinal de menor."
+  },
+  {
+    "objectID": "ensino/comparando-numeros-naturais.html#igual-o-sinal",
+    "href": "ensino/comparando-numeros-naturais.html#igual-o-sinal",
+    "title": "Comparando Números Naturais: maior, menor, igual ou diferente?",
+    "section": "Igual: o sinal =",
+    "text": "Igual: o sinal =\nE as bananas e os ovos? Temos 12 de cada. O número de ovos é igual ao número de bananas:\n\\[12 = 12\\]\nEsses dois tracinhos horizontais, \\(=\\), formam o sinal de igual. Lemos: “doze é igual a doze”."
+  },
+  {
+    "objectID": "ensino/comparando-numeros-naturais.html#diferente-o-sinal",
+    "href": "ensino/comparando-numeros-naturais.html#diferente-o-sinal",
+    "title": "Comparando Números Naturais: maior, menor, igual ou diferente?",
+    "section": "Diferente: o sinal ≠",
+    "text": "Diferente: o sinal ≠\nPor fim, o número de maçãs é diferente do número de bananas: 10 maçãs e 12 bananas. Como escrevo isso?\n\\[10 \\neq 12\\]\nRepare: é o sinal de igual cortado por um tracinho inclinado. O corte é justamente o “não”: não é igual, ou seja, diferente. Lemos: “dez é diferente de doze”.\nResumindo os quatro símbolos:\n\n\n\nSímbolo\nComo se lê\nExemplo da cesta\n\n\n\n\n\\(&gt;\\)\né maior que\n\\(10 &gt; 5\\) (maçãs e peras)\n\n\n\\(&lt;\\)\né menor que\n\\(2 &lt; 5\\) (abacaxis e peras)\n\n\n\\(=\\)\né igual a\n\\(12 = 12\\) (ovos e bananas)\n\n\n\\(\\neq\\)\né diferente de\n\\(10 \\neq 12\\) (maçãs e bananas)"
+  },
+  {
+    "objectID": "ensino/comparando-numeros-naturais.html#a-dica-do-7-e-do-4",
+    "href": "ensino/comparando-numeros-naturais.html#a-dica-do-7-e-do-4",
+    "title": "Comparando Números Naturais: maior, menor, igual ou diferente?",
+    "section": "A dica do 7 e do 4",
+    "text": "A dica do 7 e do 4\nO igual e o diferente as pessoas costumam guardar fácil. Mas o maior e o menor… esses dois são muito parecidos e confundem muita gente! Então tenho uma dica para você nunca mais esquecer.\n\nPegue o sinal de maior \\(&gt;\\) e coloque um traço em cima. Ele vira o número 7!\nPegue o sinal de menor \\(&lt;\\) e coloque um traço em pé, cortando ele. Ele vira o número 4!\n\n\n\n\n\n\nE qual é maior, 7 ou 4? O 7, claro! Então:\n\no sinal que vira 7 é o de maior (\\(&gt;\\));\no sinal que vira 4 é o de menor (\\(&lt;\\)).\n\nÉ só uma dica para ajudar a guardar, mas funciona que é uma beleza!\n\n\n\n\n\n\nDicaOutra forma de olhar\n\n\n\nRepare que o sinal sempre fica com a boca aberta para o número maior e com a ponta virada para o menor. Em \\(10 &gt; 5\\), a abertura está do lado do 10. Em \\(2 &lt; 5\\), a abertura está do lado do 5."
+  },
+  {
+    "objectID": "ensino/comparando-numeros-naturais.html#ordem-crescente-e-decrescente",
+    "href": "ensino/comparando-numeros-naturais.html#ordem-crescente-e-decrescente",
+    "title": "Comparando Números Naturais: maior, menor, igual ou diferente?",
+    "section": "Ordem crescente e decrescente",
+    "text": "Ordem crescente e decrescente\nAgora vamos colocar em ordem os números que representam as quantidades da nossa cesta: 10, 5, 2, 12 e 12.\nUma forma bem visual de fazer isso é usar a reta numérica. Nela, quanto mais para a direita, maior o número:\n\n\n\n\n\nOrdem crescente é do menor para o maior. É só ler a reta da esquerda para a direita:\n\\[2 &lt; 5 &lt; 10 &lt; 12 = 12\\]\nTudo bem que o 12 aparece duas vezes (bananas e ovos). Quando dois números são iguais, eles ficam lado a lado, com o sinal de igual entre eles.\nOrdem decrescente é do maior para o menor. É só inverter:\n\\[12 = 12 &gt; 10 &gt; 5 &gt; 2\\]\nGuarde bem esses dois nomes, porque são importantíssimos em matemática:\n\ncrescente: do menor para o maior (o número vai crescendo);\ndecrescente: do maior para o menor (o número vai diminuindo)."
+  },
+  {
+    "objectID": "ensino/comparando-numeros-naturais.html#e-quando-os-números-são-grandes",
+    "href": "ensino/comparando-numeros-naturais.html#e-quando-os-números-são-grandes",
+    "title": "Comparando Números Naturais: maior, menor, igual ou diferente?",
+    "section": "E quando os números são grandes?",
+    "text": "E quando os números são grandes?\nCom 10 maçãs e 5 peras é fácil, a gente quase “vê” a quantidade. Mas e para comparar 243 com 134? Ou 39 com 1.520? Aí vale seguir dois passos.\nPasso 1: conte os algarismos. Entre números naturais, quem tem mais algarismos é maior.\n\n\\(39\\) tem 2 algarismos e \\(1.520\\) tem 4 algarismos. Logo, \\(39 &lt; 1.520\\).\n\nPasso 2: se tiverem a mesma quantidade de algarismos, compare da esquerda para a direita. O primeiro algarismo diferente decide.\n\n\\(243\\) e \\(134\\) têm 3 algarismos cada. Começando pela esquerda (as centenas): \\(2 &gt; 1\\). Pronto, já decidiu: \\(243 &gt; 134\\).\n\\(739\\) e \\(734\\): centenas iguais (\\(7 = 7\\)), dezenas iguais (\\(3 = 3\\)), unidades \\(9 &gt; 4\\). Então \\(739 &gt; 734\\).\n\nPor que funciona? Porque o algarismo da esquerda vale mais. No \\(243\\), o 2 vale 200; no \\(134\\), o 1 vale só 100. Mesmo que o resto do \\(134\\) fosse o maior possível, \\(199\\), ainda seria menor que \\(200\\)."
+  },
+  {
+    "objectID": "ensino/comparando-numeros-naturais.html#os-anos-também-são-números",
+    "href": "ensino/comparando-numeros-naturais.html#os-anos-também-são-números",
+    "title": "Comparando Números Naturais: maior, menor, igual ou diferente?",
+    "section": "Os anos também são números!",
+    "text": "Os anos também são números!\nDatas também são números naturais, então também dá para comparar. Veja algumas datas históricas:\n\nDescobrimento do Brasil: 1500\nProclamação da República: 1889\nChegada do homem à Lua: 1969\nÚltima Copa do Mundo de futebol: 2022\n\n\n\n\n\n\nQuanto maior o ano, mais recente é o acontecimento. Como \\(2022 &gt; 1969 &gt; 1889 &gt; 1500\\), a Copa é a mais recente e o descobrimento é o mais antigo.\nE se eu quiser saber quantos anos se passaram do descobrimento até a Proclamação da República? Aí entra uma subtração:\n\\[1889 - 1500 = 389 \\text{ anos}\\]\nNão se preocupe, vamos ver soma e subtração com detalhes mais para frente. Mas eu sei que você já sabe fazer esse tipo de conta, então estou só adiantando!"
+  },
+  {
+    "objectID": "ensino/comparando-numeros-naturais.html#agora-é-com-você-exercícios",
+    "href": "ensino/comparando-numeros-naturais.html#agora-é-com-você-exercícios",
+    "title": "Comparando Números Naturais: maior, menor, igual ou diferente?",
+    "section": "Agora é com você: exercícios",
+    "text": "Agora é com você: exercícios\nPara ver se você fixou, faça os exercícios abaixo. São bem tranquilos!\n1. Preencha com os sinais \\(&gt;\\), \\(&lt;\\) ou \\(=\\):\n\n\\(12\\) ___ \\(4\\)\n\\(25\\) ___ \\(65\\)\n\\(64\\) ___ \\(25\\)\n\\(243\\) ___ \\(134\\)\n\\(10\\) ___ \\(10\\)\n\\(39\\) ___ \\(1.520\\)\n\n2. Coloque os números abaixo em ordem crescente (do menor para o maior) e depois em ordem decrescente (do maior para o menor):\n\\[739 \\quad 44 \\quad 15 \\quad 3 \\quad 204 \\quad 83 \\quad 12\\]\n3. Com as datas históricas da seção anterior, responda:\n\nO que aconteceu primeiro: a chegada do homem à Lua ou o seu nascimento?\nQuantos anos depois do descobrimento do Brasil foi proclamada a República?\nQual é o acontecimento mais recente da lista?\n\n4. Escreva como se lê:\n\n\\(25\\)\n\\(207\\)\n\\(233\\)\n\\(90\\)\n\\(125\\)\n\n\n\n\n\n\n\nNotaGabarito (clique para abrir)\n\n\n\n\n\n1. a) \\(12 &gt; 4\\) b) \\(25 &lt; 65\\) c) \\(64 &gt; 25\\) d) \\(243 &gt; 134\\) e) \\(10 = 10\\) f) \\(39 &lt; 1.520\\)\n2. Crescente: \\(3 &lt; 12 &lt; 15 &lt; 44 &lt; 83 &lt; 204 &lt; 739\\) Decrescente: \\(739 &gt; 204 &gt; 83 &gt; 44 &gt; 15 &gt; 12 &gt; 3\\)\n3. a) Depende do seu ano de nascimento! Se você nasceu depois de 1969, a chegada à Lua veio primeiro. b) \\(1889 - 1500 = 389\\) anos. c) A última Copa do Mundo, em 2022.\n4. a) vinte e cinco b) duzentos e sete c) duzentos e trinta e três d) noventa e) cento e vinte e cinco"
+  },
+  {
+    "objectID": "ensino/comparando-numeros-naturais.html#a-aula-em-vídeo",
+    "href": "ensino/comparando-numeros-naturais.html#a-aula-em-vídeo",
+    "title": "Comparando Números Naturais: maior, menor, igual ou diferente?",
+    "section": "A aula em vídeo",
+    "text": "A aula em vídeo\nSe preferir ver a explicação no quadro, a aula está aqui:"
+  },
+  {
+    "objectID": "ensino/comparando-numeros-naturais.html#para-fechar",
+    "href": "ensino/comparando-numeros-naturais.html#para-fechar",
+    "title": "Comparando Números Naturais: maior, menor, igual ou diferente?",
+    "section": "Para fechar",
+    "text": "Para fechar\nComparar números parece simples, e é! Mas é um passo importante na sua caminhada para aprender matemática básica. A dificuldade vai aumentando aos poucos, conforme o conteúdo avança, de forma natural, sem forçar nada.\nFaça os exercícios, que você vai ganhando confiança. E não deixe as dúvidas passarem: deixe nos comentários do vídeo ou me mande uma mensagem. Vamos conversando!\nValeu, abraço e até a próxima!"
   }
 ]
