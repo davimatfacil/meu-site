@@ -16,6 +16,51 @@ Professor universitário desde 2010, com **24 anos de experiência** em Matemát
 
 ---
 
+## 📝 Artigos
+
+Reflexões e explicações sobre matemática aplicada e aplicações reais.
+
+### ✝️ Fé e Ciência
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-6}
+#### [O Galinheiro de Descartes](galinheiro-de-descartes.html)
+*Otimização | Cálculo Diferencial*
+
+Como um problema simples de galinheiro revela o poder da derivada — e por que o homem de exatas é um Imitador do Criador.
+
+[Ler artigo →](galinheiro-de-descartes.html){.btn .btn-outline-primary}
+:::
+
+::: {.g-col-12 .g-col-md-6}
+#### [Números Primos, Átomos e Criação](numeros-primos-atomos-e-criacao.html)
+*Teoria dos Números | Criptografia | Reflexão*
+
+Os números que não se misturam com ninguém — e o que o Teorema Fundamental da Aritmética revela sobre o Criador.
+
+[Ler artigo →](numeros-primos-atomos-e-criacao.html){.btn .btn-outline-primary}
+:::
+
+:::
+
+### 📊 Estatística
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-6}
+#### [Quanto Vale uma Casa? A Estatística que Responde](precificando-imoveis.html)
+*Regressão | Estatística | R*
+
+Como construir um modelo de regressão múltipla para precificar imóveis: da correlação até a previsão.
+
+[Ler artigo →](precificando-imoveis.html){.btn .btn-outline-primary}
+:::
+
+:::
+
+---
+
 ## 🎥 Aulas Demonstrativas
 
 Veja exemplos do meu método de ensino:
@@ -83,44 +128,6 @@ Dica rápida e prática para manipulação de dados em R.
 [Ver Mais no Canal →](https://www.youtube.com/@DaviRocha_ML){.btn .btn-danger target="_blank"}
 
 ---
-
----
-
-## 📝 Artigos
-
-Reflexões e explicações sobre matemática aplicada e aplicações reais.
-
-::: {.grid}
-
-::: {.g-col-12 .g-col-md-6}
-### [Quanto Vale uma Casa? A Estatística que Responde](precificando-imoveis.html)
-*Regressão | Estatística | R*
-
-Como construir um modelo de regressão múltipla para precificar imóveis: da correlação até a previsão.
-
-[Ler artigo →](precificando-imoveis.html){.btn .btn-outline-primary}
-:::
-
-::: {.g-col-12 .g-col-md-6}
-### [O Galinheiro de Descartes](galinheiro-de-descartes.html)
-*Otimização | Cálculo Diferencial*
-
-Como um problema simples de galinheiro revela o poder da derivada — e por que o homem de exatas é um Imitador do Criador.
-
-[Ler artigo →](galinheiro-de-descartes.html){.btn .btn-outline-primary}
-:::
-
-::: {.g-col-12 .g-col-md-6}
-### [Números Primos, Átomos e Criação](numeros-primos-atomos-e-criacao.html)
-*Teoria dos Números | Criptografia | Reflexão*
-
-Os números que não se misturam com ninguém — e o que o Teorema Fundamental da Aritmética revela sobre o Criador.
-
-[Ler artigo →](numeros-primos-atomos-e-criacao.html){.btn .btn-outline-primary}
-:::
-
-:::
-
 
 ## 📚 Aulas Particulares
 
