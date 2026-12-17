@@ -59,6 +59,21 @@ Como construir um modelo de regressão múltipla para precificar imóveis: da co
 
 :::
 
+### 🤖 Machine Learning
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-6}
+#### [Mesma Ferramenta, Objetivos Diferentes](inferencia-vs-machine-learning.html)
+*Inferência | Machine Learning | Python*
+
+A mesma regressão com duas perguntas: explicar um efeito com incerteza ou prever bem o próximo caso. Contas na mão, previsão de visitantes por semana e o alerta de vazamento.
+
+[Ler artigo →](inferencia-vs-machine-learning.html){.btn .btn-outline-primary}
+:::
+
+:::
+
 ### 🔢 Matemática Básica
 
 ::: {.grid}

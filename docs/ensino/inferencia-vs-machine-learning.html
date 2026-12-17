@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="prof. Davi Rocha">
+
+<title>Mesma Ferramenta, Objetivos Diferentes: Inferência Estatística × Machine Learning – Davi Rocha</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-5f41be93545d124fc90ff267e04a418c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Procurar"
+  }
+}</script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-C3WERYEY0W"></script>
+
+<script type="text/javascript">
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-C3WERYEY0W', { 'anonymize_ip': true});
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="css/styles.css">
+<meta property="og:title" content="Mesma Ferramenta, Objetivos Diferentes: Inferência Estatística × Machine Learning – Davi Rocha">
+<meta property="og:description" content="Cientista de dados e professor: consultoria estatística, dashboards (R-Shiny/Streamlit), IA em saúde e aulas de Matemática e Estatística.">
+<meta property="og:image" content="https://davimatfacil.github.io/meu-site/ensino/imagens/infml_capa.png">
+<meta property="og:site_name" content="Davi Rocha">
+<meta property="og:image:height" content="428">
+<meta property="og:image:width" content="1045">
+<meta name="twitter:title" content="Mesma Ferramenta, Objetivos Diferentes: Inferência Estatística × Machine Learning – Davi Rocha">
+<meta name="twitter:description" content="Cientista de dados e professor: consultoria estatística, dashboards (R-Shiny/Streamlit), IA em saúde e aulas de Matemática e Estatística.">
+<meta name="twitter:image" content="https://davimatfacil.github.io/meu-site/ensino/imagens/infml_capa.png">
+<meta name="twitter:image-height" content="428">
+<meta name="twitter:image-width" content="1045">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Davi Rocha</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Procurar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Alternar de navegação" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Início</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../servicos.html"> 
+<span class="menu-text">Serviços</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">Sobre</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../projetos/index.html"> 
+<span class="menu-text">Projetos</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../ensino/index.html"> 
+<span class="menu-text">Ensino</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../jogos/index.html"> 
+<span class="menu-text">Jogos</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../contato.html"> 
+<span class="menu-text">Contato</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/davimatfacil"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/davi-rocha-27a24b33/"> <i class="bi bi-linkedin" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.youtube.com/@DaviRocha_ML"> <i class="bi bi-youtube" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="mailto:davimatfacil@gmail.com"> <i class="bi bi-envelope" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Nesta página</h2>
+   
+  <ul>
+  <li><a href="#duas-pessoas-a-mesma-planilha" id="toc-duas-pessoas-a-mesma-planilha" class="nav-link active" data-scroll-target="#duas-pessoas-a-mesma-planilha">Duas pessoas, a mesma planilha</a></li>
+  <li><a href="#antes-do-método-a-pergunta" id="toc-antes-do-método-a-pergunta" class="nav-link" data-scroll-target="#antes-do-método-a-pergunta">Antes do método, a pergunta</a></li>
+  <li><a href="#a-mesma-ferramenta-uma-regressão-com-10-pacientes" id="toc-a-mesma-ferramenta-uma-regressão-com-10-pacientes" class="nav-link" data-scroll-target="#a-mesma-ferramenta-uma-regressão-com-10-pacientes">1. A mesma ferramenta: uma regressão com 10 pacientes</a></li>
+  <li><a href="#os-óculos-da-inferência-quanto-vale-o-b-e-com-que-certeza" id="toc-os-óculos-da-inferência-quanto-vale-o-b-e-com-que-certeza" class="nav-link" data-scroll-target="#os-óculos-da-inferência-quanto-vale-o-b-e-com-que-certeza">2. Os óculos da inferência: quanto vale o <span class="math inline">\(b\)</span>, e com que certeza?</a></li>
+  <li><a href="#os-óculos-do-machine-learning-quanto-eu-erro-em-quem-não-vi" id="toc-os-óculos-do-machine-learning-quanto-eu-erro-em-quem-não-vi" class="nav-link" data-scroll-target="#os-óculos-do-machine-learning-quanto-eu-erro-em-quem-não-vi">3. Os óculos do machine learning: quanto eu erro em quem não vi?</a></li>
+  <li><a href="#onde-os-dois-mundos-discordam" id="toc-onde-os-dois-mundos-discordam" class="nav-link" data-scroll-target="#onde-os-dois-mundos-discordam">4. Onde os dois mundos discordam</a>
+  <ul class="collapse">
+  <li><a href="#significativo-não-quer-dizer-útil-para-prever" id="toc-significativo-não-quer-dizer-útil-para-prever" class="nav-link" data-scroll-target="#significativo-não-quer-dizer-útil-para-prever">Significativo não quer dizer útil para prever</a></li>
+  <li><a href="#útil-para-prever-não-quer-dizer-que-explica" id="toc-útil-para-prever-não-quer-dizer-que-explica" class="nav-link" data-scroll-target="#útil-para-prever-não-quer-dizer-que-explica">Útil para prever não quer dizer que explica</a></li>
+  </ul></li>
+  <li><a href="#outro-cenário-prever-visitantes-de-um-parque-por-semana" id="toc-outro-cenário-prever-visitantes-de-um-parque-por-semana" class="nav-link" data-scroll-target="#outro-cenário-prever-visitantes-de-um-parque-por-semana">5. Outro cenário: prever visitantes de um parque por semana</a>
+  <ul class="collapse">
+  <li><a href="#a-leitura-da-inferência" id="toc-a-leitura-da-inferência" class="nav-link" data-scroll-target="#a-leitura-da-inferência">A leitura da inferência</a></li>
+  <li><a href="#a-leitura-do-machine-learning" id="toc-a-leitura-do-machine-learning" class="nav-link" data-scroll-target="#a-leitura-do-machine-learning">A leitura do machine learning</a></li>
+  </ul></li>
+  <li><a href="#fazendo-no-python" id="toc-fazendo-no-python" class="nav-link" data-scroll-target="#fazendo-no-python">6. Fazendo no Python</a></li>
+  <li><a href="#resumindo-lado-a-lado" id="toc-resumindo-lado-a-lado" class="nav-link" data-scroll-target="#resumindo-lado-a-lado">7. Resumindo lado a lado</a></li>
+  <li><a href="#o-que-aprendemos" id="toc-o-que-aprendemos" class="nav-link" data-scroll-target="#o-que-aprendemos">O que aprendemos</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Mesma Ferramenta, Objetivos Diferentes: Inferência Estatística × Machine Learning</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">Estatística</div>
+    <div class="quarto-category">Machine Learning</div>
+    <div class="quarto-category">Inferência</div>
+    <div class="quarto-category">Python</div>
+  </div>
+  </div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Autor</div>
+    <div class="quarto-title-meta-contents">
+             <p>prof. Davi Rocha </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Data de Publicação</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">25 de novembro de 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="duas-pessoas-a-mesma-planilha" class="level2">
+<h2 class="anchored" data-anchor-id="duas-pessoas-a-mesma-planilha">Duas pessoas, a mesma planilha</h2>
+<p>Imagine duas pessoas num hospital olhando para a mesma planilha de pacientes internados.</p>
+<p>A primeira é uma pesquisadora. Ela pergunta: <em>“Cada comorbidade a mais aumenta o tempo de internação? Em quantos dias? E com que certeza eu posso afirmar isso?”</em></p>
+<p>A segunda é um gestor de leitos. Ele pergunta: <em>“Esse paciente que acabou de chegar vai ficar quantos dias? Preciso saber para planejar os leitos da semana.”</em></p>
+<p>As duas abrem o Python, as duas rodam <strong>a mesma regressão linear</strong>, e as duas recebem a mesmíssima equação. Mesmo assim, estão fazendo trabalhos diferentes. A pesquisadora está fazendo <strong>inferência estatística</strong>. O gestor está fazendo <strong>machine learning</strong>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagens/infml_capa.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+<p>Muita gente acha que a diferença entre estatística e machine learning está na ferramenta: estatística seria “regressão”, e ML seria “rede neural, XGBoost, coisa moderna”. Não é. A diferença está no <strong>objetivo</strong>. E o objetivo muda tudo o que vem depois: o que você olha no resultado, como você testa o modelo e quais erros você precisa temer.</p>
+<p>Essa distinção aparece logo no capítulo 2 de <em>An Introduction to Statistical Learning</em> (o ISLR, de James, Witten, Hastie e Tibshirani), o livro que estou estudando, na seção que separa <strong>previsão</strong> de <strong>inferência</strong>. E tem até um artigo clássico só sobre isso, que recomendo muito: <em>“To Explain or to Predict?”</em>, de Galit Shmueli (2010). Neste texto eu vou mostrar essa diferença com contas que dá para fazer na mão.</p>
+<hr>
+</section>
+<section id="antes-do-método-a-pergunta" class="level2">
+<h2 class="anchored" data-anchor-id="antes-do-método-a-pergunta">Antes do método, a pergunta</h2>
+<p>Toda análise de dados começa com uma pergunta, e ela costuma cair em um de três tipos:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tipo</th>
+<th>A pergunta</th>
+<th>Exemplo no hospital</th>
+<th>Ferramenta típica</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Descrever</strong></td>
+<td>O que aconteceu?</td>
+<td>Qual foi o tempo médio de internação em 2025?</td>
+<td>Painéis e indicadores</td>
+</tr>
+<tr class="even">
+<td><strong>Explicar</strong></td>
+<td>Por que aconteceu?</td>
+<td>O que faz o tempo de internação aumentar?</td>
+<td>Inferência estatística</td>
+</tr>
+<tr class="odd">
+<td><strong>Prever</strong></td>
+<td>O que vai acontecer?</td>
+<td>Quantos dias este paciente vai ficar internado?</td>
+<td>Modelos preditivos (ML)</td>
+</tr>
+</tbody>
+</table>
+<p>Descrever é o que os painéis já fazem. O problema mora nas duas últimas linhas: para quem vê de fora, <strong>explicar</strong> e <strong>prever</strong> parecem a mesma coisa, porque as duas usam modelos. Mas são perguntas diferentes, e por isso têm réguas de sucesso diferentes.</p>
+<hr>
+</section>
+<section id="a-mesma-ferramenta-uma-regressão-com-10-pacientes" class="level2">
+<h2 class="anchored" data-anchor-id="a-mesma-ferramenta-uma-regressão-com-10-pacientes">1. A mesma ferramenta: uma regressão com 10 pacientes</h2>
+<p>Vamos trabalhar com uma tabela pequena, de valores ilustrativos, para conseguir fazer tudo na mão. Cada linha é um paciente; <span class="math inline">\(x\)</span> é o número de comorbidades e <span class="math inline">\(y\)</span> são os dias de internação.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Paciente</th>
+<th>P1</th>
+<th>P2</th>
+<th>P3</th>
+<th>P4</th>
+<th>P5</th>
+<th>P6</th>
+<th>P7</th>
+<th>P8</th>
+<th>P9</th>
+<th>P10</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Comorbidades (<span class="math inline">\(x\)</span>)</td>
+<td>0</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>4</td>
+<td>2</td>
+<td>0</td>
+<td>3</td>
+<td>1</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>Dias (<span class="math inline">\(y\)</span>)</td>
+<td>2</td>
+<td>9</td>
+<td>6</td>
+<td>3</td>
+<td>12</td>
+<td>5</td>
+<td>3</td>
+<td>8</td>
+<td>4</td>
+<td>11</td>
+</tr>
+</tbody>
+</table>
+<p>O modelo é a velha conhecida reta de regressão:</p>
+<p><span class="math display">\[\hat{y} = a + b\,x\]</span></p>
+<p>O <span class="math inline">\(a\)</span> é o ponto de partida (os dias esperados para quem não tem comorbidade) e o <span class="math inline">\(b\)</span> é a inclinação (quantos dias a mais cada comorbidade acrescenta). Encontrar <span class="math inline">\(a\)</span> e <span class="math inline">\(b\)</span> pelo método dos mínimos quadrados é igual para os dois mundos. Vamos fazer a conta.</p>
+<p><strong>Passo 1: as médias.</strong></p>
+<p><span class="math display">\[\bar{x} = \frac{0+3+2+1+4+2+0+3+1+4}{10} = \frac{20}{10} = 2 \qquad \bar{y} = \frac{63}{10} = 6{,}3\]</span></p>
+<p><strong>Passo 2: os desvios em relação à média.</strong> Para cada paciente, calculamos quanto ele se afasta da média em <span class="math inline">\(x\)</span> e em <span class="math inline">\(y\)</span>, e multiplicamos:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Paciente</th>
+<th><span class="math inline">\(x - 2\)</span></th>
+<th><span class="math inline">\(y - 6{,}3\)</span></th>
+<th><span class="math inline">\((x-2)(y-6{,}3)\)</span></th>
+<th><span class="math inline">\((x-2)^2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P1</td>
+<td>−2</td>
+<td>−4,3</td>
+<td>8,6</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>P2</td>
+<td>1</td>
+<td>2,7</td>
+<td>2,7</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>P3</td>
+<td>0</td>
+<td>−0,3</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>P4</td>
+<td>−1</td>
+<td>−3,3</td>
+<td>3,3</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>P5</td>
+<td>2</td>
+<td>5,7</td>
+<td>11,4</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>P6</td>
+<td>0</td>
+<td>−1,3</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>P7</td>
+<td>−2</td>
+<td>−3,3</td>
+<td>6,6</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>P8</td>
+<td>1</td>
+<td>1,7</td>
+<td>1,7</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>P9</td>
+<td>−1</td>
+<td>−2,3</td>
+<td>2,3</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>P10</td>
+<td>2</td>
+<td>4,7</td>
+<td>9,4</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td><strong>Soma</strong></td>
+<td></td>
+<td></td>
+<td><strong>46</strong></td>
+<td><strong>20</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Passo 3: os coeficientes.</strong></p>
+<p><span class="math display">\[b = \frac{\sum (x-\bar{x})(y-\bar{y})}{\sum (x-\bar{x})^2} = \frac{46}{20} = 2{,}3 \qquad a = \bar{y} - b\,\bar{x} = 6{,}3 - 2{,}3 \times 2 = 1{,}7\]</span></p>
+<p>A equação ajustada é:</p>
+<p><span class="math display">\[\widehat{\text{dias}} = 1{,}7 + 2{,}3 \times \text{comorbidades}\]</span></p>
+<p>Até aqui, a pesquisadora e o gestor fizeram exatamente a mesma coisa. Agora os caminhos se separam.</p>
+<hr>
+</section>
+<section id="os-óculos-da-inferência-quanto-vale-o-b-e-com-que-certeza" class="level2">
+<h2 class="anchored" data-anchor-id="os-óculos-da-inferência-quanto-vale-o-b-e-com-que-certeza">2. Os óculos da inferência: quanto vale o <span class="math inline">\(b\)</span>, e com que certeza?</h2>
+<p>A pesquisadora não está interessada em um paciente específico. Ela quer saber sobre o <strong>efeito</strong>: cada comorbidade a mais acrescenta 2,3 dias. Mas esse 2,3 veio de apenas 10 pacientes. Se eu pegasse outros 10, sairia exatamente 2,3? Claro que não. Então a pergunta da inferência é: <strong>quanto esse número poderia variar se eu repetisse o estudo?</strong></p>
+<p><strong>Passo 1: quanto o modelo erra (os resíduos).</strong> Para cada paciente, comparo o real com o previsto pela reta:</p>
+<ul>
+<li>Quem tem 0 comorbidades: previsto <span class="math inline">\(1{,}7\)</span>. Quem tem 1: <span class="math inline">\(4{,}0\)</span>. Quem tem 2: <span class="math inline">\(6{,}3\)</span>. Quem tem 3: <span class="math inline">\(8{,}6\)</span>. Quem tem 4: <span class="math inline">\(10{,}9\)</span>.</li>
+<li>Resíduos: P1 <span class="math inline">\(= 2 - 1{,}7 = 0{,}3\)</span>; P2 <span class="math inline">\(= 9 - 8{,}6 = 0{,}4\)</span>; P3 <span class="math inline">\(= -0{,}3\)</span>; P4 <span class="math inline">\(= -1{,}0\)</span>; P5 <span class="math inline">\(= 1{,}1\)</span>; P6 <span class="math inline">\(= -1{,}3\)</span>; P7 <span class="math inline">\(= 1{,}3\)</span>; P8 <span class="math inline">\(= -0{,}6\)</span>; P9 <span class="math inline">\(= 0\)</span>; P10 <span class="math inline">\(= 0{,}1\)</span>.</li>
+</ul>
+<p>Somando os quadrados: <span class="math inline">\(0{,}09 + 0{,}16 + 0{,}09 + 1 + 1{,}21 + 1{,}69 + 1{,}69 + 0{,}36 + 0 + 0{,}01 = 6{,}3\)</span>.</p>
+<p><strong>Passo 2: a variância dos resíduos.</strong> Dividimos por <span class="math inline">\(n - 2 = 8\)</span> (perdemos 2 graus de liberdade porque estimamos <span class="math inline">\(a\)</span> e <span class="math inline">\(b\)</span>):</p>
+<p><span class="math display">\[s^2 = \frac{6{,}3}{8} = 0{,}7875\]</span></p>
+<p><strong>Passo 3: o erro-padrão do <span class="math inline">\(b\)</span>.</strong></p>
+<p><span class="math display">\[EP(b) = \sqrt{\frac{s^2}{\sum (x-\bar{x})^2}} = \sqrt{\frac{0{,}7875}{20}} = \sqrt{0{,}039} \approx 0{,}198\]</span></p>
+<p><strong>Passo 4: o intervalo de confiança de 95%.</strong> Com 8 graus de liberdade, o valor da tabela t é 2,306:</p>
+<p><span class="math display">\[2{,}3 \pm 2{,}306 \times 0{,}198 = 2{,}3 \pm 0{,}46 \quad\Rightarrow\quad [\,1{,}84 \;;\; 2{,}76\,]\]</span></p>
+<p><strong>Passo 5: o teste.</strong> A estatística <span class="math inline">\(t = 2{,}3 / 0{,}198 \approx 11{,}6\)</span> é enorme, e o p-valor fica abaixo de 0,001.</p>
+<p>A conclusão da pesquisadora é uma frase sobre o mundo: <em>“cada comorbidade a mais está associada a algo entre 1,8 e 2,8 dias a mais de internação, com 95% de confiança”</em>. Repare que em nenhum momento ela testou o modelo em pacientes novos. Não era essa a pergunta.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Uma palavra cuidadosa: “associada”
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Escrevi <em>associada</em>, não <em>causa</em>. Para afirmar causa, a inferência precisa de mais coisa: um estudo bem desenhado, ou um bom raciocínio sobre os fatores de confusão (o tema do meu artigo sobre o <a href="../projetos/paradoxo-de-simpson.html">Paradoxo de Simpson</a>). O p-valor sozinho não prova causa.</p>
+</div>
+</div>
+<hr>
+</section>
+<section id="os-óculos-do-machine-learning-quanto-eu-erro-em-quem-não-vi" class="level2">
+<h2 class="anchored" data-anchor-id="os-óculos-do-machine-learning-quanto-eu-erro-em-quem-não-vi">3. Os óculos do machine learning: quanto eu erro em quem não vi?</h2>
+<p>O gestor de leitos não se importa muito se o <span class="math inline">\(b\)</span> é 2,3 ou 2,1. Ele quer saber uma coisa: <strong>quando chegar um paciente novo, quanto a minha previsão vai errar?</strong></p>
+<p>E aqui está o ponto central: medir o erro nos mesmos pacientes que usei para ajustar a reta é trapaça, porque o modelo já “viu” as respostas. É como avaliar um aluno com a mesma lista de exercícios que ele resolveu em casa, com o gabarito ao lado. Então o ML faz algo que a inferência não costuma fazer: <strong>esconde uma parte dos dados</strong>.</p>
+<p><strong>Passo 1: separar treino e teste.</strong> Guardamos 3 pacientes (P3, P6 e P9) numa gaveta e ajustamos a reta só com os outros 7.</p>
+<p>Fazendo as mesmas contas da seção 1, só com os 7 do treino, a reta sai um pouco diferente:</p>
+<p><span class="math display">\[\widehat{\text{dias}} = 1{,}95 + 2{,}29 \times \text{comorbidades}\]</span></p>
+<p><strong>Passo 2: prever os pacientes da gaveta.</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Paciente</th>
+<th>Comorbidades</th>
+<th>Real</th>
+<th>Previsto</th>
+<th>Erro absoluto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P3</td>
+<td>2</td>
+<td>6</td>
+<td><span class="math inline">\(1{,}95 + 2{,}29 \times 2 = 6{,}53\)</span></td>
+<td>0,53</td>
+</tr>
+<tr class="even">
+<td>P6</td>
+<td>2</td>
+<td>5</td>
+<td>6,53</td>
+<td>1,53</td>
+</tr>
+<tr class="odd">
+<td>P9</td>
+<td>1</td>
+<td>4</td>
+<td><span class="math inline">\(1{,}95 + 2{,}29 \times 1 = 4{,}24\)</span></td>
+<td>0,24</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Passo 3: o erro médio absoluto (MAE).</strong></p>
+<p><span class="math display">\[MAE = \frac{0{,}53 + 1{,}53 + 0{,}24}{3} \approx 0{,}77 \text{ dia}\]</span></p>
+<p><strong>Passo 4: comparar com um chute.</strong> Um modelo só vale a pena se ganhar de uma regra simples. O chute mais simples é prever para todo mundo a média do treino, 6,86 dias. Os erros do chute seriam <span class="math inline">\(0{,}86\)</span>, <span class="math inline">\(1{,}86\)</span> e <span class="math inline">\(2{,}86\)</span>, com média de <strong>1,86 dia</strong>. O modelo erra <strong>0,77</strong>: corta o erro em cerca de 59%.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagens/infml_dois_oculos.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+<p>A conclusão do gestor é uma frase sobre o desempenho: <em>“em pacientes que o modelo nunca viu, eu erro em média menos de 1 dia, bem menos do que o chute”</em>. Ele nem olhou para o p-valor.</p>
+<hr>
+</section>
+<section id="onde-os-dois-mundos-discordam" class="level2">
+<h2 class="anchored" data-anchor-id="onde-os-dois-mundos-discordam">4. Onde os dois mundos discordam</h2>
+<p>Até aqui parece que é só uma questão de gosto: um olha o <span class="math inline">\(b\)</span>, o outro olha o erro. Mas há situações em que <strong>um diz sim e o outro diz não</strong>. Vou mostrar duas, com dados simulados.</p>
+<section id="significativo-não-quer-dizer-útil-para-prever" class="level3">
+<h3 class="anchored" data-anchor-id="significativo-não-quer-dizer-útil-para-prever">Significativo não quer dizer útil para prever</h3>
+<p>Simulei 20.000 internações. O tempo de internação depende das comorbidades e, um pouquinho, de o paciente ter sido internado numa segunda-feira (um efeito de 0,25 dia, que eu coloquei de propósito na simulação). Ajustei dois modelos com 15.000 pacientes e testei nos outros 5.000:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Modelo</th>
+<th>Coeficiente de “segunda-feira”</th>
+<th>p-valor</th>
+<th>Erro médio no teste</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Só comorbidades</td>
+<td>(não entra)</td>
+<td>(não entra)</td>
+<td>1,619 dia</td>
+</tr>
+<tr class="even">
+<td>Comorbidades + segunda-feira</td>
+<td>0,20 dia</td>
+<td>0,000002</td>
+<td>1,617 dia</td>
+</tr>
+</tbody>
+</table>
+<p>Para a inferência, “segunda-feira” é um achado: o p-valor é minúsculo e o efeito existe de verdade (eu sei, porque eu o coloquei lá). Para a previsão, a variável é praticamente inútil: o erro caiu <strong>0,002 dia</strong>, o que dá uns 3 minutos.</p>
+<p>Por que isso acontece? Com 15.000 pacientes, o erro-padrão fica tão pequeno que até um efeito miúdo vira “significativo”. O p-valor responde <em>“esse efeito é diferente de zero?”</em>, e não <em>“esse efeito ajuda a acertar?”</em>.</p>
+</section>
+<section id="útil-para-prever-não-quer-dizer-que-explica" class="level3">
+<h3 class="anchored" data-anchor-id="útil-para-prever-não-quer-dizer-que-explica">Útil para prever não quer dizer que explica</h3>
+<p>Agora o contrário. Imagine a variável “número de exames pedidos no primeiro dia”. Pacientes mais graves recebem mais exames e ficam mais tempo internados. Na simulação, os exames <strong>não causam nada</strong>: eles só acompanham a gravidade.</p>
+<ul>
+<li>Num modelo só com exames, cada exame a mais vem associado a <strong>0,67 dia</strong> a mais de internação, com p-valor praticamente zero. Para prever, ótimo: é uma variável fácil de obter no primeiro dia e que acerta bastante.</li>
+<li>Quando coloco as comorbidades no mesmo modelo, o efeito dos exames vai para <strong>−0,01 dia</strong>, com p-valor de 0,43. Ele some.</li>
+</ul>
+<p>Para o ML, usar os exames como preditor é legítimo, desde que eles existam no momento da previsão. Para a inferência, concluir que <em>“pedir menos exames encurta a internação”</em> seria um erro grave. A variável prevê bem justamente porque carrega informação de outra coisa.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Aviso</span>Alerta de vazamento de dados (o erro mais caro do ML)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Antes de colocar qualquer variável num modelo de previsão, faça duas perguntas:</p>
+<ol type="1">
+<li><strong>Ela estaria disponível no momento da previsão?</strong> Se quero prever, na admissão, quantos dias o paciente vai ficar, a <em>data da alta</em> não pode entrar: ela ainda não existe, e já contém a resposta.</li>
+<li><strong>Ela não é o desfecho com outro nome?</strong> Para prever infecção após cirurgia antes da cirurgia, o resultado da cultura feita depois é vazamento.</li>
+</ol>
+<p>Um modelo com vazamento parece excelente no teste e fracassa no uso real, sem avisar ninguém. Na inferência o perigo principal é outro: confundir associação com causa.</p>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="outro-cenário-prever-visitantes-de-um-parque-por-semana" class="level2">
+<h2 class="anchored" data-anchor-id="outro-cenário-prever-visitantes-de-um-parque-por-semana">5. Outro cenário: prever visitantes de um parque por semana</h2>
+<p>Até aqui olhamos pacientes, um por linha. Mas a mesma conversa vale para <strong>séries no tempo</strong>. Imagine a administração de um parque municipal (fictício) que quer prever quantos visitantes terá em cada semana, para escalar monitores, limpeza e segurança. Os números são <strong>todos simulados</strong>.</p>
+<p>O movimento muda com o calendário: nas <strong>férias escolares</strong> vem mais gente, e uma semana com <strong>feriado</strong> também enche mais. Como estamos contando pessoas, a ferramenta natural é um <strong>modelo de regressão de Poisson</strong> (um GLM de contagem):</p>
+<p><span class="math display">\[\log(\mu) = \beta_0 + \beta_1 \cdot \text{férias} + \beta_2 \cdot \text{feriado}\]</span></p>
+<p>Aqui <span class="math inline">\(\mu\)</span> é o número esperado de visitantes na semana, e férias e feriado valem 1 quando acontecem e 0 quando não. O logaritmo faz os efeitos virarem <strong>multiplicadores</strong>: <span class="math inline">\(e^{\beta}\)</span> diz por quanto a média é multiplicada.</p>
+<p>Ajustei esse modelo em cinco anos de semanas simuladas (2021 a 2025). E, de novo, o <strong>mesmo modelo</strong> responde a duas perguntas.</p>
+<section id="a-leitura-da-inferência" class="level3">
+<h3 class="anchored" data-anchor-id="a-leitura-da-inferência">A leitura da inferência</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Termo</th>
+<th>Coeficiente <span class="math inline">\(\beta\)</span></th>
+<th>Multiplicador <span class="math inline">\(e^{\beta}\)</span></th>
+<th>IC 95% do multiplicador</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Férias escolares</td>
+<td>0,338</td>
+<td>1,403</td>
+<td>1,352 a 1,455</td>
+</tr>
+<tr class="even">
+<td>Semana com feriado</td>
+<td>0,133</td>
+<td>1,142</td>
+<td>1,095 a 1,191</td>
+</tr>
+</tbody>
+</table>
+<p>Traduzindo: <strong>nas férias, o parque espera cerca de 40% mais visitantes</strong> (entre 35% e 46%), e uma semana com feriado traz cerca de 14% a mais.</p>
+<p>Dá para fazer a conta na mão. O <span class="math inline">\(e^{\beta_0}\)</span> dá a semana comum, sem férias e sem feriado: cerca de 4.316 visitantes.</p>
+<ul>
+<li>Semana de férias: <span class="math inline">\(4.316 \times 1{,}403 \approx 6.055\)</span>.</li>
+<li>Semana com feriado: <span class="math inline">\(4.316 \times 1{,}142 \approx 4.929\)</span>.</li>
+<li>Semana de férias <strong>e</strong> feriado: <span class="math inline">\(6.055 \times 1{,}142 \approx 6.915\)</span>. No modelo de Poisson os efeitos se <strong>multiplicam</strong>, não se somam.</li>
+</ul>
+<p>Para a inferência, um detalhe é crucial: contagens reais costumam variar mais do que o Poisson supõe (a chamada <strong>sobredispersão</strong>). Aqui a variância saiu dezenas de vezes maior que a média. Se eu ignorar isso, o erro-padrão sai pequeno demais, o intervalo fica estreito demais e o p-valor fica otimista demais. Por isso ajustei o modelo corrigindo a escala (um quase-Poisson); outra saída é a Binomial Negativa.</p>
+</section>
+<section id="a-leitura-do-machine-learning" class="level3">
+<h3 class="anchored" data-anchor-id="a-leitura-do-machine-learning">A leitura do machine learning</h3>
+<p>A administração não quer saber do 1,403. Quer saber se a previsão de cada semana presta. E aqui aparece uma diferença importante em relação à seção 3: <strong>em série temporal, não posso sortear a semana de teste</strong>. Se eu sortear, o modelo treina com semanas do futuro e “cola” na prova. As semanas vizinhas se parecem, e o embaralhamento destrói essa ordem.</p>
+<p>A forma honesta é a <strong>origem móvel</strong>: treino só com o passado, testo na semana seguinte, ando uma semana para a frente e repito.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagens/infml_origem_movel.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+<p>Fiz isso para as 52 semanas de 2025, sempre treinando com todas as semanas anteriores, e comparei com dois chutes simples:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Método</th>
+<th>Erro médio por semana (visitantes)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Poisson com férias e feriados</strong></td>
+<td><strong>479</strong></td>
+</tr>
+<tr class="even">
+<td>Chute: repetir a semana anterior</td>
+<td>714</td>
+</tr>
+<tr class="odd">
+<td>Chute: média das últimas 8 semanas</td>
+<td>762</td>
+</tr>
+</tbody>
+</table>
+<p>O modelo erra cerca de 33% menos do que o melhor chute. Repare que é contra o chute que se mede: um modelo sofisticado que não ganha de “repetir a semana passada” não serve para nada.</p>
+<p>O modelo também entrega uma faixa de 90%. Se ela estiver bem calibrada, cerca de 9 em cada 10 semanas devem cair dentro. Na simulação, caíram 49 das 52 (94%): a faixa está um pouco folgada, mas honesta.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagens/infml_visitantes_semanal.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+<p>Repare no começo das férias de julho: o chute “semana anterior” só percebe o aumento uma semana depois, porque está sempre olhando para trás. O modelo já sabe que vem férias, porque o calendário é conhecido com antecedência. Foi esse efeito que a inferência mediu (o 1,403), e é ele que a previsão usa. As duas leituras conversam.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Aviso</span>Um vazamento que parece inocente: a chuva
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Os pontos pretos pulam em volta da linha, e boa parte desse sobe e desce vem da chuva: semana chuvosa, parque vazio. Então é tentador pôr no modelo “quantos dias choveu na semana”. Na simulação, o erro médio cai de 479 para 206, uma melhora de 57%.</p>
+<p>Só que essa melhora não existe. Na segunda-feira, quando a escala da semana é feita, <strong>ninguém sabe quantos dias vão chover</strong>. O número de dias de chuva só existe depois que a semana acabou. É a primeira pergunta do alerta da seção 4: <em>essa variável estaria disponível na hora da previsão?</em> Aqui, não. A versão honesta usaria a <strong>previsão do tempo</strong> disponível na segunda, que é bem menos precisa.</p>
+<p>Para a <strong>inferência</strong>, ao contrário, a chuva observada é uma variável ótima: se a pergunta é <em>“quanto a chuva derruba as visitas?”</em>, olhar a semana já terminada é exatamente o certo. A mesma variável é legítima numa pergunta e vazamento na outra.</p>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="fazendo-no-python" class="level2">
+<h2 class="anchored" data-anchor-id="fazendo-no-python">6. Fazendo no Python</h2>
+<p>O código abaixo reproduz as duas leituras da seção 1 a 3, com a tabela de 10 pacientes.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.api <span class="im">as</span> sm</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"comorb"</span>: [<span class="dv">0</span>, <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">0</span>, <span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">4</span>],</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"dias"</span>:   [<span class="dv">2</span>, <span class="dv">9</span>, <span class="dv">6</span>, <span class="dv">3</span>, <span class="dv">12</span>, <span class="dv">5</span>, <span class="dv">3</span>, <span class="dv">8</span>, <span class="dv">4</span>, <span class="dv">11</span>],</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># ---------- Inferência: todos os dados, olhar o coeficiente ----------</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> sm.add_constant(df[[<span class="st">"comorb"</span>]])          <span class="co"># coluna de 1s para o "a"</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>modelo <span class="op">=</span> sm.OLS(df[<span class="st">"dias"</span>], X).fit()          <span class="co"># mínimos quadrados</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(modelo.params)                          <span class="co"># a = 1,7 ; b = 2,3</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(modelo.bse)                             <span class="co"># erro-padrão do b = 0,198</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(modelo.conf_int(alpha<span class="op">=</span><span class="fl">0.05</span>))            <span class="co"># IC 95% do b: 1,84 a 2,76</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co"># ---------- ML: separar treino e teste, olhar o erro ----------</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>teste <span class="op">=</span> df.index.isin([<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">8</span>])              <span class="co"># P3, P6 e P9 vão para a gaveta</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>treino <span class="op">=</span> df[<span class="op">~</span>teste]</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>m_treino <span class="op">=</span> sm.OLS(treino[<span class="st">"dias"</span>], sm.add_constant(treino[[<span class="st">"comorb"</span>]])).fit()</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>X_teste <span class="op">=</span> sm.add_constant(df.loc[teste, [<span class="st">"comorb"</span>]], has_constant<span class="op">=</span><span class="st">"add"</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>previsto <span class="op">=</span> m_treino.predict(X_teste)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>mae_modelo <span class="op">=</span> np.mean(np.<span class="bu">abs</span>(df.loc[teste, <span class="st">"dias"</span>] <span class="op">-</span> previsto))</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>mae_chute <span class="op">=</span> np.mean(np.<span class="bu">abs</span>(df.loc[teste, <span class="st">"dias"</span>] <span class="op">-</span> treino[<span class="st">"dias"</span>].mean()))</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(mae_modelo, <span class="dv">2</span>), <span class="bu">round</span>(mae_chute, <span class="dv">2</span>))   <span class="co"># 0,77 contra 1,86</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Como funciona, linha a linha:</p>
+<ul>
+<li><code>sm.add_constant</code> cria uma coluna de 1s. É ela que permite estimar o <span class="math inline">\(a\)</span> (o intercepto).</li>
+<li><code>sm.OLS(...).fit()</code> faz exatamente a conta do Passo 3: encontra o <span class="math inline">\(a\)</span> e o <span class="math inline">\(b\)</span> que minimizam a soma dos quadrados dos resíduos.</li>
+<li><code>modelo.bse</code> e <code>modelo.conf_int()</code> são a parte da <strong>inferência</strong>: o erro-padrão e o intervalo de confiança que calculamos na mão.</li>
+<li>Na parte do <strong>ML</strong>, <code>df.index.isin([2, 5, 8])</code> marca as linhas 2, 5 e 8 (o Python conta a partir de zero, então são P3, P6 e P9). O modelo é ajustado só com o treino.</li>
+<li><code>has_constant="add"</code> garante a coluna de 1s mesmo quando o teste tem poucas linhas.</li>
+<li>O MAE é a média dos erros absolutos, e comparamos com o chute da média do treino.</li>
+</ul>
+<p>Note que a mesma biblioteca, e até a mesma função, serve aos dois objetivos. O que muda é <strong>o que você imprime e no que você confia</strong>.</p>
+<hr>
+</section>
+<section id="resumindo-lado-a-lado" class="level2">
+<h2 class="anchored" data-anchor-id="resumindo-lado-a-lado">7. Resumindo lado a lado</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Inferência estatística</th>
+<th>Machine learning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Objetivo</strong></td>
+<td>Entender a relação entre as variáveis</td>
+<td>Acertar valores que ainda não aconteceram</td>
+</tr>
+<tr class="even">
+<td><strong>Pergunta típica</strong></td>
+<td>Quanto pesa cada fator?</td>
+<td>Quanto vai ser?</td>
+</tr>
+<tr class="odd">
+<td><strong>O que se olha</strong></td>
+<td>Coeficientes, intervalos de confiança, p-valores</td>
+<td>Erro em dados novos (MAE, acurácia, sensibilidade)</td>
+</tr>
+<tr class="even">
+<td><strong>Como se testa</strong></td>
+<td>Premissas do modelo, resíduos, desenho do estudo</td>
+<td>Treino e teste, validação cruzada, origem móvel</td>
+</tr>
+<tr class="odd">
+<td><strong>Dados usados</strong></td>
+<td>Em geral, todos para estimar</td>
+<td>Uma parte fica escondida para a prova</td>
+</tr>
+<tr class="even">
+<td><strong>Maior risco</strong></td>
+<td>Confundir associação com causa</td>
+<td>Vazamento de dados e decorar o treino (overfitting)</td>
+</tr>
+<tr class="odd">
+<td><strong>Modelo preferido</strong></td>
+<td>O mais interpretável que descreve bem os dados</td>
+<td>O que erra menos fora da amostra, se for confiável</td>
+</tr>
+</tbody>
+</table>
+<p>Leo Breiman chamou isso de <em>“as duas culturas”</em> da modelagem estatística, num artigo de 2001 que vale a leitura. Hoje as duas culturas conversam muito mais: a inferência causal pega emprestadas ferramentas do ML, e o ML se preocupa cada vez mais em explicar o que os modelos fazem.</p>
+<hr>
+</section>
+<section id="o-que-aprendemos" class="level2">
+<h2 class="anchored" data-anchor-id="o-que-aprendemos">O que aprendemos</h2>
+<ol type="1">
+<li><strong>A ferramenta não define o trabalho; o objetivo define.</strong> Uma regressão pode servir para explicar ou para prever.</li>
+<li><strong>Explicar</strong> é estimar efeitos e a incerteza sobre eles: o resultado é uma frase sobre o mundo, com intervalo de confiança.</li>
+<li><strong>Prever</strong> é acertar o que ainda não aconteceu: o resultado é um erro medido em dados que o modelo nunca viu, comparado com um chute honesto.</li>
+<li>Os dois podem discordar: um efeito <strong>significativo</strong> pode ser <strong>inútil</strong> para prever, e uma variável que <strong>prevê bem</strong> pode <strong>não explicar nada</strong>.</li>
+<li>Em séries temporais, o teste vem sempre <strong>depois</strong> do treino. Nada de sorteio.</li>
+<li>Em qualquer modelo de previsão, pergunte de cada variável: <em>ela existiria na hora da previsão? ela não é a resposta disfarçada?</em></li>
+</ol>
+<p>Antes de abrir o Python, pergunte: <strong>eu quero entender ou quero acertar?</strong> A resposta decide o que você vai olhar, como vai testar e de que erro precisa ter medo.</p>
+<hr>
+<p><em>Referências: G. James, D. Witten, T. Hastie e R. Tibshirani (2021), An Introduction to Statistical Learning, 2ª ed., Springer, seção 2.1.1 (“Why Estimate f?”), sobre previsão e inferência. G. Shmueli (2010), “To Explain or to Predict?”, Statistical Science. L. Breiman (2001), “Statistical Modeling: The Two Cultures”, Statistical Science. Todos os dados deste artigo são ilustrativos ou simulados.</em></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiada");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiada");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/davimatfacil\.github\.io\/meu-site");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Davi Rocha | Professor e Data Scientist</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
