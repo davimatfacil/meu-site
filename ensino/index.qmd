@@ -110,6 +110,23 @@ Uma cesta de compras, quatro símbolos e a dica do 7 e do 4 para nunca mais conf
 
 :::
 
+### 📈 Matemática Aplicada
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-6}
+#### [Oferta e Demanda Linear](oferta-e-demanda-linear.html)
+[📅 mar/2026]{.text-muted .small}
+
+*Função do 1º Grau | Equações | Ponto de Equilíbrio*
+
+O exercício clássico dos primeiros semestres de Administração e Economia, resolvido passo a passo: demanda, oferta e o preço em que as duas se encontram.
+
+[Ler artigo →](oferta-e-demanda-linear.html){.btn .btn-outline-primary}
+:::
+
+:::
+
 ---
 
 ## 🎥 Aulas Demonstrativas
