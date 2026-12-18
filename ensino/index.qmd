@@ -25,16 +25,20 @@ Reflexões e explicações sobre matemática aplicada e aplicações reais.
 ::: {.grid}
 
 ::: {.g-col-12 .g-col-md-6}
-#### [O Galinheiro de Descartes](galinheiro-de-descartes.html)
-*Otimização | Cálculo Diferencial*
+#### [O Problema do Aniversário](problema-do-aniversario.html)
+[📅 out/2026]{.text-muted .small}
 
-Como um problema simples de galinheiro revela o poder da derivada — e por que o homem de exatas é um Imitador do Criador.
+*Probabilidade | Contagem | Reflexão*
 
-[Ler artigo →](galinheiro-de-descartes.html){.btn .btn-outline-primary}
+Por que 23 pessoas já bastam para 50% de chance de aniversários iguais, e o que o Salmo 90:12 nos ensina sobre contar os dias.
+
+[Ler artigo →](problema-do-aniversario.html){.btn .btn-outline-primary}
 :::
 
 ::: {.g-col-12 .g-col-md-6}
 #### [Números Primos, Átomos e Criação](numeros-primos-atomos-e-criacao.html)
+[📅 jun/2026]{.text-muted .small}
+
 *Teoria dos Números | Criptografia | Reflexão*
 
 Os números que não se misturam com ninguém — e o que o Teorema Fundamental da Aritmética revela sobre o Criador.
@@ -43,12 +47,14 @@ Os números que não se misturam com ninguém — e o que o Teorema Fundamental 
 :::
 
 ::: {.g-col-12 .g-col-md-6}
-#### [O Problema do Aniversário](problema-do-aniversario.html)
-*Probabilidade | Contagem | Reflexão*
+#### [O Galinheiro de Descartes](galinheiro-de-descartes.html)
+[📅 fev/2026]{.text-muted .small}
 
-Por que 23 pessoas já bastam para 50% de chance de aniversários iguais, e o que o Salmo 90:12 nos ensina sobre contar os dias.
+*Otimização | Cálculo Diferencial*
 
-[Ler artigo →](problema-do-aniversario.html){.btn .btn-outline-primary}
+Como um problema simples de galinheiro revela o poder da derivada — e por que o homem de exatas é um Imitador do Criador.
+
+[Ler artigo →](galinheiro-de-descartes.html){.btn .btn-outline-primary}
 :::
 
 :::
@@ -59,6 +65,8 @@ Por que 23 pessoas já bastam para 50% de chance de aniversários iguais, e o qu
 
 ::: {.g-col-12 .g-col-md-6}
 #### [Quanto Vale uma Casa? A Estatística que Responde](precificando-imoveis.html)
+[📅 fev/2026]{.text-muted .small}
+
 *Regressão | Estatística | R*
 
 Como construir um modelo de regressão múltipla para precificar imóveis: da correlação até a previsão.
@@ -74,6 +82,8 @@ Como construir um modelo de regressão múltipla para precificar imóveis: da co
 
 ::: {.g-col-12 .g-col-md-6}
 #### [Mesma Ferramenta, Objetivos Diferentes](inferencia-vs-machine-learning.html)
+[📅 nov/2026]{.text-muted .small}
+
 *Inferência | Machine Learning | Python*
 
 A mesma regressão com duas perguntas: explicar um efeito com incerteza ou prever bem o próximo caso. Contas na mão, previsão de visitantes por semana e o alerta de vazamento.
@@ -89,6 +99,8 @@ A mesma regressão com duas perguntas: explicar um efeito com incerteza ou preve
 
 ::: {.g-col-12 .g-col-md-6}
 #### [Comparando Números Naturais](comparando-numeros-naturais.html)
+[📅 mai/2026]{.text-muted .small}
+
 *Números Naturais | Maior, Menor e Igual*
 
 Uma cesta de compras, quatro símbolos e a dica do 7 e do 4 para nunca mais confundir o maior com o menor.
