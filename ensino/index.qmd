@@ -91,6 +91,17 @@ A mesma regressão com duas perguntas: explicar um efeito com incerteza ou preve
 [Ler artigo →](inferencia-vs-machine-learning.html){.btn .btn-outline-primary}
 :::
 
+::: {.g-col-12 .g-col-md-6}
+#### [Variáveis Dummy em Python](variaveis-dummy-em-python.html)
+[📅 abr/2026]{.text-muted .small}
+
+*Pré-processamento | Python | scikit-learn*
+
+Por que não trocar categorias por 1, 2 e 3, o get_dummies passo a passo e os jeitos melhores para modelos de verdade: OneHotEncoder, Pipeline e o cuidado com vazamento.
+
+[Ler artigo →](variaveis-dummy-em-python.html){.btn .btn-outline-primary}
+:::
+
 :::
 
 ### 🔢 Matemática Básica

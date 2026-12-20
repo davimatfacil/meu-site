@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="prof. Davi Rocha">
+
+<title>Variáveis Dummy em Python: do get_dummies ao jeito profissional – Davi Rocha</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-5f41be93545d124fc90ff267e04a418c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Procurar"
+  }
+}</script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-C3WERYEY0W"></script>
+
+<script type="text/javascript">
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-C3WERYEY0W', { 'anonymize_ip': true});
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="css/styles.css">
+<meta property="og:title" content="Variáveis Dummy em Python: do get_dummies ao jeito profissional – Davi Rocha">
+<meta property="og:description" content="Cientista de dados e professor: consultoria estatística, dashboards (R-Shiny/Streamlit), IA em saúde e aulas de Matemática e Estatística.">
+<meta property="og:image" content="https://davimatfacil.github.io/meu-site/ensino/imagens/dummies_numeracao.png">
+<meta property="og:site_name" content="Davi Rocha">
+<meta property="og:image:height" content="528">
+<meta property="og:image:width" content="1320">
+<meta name="twitter:title" content="Variáveis Dummy em Python: do get_dummies ao jeito profissional – Davi Rocha">
+<meta name="twitter:description" content="Cientista de dados e professor: consultoria estatística, dashboards (R-Shiny/Streamlit), IA em saúde e aulas de Matemática e Estatística.">
+<meta name="twitter:image" content="https://davimatfacil.github.io/meu-site/ensino/imagens/dummies_numeracao.png">
+<meta name="twitter:image-height" content="528">
+<meta name="twitter:image-width" content="1320">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Davi Rocha</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Procurar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Alternar de navegação" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Início</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../servicos.html"> 
+<span class="menu-text">Serviços</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">Sobre</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../projetos/index.html"> 
+<span class="menu-text">Projetos</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../ensino/index.html"> 
+<span class="menu-text">Ensino</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../jogos/index.html"> 
+<span class="menu-text">Jogos</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../contato.html"> 
+<span class="menu-text">Contato</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/davimatfacil"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/davi-rocha-27a24b33/"> <i class="bi bi-linkedin" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.youtube.com/@DaviRocha_ML"> <i class="bi bi-youtube" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="mailto:davimatfacil@gmail.com"> <i class="bi bi-envelope" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Nesta página</h2>
+   
+  <ul>
+  <li><a href="#por-que-não-dá-para-trocar-por-1-2-e-3" id="toc-por-que-não-dá-para-trocar-por-1-2-e-3" class="nav-link active" data-scroll-target="#por-que-não-dá-para-trocar-por-1-2-e-3">Por que não dá para trocar por 1, 2 e 3?</a></li>
+  <li><a href="#a-solução-uma-coluna-de-0-e-1-para-cada-categoria" id="toc-a-solução-uma-coluna-de-0-e-1-para-cada-categoria" class="nav-link" data-scroll-target="#a-solução-uma-coluna-de-0-e-1-para-cada-categoria">A solução: uma coluna de 0 e 1 para cada categoria</a></li>
+  <li><a href="#no-python-passo-a-passo" id="toc-no-python-passo-a-passo" class="nav-link" data-scroll-target="#no-python-passo-a-passo">No Python, passo a passo</a>
+  <ul class="collapse">
+  <li><a href="#montando-a-base" id="toc-montando-a-base" class="nav-link" data-scroll-target="#montando-a-base">1. Montando a base</a></li>
+  <li><a href="#gerando-as-dummies" id="toc-gerando-as-dummies" class="nav-link" data-scroll-target="#gerando-as-dummies">2. Gerando as dummies</a></li>
+  <li><a href="#finalizando-a-base" id="toc-finalizando-a-base" class="nav-link" data-scroll-target="#finalizando-a-base">3. Finalizando a base</a></li>
+  </ul></li>
+  <li><a href="#pegadinha-1-a-armadilha-das-dummies" id="toc-pegadinha-1-a-armadilha-das-dummies" class="nav-link" data-scroll-target="#pegadinha-1-a-armadilha-das-dummies">Pegadinha 1: a armadilha das dummies</a>
+  <ul class="collapse">
+  <li><a href="#a-saída-k-1-colunas" id="toc-a-saída-k-1-colunas" class="nav-link" data-scroll-target="#a-saída-k-1-colunas">A saída: k − 1 colunas</a></li>
+  <li><a href="#com-três-categorias-a-mesma-ideia" id="toc-com-três-categorias-a-mesma-ideia" class="nav-link" data-scroll-target="#com-três-categorias-a-mesma-ideia">Com três categorias, a mesma ideia</a></li>
+  </ul></li>
+  <li><a href="#pegadinha-2-treino-e-teste-com-colunas-diferentes" id="toc-pegadinha-2-treino-e-teste-com-colunas-diferentes" class="nav-link" data-scroll-target="#pegadinha-2-treino-e-teste-com-colunas-diferentes">Pegadinha 2: treino e teste com colunas diferentes</a></li>
+  <li><a href="#o-jeito-profissional-onehotencoder-do-scikit-learn" id="toc-o-jeito-profissional-onehotencoder-do-scikit-learn" class="nav-link" data-scroll-target="#o-jeito-profissional-onehotencoder-do-scikit-learn">O jeito profissional: OneHotEncoder do scikit-learn</a>
+  <ul class="collapse">
+  <li><a href="#tudo-junto-num-pipeline" id="toc-tudo-junto-num-pipeline" class="nav-link" data-scroll-target="#tudo-junto-num-pipeline">Tudo junto num Pipeline</a></li>
+  </ul></li>
+  <li><a href="#quando-a-ordem-existe-de-verdade-ordinalencoder" id="toc-quando-a-ordem-existe-de-verdade-ordinalencoder" class="nav-link" data-scroll-target="#quando-a-ordem-existe-de-verdade-ordinalencoder">Quando a ordem existe de verdade: OrdinalEncoder</a></li>
+  <li><a href="#quando-são-categorias-demais" id="toc-quando-são-categorias-demais" class="nav-link" data-scroll-target="#quando-são-categorias-demais">Quando são categorias demais</a>
+  <ul class="collapse">
+  <li><a href="#saída-1-agrupar-as-raras" id="toc-saída-1-agrupar-as-raras" class="nav-link" data-scroll-target="#saída-1-agrupar-as-raras">Saída 1: agrupar as raras</a></li>
+  <li><a href="#saída-2-target-encoding-com-muito-cuidado" id="toc-saída-2-target-encoding-com-muito-cuidado" class="nav-link" data-scroll-target="#saída-2-target-encoding-com-muito-cuidado">Saída 2: target encoding, com muito cuidado</a></li>
+  </ul></li>
+  <li><a href="#resumindo-qual-usar" id="toc-resumindo-qual-usar" class="nav-link" data-scroll-target="#resumindo-qual-usar">Resumindo: qual usar?</a></li>
+  <li><a href="#agora-é-com-você-exercícios" id="toc-agora-é-com-você-exercícios" class="nav-link" data-scroll-target="#agora-é-com-você-exercícios">Agora é com você: exercícios</a></li>
+  <li><a href="#a-aula-em-vídeo" id="toc-a-aula-em-vídeo" class="nav-link" data-scroll-target="#a-aula-em-vídeo">A aula em vídeo</a></li>
+  <li><a href="#para-fechar" id="toc-para-fechar" class="nav-link" data-scroll-target="#para-fechar">Para fechar</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Variáveis Dummy em Python: do get_dummies ao jeito profissional</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">Machine Learning</div>
+    <div class="quarto-category">Python</div>
+    <div class="quarto-category">Pré-processamento</div>
+  </div>
+  </div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Autor</div>
+    <div class="quarto-title-meta-contents">
+             <p>prof. Davi Rocha </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Data de Publicação</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">15 de abril de 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>E aí, pessoal, tudo bem?</p>
+<p>Hoje o assunto é uma dúvida que aparece em todo curso de machine learning: <strong>o que fazer com uma coluna de texto?</strong> Gênero, região, cor do produto, canal de venda… O modelo de machine learning só sabe fazer conta, e conta se faz com número. Então, antes de treinar qualquer coisa, a gente precisa transformar essas categorias em números.</p>
+<p>O jeito mais conhecido de fazer isso são as <strong>variáveis dummy</strong>: colunas de 0 e 1 que dizem “sim, é dessa categoria” ou “não, não é”. Eu gravei uma aula sobre isso usando o <code>pd.get_dummies</code> do pandas, e neste texto vou fazer o mesmo caminho do vídeo. Depois vamos um pouco além, porque o <code>get_dummies</code> resolve bem a aula, mas na hora de colocar um modelo para funcionar existem jeitos melhores. Tranquilão? Então vamos lá!</p>
+<hr>
+<section id="por-que-não-dá-para-trocar-por-1-2-e-3" class="level2">
+<h2 class="anchored" data-anchor-id="por-que-não-dá-para-trocar-por-1-2-e-3">Por que não dá para trocar por 1, 2 e 3?</h2>
+<p>A primeira ideia que todo mundo tem é numerar as categorias. Se a coluna “Região” tem Centro, Sul e Leste, por que não trocar por 1, 2 e 3 e seguir a vida?</p>
+<p>Vamos testar com uma conta. Imagine uma rede de lojas em que os vendedores de cada região vendem, em média, estas quantidades por mês:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Região</th>
+<th>Vendas médias</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Centro</td>
+<td>50</td>
+</tr>
+<tr class="even">
+<td>Sul</td>
+<td>66</td>
+</tr>
+<tr class="odd">
+<td>Leste</td>
+<td>58</td>
+</tr>
+</tbody>
+</table>
+<p>Agora numeramos na ordem em que as regiões aparecem na tabela: <strong>Centro = 1, Sul = 2, Leste = 3</strong>. Uma regressão linear com esse código vai tentar passar uma reta, <span class="math inline">\(\text{vendas} = a + b \times \text{código}\)</span>. Fazendo a conta dos mínimos quadrados (a mesma do artigo <a href="inferencia-vs-machine-learning.html">Mesma Ferramenta, Objetivos Diferentes</a>):</p>
+<ul>
+<li>média dos códigos: <span class="math inline">\(\bar{x} = \frac{1+2+3}{3} = 2\)</span></li>
+<li>média das vendas: <span class="math inline">\(\bar{y} = \frac{50+66+58}{3} = \frac{174}{3} = 58\)</span></li>
+<li>numerador: <span class="math inline">\((1-2)(50-58) + (2-2)(66-58) + (3-2)(58-58) = 8 + 0 + 0 = 8\)</span></li>
+<li>denominador: <span class="math inline">\((1-2)^2 + (2-2)^2 + (3-2)^2 = 1 + 0 + 1 = 2\)</span></li>
+</ul>
+<p><span class="math display">\[b = \frac{8}{2} = 4 \qquad a = \bar{y} - b\,\bar{x} = 58 - 4 \times 2 = 50\]</span></p>
+<p>A reta é <span class="math inline">\(\text{vendas} = 50 + 4 \times \text{código}\)</span>. Ela prevê 54 para o Centro, 58 para o Sul e 62 para o Leste. Errou as três! O Sul, que é a região que mais vende, ficou com uma previsão 8 abaixo do real.</p>
+<p>E se a gente numerar em outra ordem, <strong>Centro = 1, Leste = 2, Sul = 3</strong>? Refazendo a conta, o numerador vira <span class="math inline">\((1-2)(50-58) + 0 + (3-2)(66-58) = 8 + 8 = 16\)</span>, então <span class="math inline">\(b = \frac{16}{2} = 8\)</span> e <span class="math inline">\(a = 58 - 8 \times 2 = 42\)</span>. A reta <span class="math inline">\(\text{vendas} = 42 + 8 \times \text{código}\)</span> acerta as três médias.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagens/dummies_numeracao.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+<p>Repare no que aconteceu: <strong>os dados são os mesmos</strong>, e o modelo mudou só porque a gente mudou uma numeração que inventou. Quando a gente troca categoria por 1, 2 e 3, o modelo entende duas coisas que ninguém disse para ele:</p>
+<ol type="1">
+<li>que existe uma <strong>ordem</strong> (Leste “vale mais” que Centro);</li>
+<li>que os <strong>passos são iguais</strong> (de 1 para 2 muda a mesma coisa que de 2 para 3).</li>
+</ol>
+<p>Para região, nenhuma das duas faz sentido. É esse o peso indevido que eu comento no vídeo: o número inventado entra na conta como se fosse informação.</p>
+<hr>
+</section>
+<section id="a-solução-uma-coluna-de-0-e-1-para-cada-categoria" class="level2">
+<h2 class="anchored" data-anchor-id="a-solução-uma-coluna-de-0-e-1-para-cada-categoria">A solução: uma coluna de 0 e 1 para cada categoria</h2>
+<p>A variável dummy resolve isso criando uma pergunta de sim ou não para cada categoria. Para a coluna “Gênero”, que é o exemplo do vídeo, ficam duas colunas:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Gênero</th>
+<th>Feminino</th>
+<th>Masculino</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Feminino</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Masculino</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>Feminino</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Ninguém é “maior” que ninguém. Cada coluna só acende (1) ou apaga (0). Agora vamos fazer isso no Python.</p>
+<hr>
+</section>
+<section id="no-python-passo-a-passo" class="level2">
+<h2 class="anchored" data-anchor-id="no-python-passo-a-passo">No Python, passo a passo</h2>
+<section id="montando-a-base" class="level3">
+<h3 class="anchored" data-anchor-id="montando-a-base">1. Montando a base</h3>
+<p>Primeiro importamos o pandas e montamos um dicionário com o nome do vendedor, as vendas do mês e o gênero. Os dados são inventados, só para a aula.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>dados <span class="op">=</span> {</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Nome"</span>: [<span class="st">"Ana"</span>, <span class="st">"Bruno"</span>, <span class="st">"Carla"</span>, <span class="st">"Diego"</span>, <span class="st">"Elisa"</span>, <span class="st">"Fábio"</span>],</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Vendas"</span>: [<span class="dv">32</span>, <span class="dv">25</span>, <span class="dv">28</span>, <span class="dv">22</span>, <span class="dv">30</span>, <span class="dv">25</span>],</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Gênero"</span>: [<span class="st">"Feminino"</span>, <span class="st">"Masculino"</span>, <span class="st">"Feminino"</span>, <span class="st">"Masculino"</span>, <span class="st">"Feminino"</span>, <span class="st">"Masculino"</span>],</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.DataFrame(dados)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>display(df)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>    Nome  Vendas     Gênero
+0    Ana      32   Feminino
+1  Bruno      25  Masculino
+2  Carla      28   Feminino
+3  Diego      22  Masculino
+4  Elisa      30   Feminino
+5  Fábio      25  Masculino</code></pre>
+</section>
+<section id="gerando-as-dummies" class="level3">
+<h3 class="anchored" data-anchor-id="gerando-as-dummies">2. Gerando as dummies</h3>
+<p>O <code>pd.get_dummies</code> recebe a coluna e devolve uma coluna para cada categoria:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>dummies <span class="op">=</span> pd.get_dummies(df[<span class="st">"Gênero"</span>], dtype<span class="op">=</span><span class="bu">int</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Por que esse <code>dtype=int</code>?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Nas versões mais novas do pandas (do 2.0 em diante), o <code>get_dummies</code> devolve <code>True</code> e <code>False</code> em vez de 1 e 0. Para o modelo dá na mesma, mas para a gente ler e conferir as contas, 0 e 1 é mais claro. O <code>dtype=int</code> pede os números.</p>
+</div>
+</div>
+<p>Para ver lado a lado o que aconteceu, juntamos a coluna original com as novas usando <code>pd.concat</code> com <code>axis=1</code> (que quer dizer “junte as colunas, uma do lado da outra”):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>display(pd.concat([df[<span class="st">"Gênero"</span>], dummies], axis<span class="op">=</span><span class="dv">1</span>))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>      Gênero  Feminino  Masculino
+0   Feminino         1          0
+1  Masculino         0          1
+2   Feminino         1          0
+3  Masculino         0          1
+4   Feminino         1          0
+5  Masculino         0          1</code></pre>
+<p>Lindo! Cada linha tem um 1 na coluna do seu gênero e 0 na outra.</p>
+</section>
+<section id="finalizando-a-base" class="level3">
+<h3 class="anchored" data-anchor-id="finalizando-a-base">3. Finalizando a base</h3>
+<p>Agora colocamos as dummies dentro do <code>df</code> e tiramos a coluna de texto, que o modelo não sabe ler:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.concat([df, dummies], axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>df.drop(<span class="st">"Gênero"</span>, axis<span class="op">=</span><span class="dv">1</span>, inplace<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>display(df)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>    Nome  Vendas  Feminino  Masculino
+0    Ana      32         1          0
+1  Bruno      25         0          1
+2  Carla      28         1          0
+3  Diego      22         0          1
+4  Elisa      30         1          0
+5  Fábio      25         0          1</code></pre>
+<p>O <code>axis=1</code> no <code>drop</code> diz que é para apagar uma <strong>coluna</strong> (com <code>axis=0</code> seriam linhas), e o <code>inplace=True</code> faz a mudança no próprio <code>df</code>. Também dá para escrever <code>df = df.drop(columns="Gênero")</code>, que faz a mesma coisa e deixa mais claro que o <code>df</code> foi atualizado.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Dica</span>Atalho: tudo numa linha
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>O <code>get_dummies</code> aceita o DataFrame inteiro e o nome das colunas que você quer transformar. Ele cria as dummies, junta e tira a coluna original de uma vez:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.get_dummies(pd.DataFrame(dados), columns<span class="op">=</span>[<span class="st">"Gênero"</span>], dtype<span class="op">=</span><span class="bu">int</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<p>Até aqui é o que eu mostro no vídeo, e a base já está pronta para entrar num modelo. Mas tem algumas pegadinhas que valem a pena conhecer.</p>
+<hr>
+</section>
+</section>
+<section id="pegadinha-1-a-armadilha-das-dummies" class="level2">
+<h2 class="anchored" data-anchor-id="pegadinha-1-a-armadilha-das-dummies">Pegadinha 1: a armadilha das dummies</h2>
+<p>Olha de novo para as duas colunas. Em toda linha, <span class="math inline">\(\text{Feminino} + \text{Masculino} = 1\)</span>. Sempre. E uma regressão linear já tem uma coluna que vale 1 em toda linha: a do <strong>intercepto</strong> (o <span class="math inline">\(a\)</span> da reta). Então a coluna do intercepto é exatamente a soma das duas dummies.</p>
+<p>Vamos ver o que isso causa. Nos nossos dados inventados, a média de vendas das mulheres é <span class="math inline">\(\frac{32+28+30}{3} = 30\)</span> e a dos homens é <span class="math inline">\(\frac{25+22+25}{3} = 24\)</span>. Com as duas colunas, o modelo fica</p>
+<p><span class="math display">\[\text{vendas} = a + b_F \cdot \text{Feminino} + b_M \cdot \text{Masculino}\]</span></p>
+<p>e para acertar as duas médias ele precisa cumprir:</p>
+<ul>
+<li>Feminino (Feminino = 1, Masculino = 0): <span class="math inline">\(a + b_F = 30\)</span></li>
+<li>Masculino (Feminino = 0, Masculino = 1): <span class="math inline">\(a + b_M = 24\)</span></li>
+</ul>
+<p>São <strong>duas equações e três incógnitas</strong>. Tem infinitas respostas que acertam tudo:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><span class="math inline">\(a\)</span></th>
+<th><span class="math inline">\(b_F\)</span></th>
+<th><span class="math inline">\(b_M\)</span></th>
+<th>Confere Feminino</th>
+<th>Confere Masculino</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>30</td>
+<td>24</td>
+<td><span class="math inline">\(0 + 30 = 30\)</span></td>
+<td><span class="math inline">\(0 + 24 = 24\)</span></td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>20</td>
+<td>14</td>
+<td><span class="math inline">\(10 + 20 = 30\)</span></td>
+<td><span class="math inline">\(10 + 14 = 24\)</span></td>
+</tr>
+<tr class="odd">
+<td>24</td>
+<td>6</td>
+<td>0</td>
+<td><span class="math inline">\(24 + 6 = 30\)</span></td>
+<td><span class="math inline">\(24 + 0 = 24\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Todas preveem igual, e cada uma conta uma história diferente sobre os coeficientes. A regressão comum não tem como escolher uma delas. Esse problema tem até nome: <strong>armadilha das variáveis dummy</strong> (<em>dummy variable trap</em>), um caso de <strong>multicolinearidade perfeita</strong>.</p>
+<section id="a-saída-k-1-colunas" class="level3">
+<h3 class="anchored" data-anchor-id="a-saída-k-1-colunas">A saída: k − 1 colunas</h3>
+<p>Se a coluna tem <span class="math inline">\(k\)</span> categorias, a gente usa só <span class="math inline">\(k - 1\)</span> dummies. A categoria que fica sem coluna vira a <strong>referência</strong>. No pandas é o <code>drop_first=True</code>, que tira a primeira categoria em ordem alfabética (aqui, Feminino):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.get_dummies(pd.DataFrame(dados), columns<span class="op">=</span>[<span class="st">"Gênero"</span>], drop_first<span class="op">=</span><span class="va">True</span>, dtype<span class="op">=</span><span class="bu">int</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>    Nome  Vendas  Gênero_Masculino
+0    Ana      32                 0
+1  Bruno      25                 1
+2  Carla      28                 0
+3  Diego      22                 1
+4  Elisa      30                 0
+5  Fábio      25                 1</code></pre>
+<p>Agora o modelo é <span class="math inline">\(\text{vendas} = a + b \cdot \text{Masculino}\)</span>, e a conta tem uma resposta só:</p>
+<ul>
+<li>Feminino (Masculino = 0): <span class="math inline">\(a + b \cdot 0 = 30\)</span>, então <span class="math inline">\(a = 30\)</span>.</li>
+<li>Masculino (Masculino = 1): <span class="math inline">\(a + b = 24\)</span>. Como já sabemos que <span class="math inline">\(a = 30\)</span>:</li>
+</ul>
+<p><span class="math display">\[30 + b = 24\]</span></p>
+<p>Para deixar o <span class="math inline">\(b\)</span> sozinho, <strong>subtraímos 30 dos dois lados</strong> (a ideia da balança, que explico com calma no artigo <a href="oferta-e-demanda-linear.html">Oferta e Demanda Linear</a>):</p>
+<p><span class="math display">\[30 + b - 30 = 24 - 30\]</span></p>
+<p><span class="math display">\[b = -6\]</span></p>
+<p>E agora o coeficiente tem um significado claro: <strong>o <span class="math inline">\(b\)</span> é a diferença para a categoria de referência</strong>. Nesses dados inventados, os homens vendem, em média, 6 a menos que as mulheres, e o intercepto (30) é a média da referência.</p>
+</section>
+<section id="com-três-categorias-a-mesma-ideia" class="level3">
+<h3 class="anchored" data-anchor-id="com-três-categorias-a-mesma-ideia">Com três categorias, a mesma ideia</h3>
+<p>Voltando às regiões, com dois vendedores em cada uma:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> LinearRegression</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>lojas <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Região"</span>: [<span class="st">"Centro"</span>, <span class="st">"Centro"</span>, <span class="st">"Sul"</span>, <span class="st">"Sul"</span>, <span class="st">"Leste"</span>, <span class="st">"Leste"</span>],</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Vendas"</span>: [<span class="dv">48</span>, <span class="dv">52</span>, <span class="dv">64</span>, <span class="dv">68</span>, <span class="dv">56</span>, <span class="dv">60</span>],</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> pd.get_dummies(lojas[<span class="st">"Região"</span>], drop_first<span class="op">=</span><span class="va">True</span>, dtype<span class="op">=</span><span class="bu">int</span>)</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>modelo <span class="op">=</span> LinearRegression().fit(X, lojas[<span class="st">"Vendas"</span>])</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(X.columns.tolist(), modelo.intercept_, modelo.coef_)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>['Leste', 'Sul'] 50.0 [ 8. 16.]</code></pre>
+<p>O Centro (primeiro em ordem alfabética) virou a referência. O modelo é</p>
+<p><span class="math display">\[\text{vendas} = 50 + 8 \cdot \text{Leste} + 16 \cdot \text{Sul}\]</span></p>
+<p>e dá para conferir na mão: no Centro, as duas dummies valem 0 e sobra 50; no Leste, <span class="math inline">\(50 + 8 = 58\)</span>; no Sul, <span class="math inline">\(50 + 16 = 66\)</span>. Exatamente as três médias, sem ordem inventada e sem passo igual. Cada coeficiente diz quanto a região vende <strong>a mais que o Centro</strong>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>E sempre tem que tirar uma coluna?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Para a regressão linear comum (e a logística comum), sim, senão cai na armadilha. Já em árvores de decisão, florestas aleatórias e modelos com regularização (Ridge, Lasso), é comum manter as <span class="math inline">\(k\)</span> colunas. A própria documentação do scikit-learn comenta que, nos modelos com penalização, tirar uma categoria pode distorcer o resultado, porque a categoria de referência passa a ser tratada de um jeito diferente das outras.</p>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="pegadinha-2-treino-e-teste-com-colunas-diferentes" class="level2">
+<h2 class="anchored" data-anchor-id="pegadinha-2-treino-e-teste-com-colunas-diferentes">Pegadinha 2: treino e teste com colunas diferentes</h2>
+<p>Num projeto de machine learning, a gente separa os dados em <strong>treino</strong> (para o modelo aprender) e <strong>teste</strong> (para ver se ele acerta casos novos). E aí aparece o problema do <code>get_dummies</code>: ele só conhece as categorias que estão na tabela que você entregou para ele naquela hora.</p>
+<p>Suponha que o treino tenha vendedores do Centro, do Leste e do Sul, e que no teste apareçam um vendedor do Sul e um do Norte, uma região nova:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>treino <span class="op">=</span> pd.DataFrame({<span class="st">"Região"</span>: [<span class="st">"Centro"</span>, <span class="st">"Leste"</span>, <span class="st">"Sul"</span>, <span class="st">"Centro"</span>, <span class="st">"Sul"</span>]})</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>teste <span class="op">=</span> pd.DataFrame({<span class="st">"Região"</span>: [<span class="st">"Sul"</span>, <span class="st">"Norte"</span>]})</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.get_dummies(treino[<span class="st">"Região"</span>], drop_first<span class="op">=</span><span class="va">True</span>, dtype<span class="op">=</span><span class="bu">int</span>).columns.tolist())</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.get_dummies(teste[<span class="st">"Região"</span>], drop_first<span class="op">=</span><span class="va">True</span>, dtype<span class="op">=</span><span class="bu">int</span>).columns.tolist())</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>['Leste', 'Sul']
+['Sul']</code></pre>
+<p>No treino ficaram as colunas Leste e Sul. No teste, o <code>get_dummies</code> viu Norte e Sul, tirou a primeira em ordem alfabética (Norte) e sobrou só a coluna Sul. O modelo foi treinado esperando duas colunas e recebe outra coisa. Se der sorte, o Python reclama com um erro. Se der azar, as colunas ficam desalinhadas e o modelo faz conta errada em silêncio.</p>
+<p>Dá para remendar com o pandas (por exemplo, com <code>reindex</code> para forçar as colunas do treino), mas existe uma ferramenta feita exatamente para isso.</p>
+<hr>
+</section>
+<section id="o-jeito-profissional-onehotencoder-do-scikit-learn" class="level2">
+<h2 class="anchored" data-anchor-id="o-jeito-profissional-onehotencoder-do-scikit-learn">O jeito profissional: OneHotEncoder do scikit-learn</h2>
+<p>O <code>OneHotEncoder</code> faz a mesma transformação das dummies (o nome técnico é <em>one-hot encoding</em>), com uma diferença importante: ele tem <strong>memória</strong>. A gente ensina as categorias para ele <strong>só no treino</strong>, com o <code>fit</code>, e depois usa o <code>transform</code> em qualquer tabela nova. As colunas saem sempre iguais.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> OneHotEncoder</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>encoder <span class="op">=</span> OneHotEncoder(handle_unknown<span class="op">=</span><span class="st">"ignore"</span>, sparse_output<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>encoder.fit(treino[[<span class="st">"Região"</span>]])           <span class="co"># aprende as categorias só no treino</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(encoder.get_feature_names_out())</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(encoder.transform(teste[[<span class="st">"Região"</span>]]))  <span class="co"># aplica no teste</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>['Região_Centro' 'Região_Leste' 'Região_Sul']
+[[0. 0. 1.]
+ [0. 0. 0.]]</code></pre>
+<p>O vendedor do Sul ganhou um 1 na coluna do Sul. E o do Norte, que o encoder nunca tinha visto, ficou com <strong>tudo zero</strong>, graças ao <code>handle_unknown="ignore"</code>. Sem esse parâmetro, o encoder dá erro quando encontra uma categoria nova, o que também pode ser o que você quer, se preferir ser avisado.</p>
+<p>Algumas opções que valem a pena conhecer:</p>
+<ul>
+<li><code>drop="first"</code> tira a primeira categoria, como o <code>drop_first</code> do pandas. Para escolher qual é a referência, passe a lista: <code>drop=["Centro"]</code>.</li>
+<li><code>sparse_output=False</code> devolve uma tabela comum. Com muitas categorias, o padrão (matriz esparsa, que guarda só os 1) economiza memória.</li>
+<li><code>.set_output(transform="pandas")</code> faz o encoder devolver um DataFrame, com o nome das colunas.</li>
+</ul>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Aviso</span>Cuidado ao juntar <code>drop="first"</code> com <code>handle_unknown="ignore"</code>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A categoria nova vira tudo zero, e tudo zero é justamente o código da categoria de referência. Ou seja, o vendedor do Norte vai ser tratado como se fosse do Centro. O scikit-learn avisa isso com uma mensagem (<em>“These unknown categories will be encoded as all zeros”</em>). Às vezes é aceitável, mas é bom saber que está acontecendo.</p>
+</div>
+</div>
+<section id="tudo-junto-num-pipeline" class="level3">
+<h3 class="anchored" data-anchor-id="tudo-junto-num-pipeline">Tudo junto num Pipeline</h3>
+<p>Na prática, a base tem colunas de texto e colunas numéricas misturadas. O <code>ColumnTransformer</code> aplica o encoder só nas colunas de texto, e o <code>Pipeline</code> amarra a transformação e o modelo num objeto só. Vamos simular 400 vendedores de uma rede de lojas, com região, canal de venda e anos de experiência:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> train_test_split</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.compose <span class="im">import</span> ColumnTransformer</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.pipeline <span class="im">import</span> Pipeline</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> mean_absolute_error</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="co"># dados simulados</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">2026</span>)</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="dv">400</span></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>regiao <span class="op">=</span> rng.choice([<span class="st">"Centro"</span>, <span class="st">"Leste"</span>, <span class="st">"Norte"</span>, <span class="st">"Oeste"</span>, <span class="st">"Sul"</span>], size<span class="op">=</span>n, p<span class="op">=</span>[<span class="fl">.3</span>, <span class="fl">.25</span>, <span class="fl">.2</span>, <span class="fl">.15</span>, <span class="fl">.1</span>])</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>canal <span class="op">=</span> rng.choice([<span class="st">"Loja física"</span>, <span class="st">"Online"</span>, <span class="st">"Telefone"</span>], size<span class="op">=</span>n, p<span class="op">=</span>[<span class="fl">.5</span>, <span class="fl">.35</span>, <span class="fl">.15</span>])</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>anos <span class="op">=</span> rng.integers(<span class="dv">0</span>, <span class="dv">16</span>, size<span class="op">=</span>n)</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>codigo <span class="op">=</span> rng.integers(<span class="dv">1</span>, <span class="dv">201</span>, size<span class="op">=</span>n)   <span class="co"># vamos usar mais adiante</span></span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>ef_regiao <span class="op">=</span> {<span class="st">"Centro"</span>: <span class="dv">0</span>, <span class="st">"Leste"</span>: <span class="dv">8</span>, <span class="st">"Norte"</span>: <span class="op">-</span><span class="dv">4</span>, <span class="st">"Oeste"</span>: <span class="dv">3</span>, <span class="st">"Sul"</span>: <span class="dv">16</span>}</span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>ef_canal <span class="op">=</span> {<span class="st">"Loja física"</span>: <span class="dv">0</span>, <span class="st">"Online"</span>: <span class="dv">12</span>, <span class="st">"Telefone"</span>: <span class="op">-</span><span class="dv">6</span>}</span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a>vendas <span class="op">=</span> (<span class="dv">50</span> <span class="op">+</span> pd.Series(regiao).<span class="bu">map</span>(ef_regiao) <span class="op">+</span> pd.Series(canal).<span class="bu">map</span>(ef_canal)</span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a>          <span class="op">+</span> <span class="fl">1.5</span> <span class="op">*</span> anos <span class="op">+</span> rng.normal(<span class="dv">0</span>, <span class="dv">8</span>, n))</span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a>base <span class="op">=</span> pd.DataFrame({<span class="st">"Região"</span>: regiao, <span class="st">"Canal"</span>: canal, <span class="st">"Anos"</span>: anos,</span>
+<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"Código"</span>: codigo.astype(<span class="bu">str</span>), <span class="st">"Vendas"</span>: vendas.<span class="bu">round</span>(<span class="dv">1</span>)})</span>
+<span id="cb17-20"><a href="#cb17-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-21"><a href="#cb17-21" aria-hidden="true" tabindex="-1"></a><span class="co"># separa treino e teste ANTES de qualquer transformação</span></span>
+<span id="cb17-22"><a href="#cb17-22" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> base[[<span class="st">"Região"</span>, <span class="st">"Canal"</span>, <span class="st">"Anos"</span>]]</span>
+<span id="cb17-23"><a href="#cb17-23" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> base[<span class="st">"Vendas"</span>]</span>
+<span id="cb17-24"><a href="#cb17-24" aria-hidden="true" tabindex="-1"></a>X_treino, X_teste, y_treino, y_teste <span class="op">=</span> train_test_split(X, y, test_size<span class="op">=</span><span class="fl">0.25</span>, random_state<span class="op">=</span><span class="dv">42</span>)</span>
+<span id="cb17-25"><a href="#cb17-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-26"><a href="#cb17-26" aria-hidden="true" tabindex="-1"></a>preparo <span class="op">=</span> ColumnTransformer(</span>
+<span id="cb17-27"><a href="#cb17-27" aria-hidden="true" tabindex="-1"></a>    [(<span class="st">"categorias"</span>, OneHotEncoder(drop<span class="op">=</span><span class="st">"first"</span>, handle_unknown<span class="op">=</span><span class="st">"ignore"</span>), [<span class="st">"Região"</span>, <span class="st">"Canal"</span>])],</span>
+<span id="cb17-28"><a href="#cb17-28" aria-hidden="true" tabindex="-1"></a>    remainder<span class="op">=</span><span class="st">"passthrough"</span>,   <span class="co"># a coluna Anos passa como está</span></span>
+<span id="cb17-29"><a href="#cb17-29" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb17-30"><a href="#cb17-30" aria-hidden="true" tabindex="-1"></a>modelo <span class="op">=</span> Pipeline([(<span class="st">"preparo"</span>, preparo), (<span class="st">"regressao"</span>, LinearRegression())])</span>
+<span id="cb17-31"><a href="#cb17-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-32"><a href="#cb17-32" aria-hidden="true" tabindex="-1"></a>modelo.fit(X_treino, y_treino)   <span class="co"># o encoder aprende as categorias só aqui</span></span>
+<span id="cb17-33"><a href="#cb17-33" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Erro médio no teste:"</span>, <span class="bu">round</span>(mean_absolute_error(y_teste, modelo.predict(X_teste)), <span class="dv">1</span>))</span>
+<span id="cb17-34"><a href="#cb17-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-35"><a href="#cb17-35" aria-hidden="true" tabindex="-1"></a>coefs <span class="op">=</span> pd.Series(modelo[<span class="st">"regressao"</span>].coef_, index<span class="op">=</span>modelo[<span class="st">"preparo"</span>].get_feature_names_out())</span>
+<span id="cb17-36"><a href="#cb17-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(coefs.<span class="bu">round</span>(<span class="dv">1</span>))</span>
+<span id="cb17-37"><a href="#cb17-37" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Intercepto:"</span>, <span class="bu">round</span>(modelo[<span class="st">"regressao"</span>].intercept_, <span class="dv">1</span>))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>Erro médio no teste: 6.4
+categorias__Região_Leste       8.7
+categorias__Região_Norte      -2.8
+categorias__Região_Oeste       1.3
+categorias__Região_Sul        17.1
+categorias__Canal_Online      11.4
+categorias__Canal_Telefone    -4.9
+remainder__Anos                1.5
+dtype: float64
+Intercepto: 48.5</code></pre>
+<p>Como os dados são simulados, a gente sabe a verdade: o Sul vende 16 a mais que o Centro, o canal Online 12 a mais que a loja física, e cada ano de experiência soma 1,5. O modelo chegou perto disso (17,1; 11,4; 1,5). As referências são o Centro e a Loja física, que ficaram sem coluna.</p>
+<p>E o melhor: na hora de usar o modelo com um vendedor novo, você entrega a tabela <strong>com texto mesmo</strong>, e o Pipeline faz a transformação sozinho, do mesmo jeito que fez no treino:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>novo <span class="op">=</span> pd.DataFrame({<span class="st">"Região"</span>: [<span class="st">"Sul"</span>], <span class="st">"Canal"</span>: [<span class="st">"Online"</span>], <span class="st">"Anos"</span>: [<span class="dv">5</span>]})</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(modelo.predict(novo).<span class="bu">round</span>(<span class="dv">1</span>))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>[84.8]</code></pre>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Dica</span>A regra de ouro
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Tudo o que aprende com os dados aprende só no treino.</strong> O encoder, a padronização, a imputação de faltantes: <code>fit</code> no treino, <code>transform</code> no teste. O Pipeline garante isso sozinho, inclusive dentro de uma validação cruzada. No caso do one-hot, fazer <code>get_dummies</code> na base inteira antes de separar vaza pouca coisa (só a lista de categorias que existem). Mas o hábito é perigoso, porque com outras transformações o vazamento fica sério, como a gente vai ver daqui a pouco.</p>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="quando-a-ordem-existe-de-verdade-ordinalencoder" class="level2">
+<h2 class="anchored" data-anchor-id="quando-a-ordem-existe-de-verdade-ordinalencoder">Quando a ordem existe de verdade: OrdinalEncoder</h2>
+<p>Tem categoria que tem ordem, sim: tamanho de camiseta (P, M, G, GG), nota de avaliação (ruim, regular, bom, ótimo), escolaridade. Nesses casos, trocar por 0, 1, 2, 3 faz sentido, e o <code>OrdinalEncoder</code> faz isso. Só que tem uma pegadinha:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> OrdinalEncoder</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>tamanhos <span class="op">=</span> pd.DataFrame({<span class="st">"Tamanho"</span>: [<span class="st">"P"</span>, <span class="st">"G"</span>, <span class="st">"M"</span>, <span class="st">"GG"</span>, <span class="st">"M"</span>]})</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(OrdinalEncoder().fit_transform(tamanhos).ravel())</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(OrdinalEncoder(categories<span class="op">=</span>[[<span class="st">"P"</span>, <span class="st">"M"</span>, <span class="st">"G"</span>, <span class="st">"GG"</span>]]).fit_transform(tamanhos).ravel())</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>[3. 0. 2. 1. 2.]
+[0. 2. 1. 3. 1.]</code></pre>
+<p>Sem dizer a ordem, o encoder usa a <strong>ordem alfabética</strong>: G = 0, GG = 1, M = 2, P = 3. O P virou o maior de todos! Por isso, com o <code>OrdinalEncoder</code>, passe sempre a ordem certa em <code>categories</code>.</p>
+<p>E mais um cuidado: mesmo com a ordem certa, uma regressão linear vai supor que o passo de P para M é igual ao passo de G para GG. Se isso não for razoável, as dummies continuam sendo uma boa escolha. Já as árvores de decisão usam só a ordem (elas perguntam “é maior que M?”), então o código ordinal combina muito bem com elas.</p>
+<hr>
+</section>
+<section id="quando-são-categorias-demais" class="level2">
+<h2 class="anchored" data-anchor-id="quando-são-categorias-demais">Quando são categorias demais</h2>
+<p>Agora pense numa coluna “Cidade” com 500 cidades, ou “Código do produto” com 3.000 códigos. O one-hot cria uma coluna para cada uma, e muitas aparecem só uma ou duas vezes. O modelo fica com milhares de colunas, quase todas com um único 1, e não tem dado suficiente para aprender nada sobre elas.</p>
+<section id="saída-1-agrupar-as-raras" class="level3">
+<h3 class="anchored" data-anchor-id="saída-1-agrupar-as-raras">Saída 1: agrupar as raras</h3>
+<p>O <code>OneHotEncoder</code> tem um parâmetro para juntar as categorias pouco frequentes numa coluna só:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>encoder <span class="op">=</span> OneHotEncoder(min_frequency<span class="op">=</span><span class="dv">10</span>, handle_unknown<span class="op">=</span><span class="st">"infrequent_if_exist"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Toda categoria com menos de 10 aparições no treino vai para uma coluna chamada <code>infrequent_sklearn</code>. E com <code>handle_unknown="infrequent_if_exist"</code>, uma categoria nova no teste também cai nessa coluna, o que faz bastante sentido: uma cidade que ninguém viu é tão rara quanto as mais raras. Também existe o <code>max_categories</code>, que limita o número de colunas.</p>
+</section>
+<section id="saída-2-target-encoding-com-muito-cuidado" class="level3">
+<h3 class="anchored" data-anchor-id="saída-2-target-encoding-com-muito-cuidado">Saída 2: target encoding, com muito cuidado</h3>
+<p>Outra ideia é trocar cada categoria por <strong>um número só: a média do alvo naquela categoria</strong>. Se os vendedores da cidade X vendem em média 60, a cidade X vira 60. É o <em>target encoding</em> (codificação pelo alvo).</p>
+<p>O problema aparece nas categorias com pouca gente. Uma cidade com 2 vendedores que venderam 90 em média vai ganhar o número 90, e essa média de 2 pessoas é pura sorte. Por isso se usa uma <strong>média suavizada</strong>, que puxa a média da categoria na direção da média geral:</p>
+<p><span class="math display">\[\text{código} = \frac{n \cdot \text{média da categoria} + m \cdot \text{média geral}}{n + m}\]</span></p>
+<p>onde <span class="math inline">\(n\)</span> é o número de vendedores da categoria e <span class="math inline">\(m\)</span> é o “peso” da média geral. Com média geral 50 e <span class="math inline">\(m = 10\)</span>:</p>
+<ul>
+<li>cidade com <strong>2 vendedores</strong> e média 90: <span class="math inline">\(\frac{2 \times 90 + 10 \times 50}{2 + 10} = \frac{180 + 500}{12} = \frac{680}{12} \approx 56{,}7\)</span></li>
+<li>cidade com <strong>200 vendedores</strong> e média 60: <span class="math inline">\(\frac{200 \times 60 + 10 \times 50}{200 + 10} = \frac{12.000 + 500}{210} = \frac{12.500}{210} \approx 59{,}5\)</span></li>
+</ul>
+<p>A cidade pequena, com média 90, ficou com 56,7, bem perto da média geral, porque 2 pessoas dizem pouco. A cidade grande ficou com 59,5, quase a própria média, porque 200 pessoas dizem muito. É uma média ponderada pela quantidade de informação.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Aviso</span>Aqui mora um vazamento de dados perigoso
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Quando a gente calcula a média do alvo usando <strong>a própria linha</strong>, a resposta entra disfarçada na variável. É um argumento circular: o modelo “prevê” as vendas usando uma coluna feita com as vendas.</p>
+</div>
+</div>
+<p>Para ver o tamanho do estrago, usei a coluna <code>Código</code> da nossa base simulada. É um código de vendedor sorteado ao acaso, de 1 a 200, que <strong>não tem nenhuma relação com as vendas</strong>. A maioria dos códigos aparece uma ou duas vezes no treino. Primeiro, o jeito ingênuo: troco cada código pela média de vendas dele, calculada no treino inteiro.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>Xc <span class="op">=</span> base[[<span class="st">"Código"</span>]]</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>Xc_treino, Xc_teste, yc_treino, yc_teste <span class="op">=</span> train_test_split(Xc, y, test_size<span class="op">=</span><span class="fl">0.25</span>, random_state<span class="op">=</span><span class="dv">42</span>)</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="co"># jeito ingênuo: média de vendas por código, calculada com o treino inteiro</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>media_por_codigo <span class="op">=</span> yc_treino.groupby(Xc_treino[<span class="st">"Código"</span>]).mean()</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>media_geral <span class="op">=</span> yc_treino.mean()</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>enc_treino <span class="op">=</span> Xc_treino[<span class="st">"Código"</span>].<span class="bu">map</span>(media_por_codigo).to_frame(<span class="st">"enc"</span>)</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>enc_teste <span class="op">=</span> Xc_teste[<span class="st">"Código"</span>].<span class="bu">map</span>(media_por_codigo).fillna(media_geral).to_frame(<span class="st">"enc"</span>)</span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>ingenuo <span class="op">=</span> LinearRegression().fit(enc_treino, yc_treino)</span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Ingênuo  | treino:"</span>, <span class="bu">round</span>(mean_absolute_error(yc_treino, ingenuo.predict(enc_treino)), <span class="dv">1</span>),</span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a>      <span class="st">"| teste:"</span>, <span class="bu">round</span>(mean_absolute_error(yc_teste, ingenuo.predict(enc_teste)), <span class="dv">1</span>))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>Ingênuo  | treino: 6.8 | teste: 13.8</code></pre>
+<p>No treino, o erro é de 6,8, parece um modelo ótimo! Um código que aparece uma vez só “sabe” exatamente as vendas daquele vendedor, porque a média dele <strong>é</strong> a venda dele. Quando chegam vendedores novos, o erro vai para 13,8, pior do que simplesmente chutar a média do treino para todo mundo (10,9).</p>
+<p>O scikit-learn tem o <code>TargetEncoder</code> (desde a versão 1.3), que faz a média suavizada e resolve esse vazamento com uma <strong>validação cruzada interna</strong>: no treino, ele divide os dados em partes (5, por padrão) e calcula o código de cada linha usando só as <strong>outras</strong> partes. Assim, nenhuma linha vê a própria resposta.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> TargetEncoder</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>correto <span class="op">=</span> Pipeline([</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"target"</span>, TargetEncoder(target_type<span class="op">=</span><span class="st">"continuous"</span>, random_state<span class="op">=</span><span class="dv">0</span>)),</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"regressao"</span>, LinearRegression()),</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>correto.fit(Xc_treino, yc_treino)</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"TargetEncoder | treino:"</span>, <span class="bu">round</span>(mean_absolute_error(yc_treino, correto.predict(Xc_treino)), <span class="dv">1</span>),</span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>      <span class="st">"| teste:"</span>, <span class="bu">round</span>(mean_absolute_error(yc_teste, correto.predict(Xc_teste)), <span class="dv">1</span>),</span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a>      <span class="st">"| coeficiente:"</span>, <span class="bu">round</span>(correto[<span class="st">"regressao"</span>].coef_[<span class="dv">0</span>], <span class="dv">2</span>))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>TargetEncoder | treino: 11.3 | teste: 10.9 | coeficiente: 0.03</code></pre>
+<p>Agora o modelo percebe que o código não ajuda em nada: o coeficiente fica praticamente zero (0,03) e o erro no teste fica igual ao do chute pela média. Que é a resposta honesta para uma coluna de puro ruído.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagens/dummies_vazamento.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Um detalhe do TargetEncoder
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>O <code>fit_transform</code> (que o Pipeline usa no treino) faz a validação cruzada interna. Já o <code>fit</code> seguido de <code>transform</code> na mesma tabela usa a base de treino inteira e traz o vazamento de volta. Por isso, deixe o <code>TargetEncoder</code> dentro de um Pipeline e não chame os dois métodos separados no treino.</p>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="resumindo-qual-usar" class="level2">
+<h2 class="anchored" data-anchor-id="resumindo-qual-usar">Resumindo: qual usar?</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Situação</th>
+<th>O que usar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Aprender o conceito, explorar uma tabela</td>
+<td><code>pd.get_dummies(..., dtype=int)</code></td>
+</tr>
+<tr class="even">
+<td>Regressão linear ou logística comum</td>
+<td>dummies com <span class="math inline">\(k - 1\)</span> colunas (<code>drop_first=True</code> ou <code>drop="first"</code>)</td>
+</tr>
+<tr class="odd">
+<td>Modelo de machine learning que vai receber dados novos</td>
+<td><code>OneHotEncoder</code> dentro de um <code>Pipeline</code>, com <code>fit</code> só no treino</td>
+</tr>
+<tr class="even">
+<td>Pode aparecer categoria nova</td>
+<td><code>handle_unknown="ignore"</code> ou <code>"infrequent_if_exist"</code></td>
+</tr>
+<tr class="odd">
+<td>A ordem das categorias é real (P, M, G)</td>
+<td><code>OrdinalEncoder</code> com <code>categories=</code> na ordem certa</td>
+</tr>
+<tr class="even">
+<td>Muitas categorias, várias raras</td>
+<td><code>min_frequency</code> ou <code>max_categories</code> no <code>OneHotEncoder</code></td>
+</tr>
+<tr class="odd">
+<td>Muitas categorias e muitos dados</td>
+<td><code>TargetEncoder</code>, sempre dentro do <code>Pipeline</code></td>
+</tr>
+</tbody>
+</table>
+<p>Os códigos deste texto foram testados com pandas 3.0 e scikit-learn 1.8.</p>
+<hr>
+</section>
+<section id="agora-é-com-você-exercícios" class="level2">
+<h2 class="anchored" data-anchor-id="agora-é-com-você-exercícios">Agora é com você: exercícios</h2>
+<p><strong>1.</strong> Um modelo de vendas por canal, com a Loja física como referência, ficou assim:</p>
+<p><span class="math display">\[\text{vendas} = 40 + 12 \cdot \text{Online} - 5 \cdot \text{Telefone}\]</span></p>
+<p>Quanto vende, em média, cada canal?</p>
+<p><strong>2.</strong> Uma coluna “Estado” tem as 27 unidades da federação. Numa regressão linear com intercepto, quantas colunas dummy entram no modelo?</p>
+<p><strong>3.</strong> Num modelo com o Centro como referência, o intercepto deu 45 e a média do Sul é 61. Monte a equação do Sul e encontre o coeficiente da dummy Sul, fazendo a mesma operação dos dois lados.</p>
+<p><strong>4.</strong> Para a coluna “Escolaridade” (Fundamental, Médio, Superior), o que você usaria, e qual cuidado precisa tomar?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Gabarito (clique para abrir)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>1.</strong> Loja física: as duas dummies valem 0, então <span class="math inline">\(40\)</span>. Online: <span class="math inline">\(40 + 12 = 52\)</span>. Telefone: <span class="math inline">\(40 - 5 = 35\)</span>.</p>
+<p><strong>2.</strong> <span class="math inline">\(27 - 1 = 26\)</span> colunas. O estado que ficou sem coluna é a referência, e o intercepto é o valor dele.</p>
+<p><strong>3.</strong> No Sul, a dummy Sul vale 1: <span class="math inline">\(45 + b = 61\)</span>. Subtraindo 45 dos dois lados: <span class="math inline">\(45 + b - 45 = 61 - 45\)</span>, então <span class="math inline">\(b = 16\)</span>. O Sul vende 16 a mais que o Centro.</p>
+<p><strong>4.</strong> Como existe ordem, o <code>OrdinalEncoder</code> com <code>categories=[["Fundamental", "Médio", "Superior"]]</code>. Aqui a ordem alfabética até coincide com a ordem certa, mas por pura sorte; informe a ordem mesmo assim, para o código não depender disso. Numa regressão linear, lembre que o código ordinal supõe passos iguais entre os níveis. Se isso não for razoável, use dummies com <span class="math inline">\(k - 1 = 2\)</span> colunas.</p>
+</div>
+</div>
+</div>
+<hr>
+</section>
+<section id="a-aula-em-vídeo" class="level2">
+<h2 class="anchored" data-anchor-id="a-aula-em-vídeo">A aula em vídeo</h2>
+<p>A parte do <code>get_dummies</code> está no vídeo, com o código feito ao vivo no Jupyter:</p>
+<iframe width="100%" height="400" src="https://www.youtube.com/embed/TwVBewyylfk" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="">
+</iframe>
+<hr>
+</section>
+<section id="para-fechar" class="level2">
+<h2 class="anchored" data-anchor-id="para-fechar">Para fechar</h2>
+<p>Recapitulando o que a gente fez:</p>
+<ol type="1">
+<li>Trocar categorias por 1, 2, 3 inventa ordem e passos iguais, e o modelo muda conforme a numeração que você escolheu.</li>
+<li>As <strong>dummies</strong> resolvem isso com uma coluna de 0 e 1 por categoria. No pandas: <code>get_dummies</code>, <code>concat</code> com <code>axis=1</code> e <code>drop</code> da coluna original.</li>
+<li>Na regressão comum, use <strong><span class="math inline">\(k - 1\)</span> colunas</strong>. Cada coeficiente vira a diferença para a categoria de referência.</li>
+<li>Para modelos que vão receber dados novos, use o <strong>OneHotEncoder dentro de um Pipeline</strong>: ele aprende as categorias no treino e mantém as mesmas colunas sempre.</li>
+<li>Ordem real pede <strong>OrdinalEncoder</strong> com a ordem informada. Categorias demais pedem <strong>agrupar as raras</strong> ou <strong>TargetEncoder</strong>, este sempre com o cuidado do vazamento.</li>
+</ol>
+<p>Rode os códigos aí no seu computador, mude os dados e veja o que acontece. E se ficar alguma dúvida, deixe nos comentários do vídeo ou <a href="../contato.html">me mande uma mensagem</a>. Vamos conversando!</p>
+<p>Valeu, abraço e até a próxima!</p>
+<hr>
+<p><em>Referências: G. James, D. Witten, T. Hastie e R. Tibshirani (2021), An Introduction to Statistical Learning, 2ª ed., Springer, seção 3.3.1 (“Qualitative Predictors”). Documentação do scikit-learn, guia do usuário, seção “Encoding categorical features”. D. Micci-Barreca (2001), “A preprocessing scheme for high-cardinality categorical attributes in classification and prediction problems”, ACM SIGKDD Explorations, 3(1). Todos os dados deste artigo são inventados ou simulados.</em></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiada");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiada");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/davimatfacil\.github\.io\/meu-site");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Davi Rocha | Professor e Data Scientist</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

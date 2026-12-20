@@ -1,0 +1,566 @@
+---
+title: "Variáveis Dummy em Python: do get_dummies ao jeito profissional"
+author: "prof. Davi Rocha"
+date: "2026-04-15"
+categories: [Machine Learning, Python, Pré-processamento]
+lang: pt-BR
+---
+
+E aí, pessoal, tudo bem?
+
+Hoje o assunto é uma dúvida que aparece em todo curso de machine learning: **o que fazer com uma coluna de texto?** Gênero, região, cor do produto, canal de venda... O modelo de machine learning só sabe fazer conta, e conta se faz com número. Então, antes de treinar qualquer coisa, a gente precisa transformar essas categorias em números.
+
+O jeito mais conhecido de fazer isso são as **variáveis dummy**: colunas de 0 e 1 que dizem "sim, é dessa categoria" ou "não, não é". Eu gravei uma aula sobre isso usando o `pd.get_dummies` do pandas, e neste texto vou fazer o mesmo caminho do vídeo. Depois vamos um pouco além, porque o `get_dummies` resolve bem a aula, mas na hora de colocar um modelo para funcionar existem jeitos melhores. Tranquilão? Então vamos lá!
+
+---
+
+## Por que não dá para trocar por 1, 2 e 3?
+
+A primeira ideia que todo mundo tem é numerar as categorias. Se a coluna "Região" tem Centro, Sul e Leste, por que não trocar por 1, 2 e 3 e seguir a vida?
+
+Vamos testar com uma conta. Imagine uma rede de lojas em que os vendedores de cada região vendem, em média, estas quantidades por mês:
+
+| Região | Vendas médias |
+|---|---|
+| Centro | 50 |
+| Sul | 66 |
+| Leste | 58 |
+
+Agora numeramos na ordem em que as regiões aparecem na tabela: **Centro = 1, Sul = 2, Leste = 3**. Uma regressão linear com esse código vai tentar passar uma reta, $\text{vendas} = a + b \times \text{código}$. Fazendo a conta dos mínimos quadrados (a mesma do artigo [Mesma Ferramenta, Objetivos Diferentes](inferencia-vs-machine-learning.html)):
+
+- média dos códigos: $\bar{x} = \frac{1+2+3}{3} = 2$
+- média das vendas: $\bar{y} = \frac{50+66+58}{3} = \frac{174}{3} = 58$
+- numerador: $(1-2)(50-58) + (2-2)(66-58) + (3-2)(58-58) = 8 + 0 + 0 = 8$
+- denominador: $(1-2)^2 + (2-2)^2 + (3-2)^2 = 1 + 0 + 1 = 2$
+
+$$b = \frac{8}{2} = 4 \qquad a = \bar{y} - b\,\bar{x} = 58 - 4 \times 2 = 50$$
+
+A reta é $\text{vendas} = 50 + 4 \times \text{código}$. Ela prevê 54 para o Centro, 58 para o Sul e 62 para o Leste. Errou as três! O Sul, que é a região que mais vende, ficou com uma previsão 8 abaixo do real.
+
+E se a gente numerar em outra ordem, **Centro = 1, Leste = 2, Sul = 3**? Refazendo a conta, o numerador vira $(1-2)(50-58) + 0 + (3-2)(66-58) = 8 + 8 = 16$, então $b = \frac{16}{2} = 8$ e $a = 58 - 8 \times 2 = 42$. A reta $\text{vendas} = 42 + 8 \times \text{código}$ acerta as três médias.
+
+![](imagens/dummies_numeracao.png){fig-align="center" width="100%"}
+
+Repare no que aconteceu: **os dados são os mesmos**, e o modelo mudou só porque a gente mudou uma numeração que inventou. Quando a gente troca categoria por 1, 2 e 3, o modelo entende duas coisas que ninguém disse para ele:
+
+1. que existe uma **ordem** (Leste "vale mais" que Centro);
+2. que os **passos são iguais** (de 1 para 2 muda a mesma coisa que de 2 para 3).
+
+Para região, nenhuma das duas faz sentido. É esse o peso indevido que eu comento no vídeo: o número inventado entra na conta como se fosse informação.
+
+---
+
+## A solução: uma coluna de 0 e 1 para cada categoria
+
+A variável dummy resolve isso criando uma pergunta de sim ou não para cada categoria. Para a coluna "Gênero", que é o exemplo do vídeo, ficam duas colunas:
+
+| Gênero | Feminino | Masculino |
+|---|---|---|
+| Feminino | 1 | 0 |
+| Masculino | 0 | 1 |
+| Feminino | 1 | 0 |
+
+Ninguém é "maior" que ninguém. Cada coluna só acende (1) ou apaga (0). Agora vamos fazer isso no Python.
+
+---
+
+## No Python, passo a passo
+
+### 1. Montando a base
+
+Primeiro importamos o pandas e montamos um dicionário com o nome do vendedor, as vendas do mês e o gênero. Os dados são inventados, só para a aula.
+
+```python
+import pandas as pd
+
+dados = {
+    "Nome": ["Ana", "Bruno", "Carla", "Diego", "Elisa", "Fábio"],
+    "Vendas": [32, 25, 28, 22, 30, 25],
+    "Gênero": ["Feminino", "Masculino", "Feminino", "Masculino", "Feminino", "Masculino"],
+}
+
+df = pd.DataFrame(dados)
+display(df)
+```
+
+```text
+    Nome  Vendas     Gênero
+0    Ana      32   Feminino
+1  Bruno      25  Masculino
+2  Carla      28   Feminino
+3  Diego      22  Masculino
+4  Elisa      30   Feminino
+5  Fábio      25  Masculino
+```
+
+### 2. Gerando as dummies
+
+O `pd.get_dummies` recebe a coluna e devolve uma coluna para cada categoria:
+
+```python
+dummies = pd.get_dummies(df["Gênero"], dtype=int)
+```
+
+::: {.callout-note}
+## Por que esse `dtype=int`?
+Nas versões mais novas do pandas (do 2.0 em diante), o `get_dummies` devolve `True` e `False` em vez de 1 e 0. Para o modelo dá na mesma, mas para a gente ler e conferir as contas, 0 e 1 é mais claro. O `dtype=int` pede os números.
+:::
+
+Para ver lado a lado o que aconteceu, juntamos a coluna original com as novas usando `pd.concat` com `axis=1` (que quer dizer "junte as colunas, uma do lado da outra"):
+
+```python
+display(pd.concat([df["Gênero"], dummies], axis=1))
+```
+
+```text
+      Gênero  Feminino  Masculino
+0   Feminino         1          0
+1  Masculino         0          1
+2   Feminino         1          0
+3  Masculino         0          1
+4   Feminino         1          0
+5  Masculino         0          1
+```
+
+Lindo! Cada linha tem um 1 na coluna do seu gênero e 0 na outra.
+
+### 3. Finalizando a base
+
+Agora colocamos as dummies dentro do `df` e tiramos a coluna de texto, que o modelo não sabe ler:
+
+```python
+df = pd.concat([df, dummies], axis=1)
+df.drop("Gênero", axis=1, inplace=True)
+display(df)
+```
+
+```text
+    Nome  Vendas  Feminino  Masculino
+0    Ana      32         1          0
+1  Bruno      25         0          1
+2  Carla      28         1          0
+3  Diego      22         0          1
+4  Elisa      30         1          0
+5  Fábio      25         0          1
+```
+
+O `axis=1` no `drop` diz que é para apagar uma **coluna** (com `axis=0` seriam linhas), e o `inplace=True` faz a mudança no próprio `df`. Também dá para escrever `df = df.drop(columns="Gênero")`, que faz a mesma coisa e deixa mais claro que o `df` foi atualizado.
+
+::: {.callout-tip}
+## Atalho: tudo numa linha
+O `get_dummies` aceita o DataFrame inteiro e o nome das colunas que você quer transformar. Ele cria as dummies, junta e tira a coluna original de uma vez:
+
+```python
+df = pd.get_dummies(pd.DataFrame(dados), columns=["Gênero"], dtype=int)
+```
+:::
+
+Até aqui é o que eu mostro no vídeo, e a base já está pronta para entrar num modelo. Mas tem algumas pegadinhas que valem a pena conhecer.
+
+---
+
+## Pegadinha 1: a armadilha das dummies
+
+Olha de novo para as duas colunas. Em toda linha, $\text{Feminino} + \text{Masculino} = 1$. Sempre. E uma regressão linear já tem uma coluna que vale 1 em toda linha: a do **intercepto** (o $a$ da reta). Então a coluna do intercepto é exatamente a soma das duas dummies.
+
+Vamos ver o que isso causa. Nos nossos dados inventados, a média de vendas das mulheres é $\frac{32+28+30}{3} = 30$ e a dos homens é $\frac{25+22+25}{3} = 24$. Com as duas colunas, o modelo fica
+
+$$\text{vendas} = a + b_F \cdot \text{Feminino} + b_M \cdot \text{Masculino}$$
+
+e para acertar as duas médias ele precisa cumprir:
+
+- Feminino (Feminino = 1, Masculino = 0): $a + b_F = 30$
+- Masculino (Feminino = 0, Masculino = 1): $a + b_M = 24$
+
+São **duas equações e três incógnitas**. Tem infinitas respostas que acertam tudo:
+
+| $a$ | $b_F$ | $b_M$ | Confere Feminino | Confere Masculino |
+|---|---|---|---|---|
+| 0 | 30 | 24 | $0 + 30 = 30$ | $0 + 24 = 24$ |
+| 10 | 20 | 14 | $10 + 20 = 30$ | $10 + 14 = 24$ |
+| 24 | 6 | 0 | $24 + 6 = 30$ | $24 + 0 = 24$ |
+
+Todas preveem igual, e cada uma conta uma história diferente sobre os coeficientes. A regressão comum não tem como escolher uma delas. Esse problema tem até nome: **armadilha das variáveis dummy** (*dummy variable trap*), um caso de **multicolinearidade perfeita**.
+
+### A saída: k − 1 colunas
+
+Se a coluna tem $k$ categorias, a gente usa só $k - 1$ dummies. A categoria que fica sem coluna vira a **referência**. No pandas é o `drop_first=True`, que tira a primeira categoria em ordem alfabética (aqui, Feminino):
+
+```python
+df = pd.get_dummies(pd.DataFrame(dados), columns=["Gênero"], drop_first=True, dtype=int)
+```
+
+```text
+    Nome  Vendas  Gênero_Masculino
+0    Ana      32                 0
+1  Bruno      25                 1
+2  Carla      28                 0
+3  Diego      22                 1
+4  Elisa      30                 0
+5  Fábio      25                 1
+```
+
+Agora o modelo é $\text{vendas} = a + b \cdot \text{Masculino}$, e a conta tem uma resposta só:
+
+- Feminino (Masculino = 0): $a + b \cdot 0 = 30$, então $a = 30$.
+- Masculino (Masculino = 1): $a + b = 24$. Como já sabemos que $a = 30$:
+
+$$30 + b = 24$$
+
+Para deixar o $b$ sozinho, **subtraímos 30 dos dois lados** (a ideia da balança, que explico com calma no artigo [Oferta e Demanda Linear](oferta-e-demanda-linear.html)):
+
+$$30 + b - 30 = 24 - 30$$
+
+$$b = -6$$
+
+E agora o coeficiente tem um significado claro: **o $b$ é a diferença para a categoria de referência**. Nesses dados inventados, os homens vendem, em média, 6 a menos que as mulheres, e o intercepto (30) é a média da referência.
+
+### Com três categorias, a mesma ideia
+
+Voltando às regiões, com dois vendedores em cada uma:
+
+```python
+from sklearn.linear_model import LinearRegression
+
+lojas = pd.DataFrame({
+    "Região": ["Centro", "Centro", "Sul", "Sul", "Leste", "Leste"],
+    "Vendas": [48, 52, 64, 68, 56, 60],
+})
+
+X = pd.get_dummies(lojas["Região"], drop_first=True, dtype=int)
+modelo = LinearRegression().fit(X, lojas["Vendas"])
+print(X.columns.tolist(), modelo.intercept_, modelo.coef_)
+```
+
+```text
+['Leste', 'Sul'] 50.0 [ 8. 16.]
+```
+
+O Centro (primeiro em ordem alfabética) virou a referência. O modelo é
+
+$$\text{vendas} = 50 + 8 \cdot \text{Leste} + 16 \cdot \text{Sul}$$
+
+e dá para conferir na mão: no Centro, as duas dummies valem 0 e sobra 50; no Leste, $50 + 8 = 58$; no Sul, $50 + 16 = 66$. Exatamente as três médias, sem ordem inventada e sem passo igual. Cada coeficiente diz quanto a região vende **a mais que o Centro**.
+
+::: {.callout-note}
+## E sempre tem que tirar uma coluna?
+Para a regressão linear comum (e a logística comum), sim, senão cai na armadilha. Já em árvores de decisão, florestas aleatórias e modelos com regularização (Ridge, Lasso), é comum manter as $k$ colunas. A própria documentação do scikit-learn comenta que, nos modelos com penalização, tirar uma categoria pode distorcer o resultado, porque a categoria de referência passa a ser tratada de um jeito diferente das outras.
+:::
+
+---
+
+## Pegadinha 2: treino e teste com colunas diferentes
+
+Num projeto de machine learning, a gente separa os dados em **treino** (para o modelo aprender) e **teste** (para ver se ele acerta casos novos). E aí aparece o problema do `get_dummies`: ele só conhece as categorias que estão na tabela que você entregou para ele naquela hora.
+
+Suponha que o treino tenha vendedores do Centro, do Leste e do Sul, e que no teste apareçam um vendedor do Sul e um do Norte, uma região nova:
+
+```python
+treino = pd.DataFrame({"Região": ["Centro", "Leste", "Sul", "Centro", "Sul"]})
+teste = pd.DataFrame({"Região": ["Sul", "Norte"]})
+
+print(pd.get_dummies(treino["Região"], drop_first=True, dtype=int).columns.tolist())
+print(pd.get_dummies(teste["Região"], drop_first=True, dtype=int).columns.tolist())
+```
+
+```text
+['Leste', 'Sul']
+['Sul']
+```
+
+No treino ficaram as colunas Leste e Sul. No teste, o `get_dummies` viu Norte e Sul, tirou a primeira em ordem alfabética (Norte) e sobrou só a coluna Sul. O modelo foi treinado esperando duas colunas e recebe outra coisa. Se der sorte, o Python reclama com um erro. Se der azar, as colunas ficam desalinhadas e o modelo faz conta errada em silêncio.
+
+Dá para remendar com o pandas (por exemplo, com `reindex` para forçar as colunas do treino), mas existe uma ferramenta feita exatamente para isso.
+
+---
+
+## O jeito profissional: OneHotEncoder do scikit-learn
+
+O `OneHotEncoder` faz a mesma transformação das dummies (o nome técnico é *one-hot encoding*), com uma diferença importante: ele tem **memória**. A gente ensina as categorias para ele **só no treino**, com o `fit`, e depois usa o `transform` em qualquer tabela nova. As colunas saem sempre iguais.
+
+```python
+from sklearn.preprocessing import OneHotEncoder
+
+encoder = OneHotEncoder(handle_unknown="ignore", sparse_output=False)
+encoder.fit(treino[["Região"]])           # aprende as categorias só no treino
+
+print(encoder.get_feature_names_out())
+print(encoder.transform(teste[["Região"]]))  # aplica no teste
+```
+
+```text
+['Região_Centro' 'Região_Leste' 'Região_Sul']
+[[0. 0. 1.]
+ [0. 0. 0.]]
+```
+
+O vendedor do Sul ganhou um 1 na coluna do Sul. E o do Norte, que o encoder nunca tinha visto, ficou com **tudo zero**, graças ao `handle_unknown="ignore"`. Sem esse parâmetro, o encoder dá erro quando encontra uma categoria nova, o que também pode ser o que você quer, se preferir ser avisado.
+
+Algumas opções que valem a pena conhecer:
+
+- `drop="first"` tira a primeira categoria, como o `drop_first` do pandas. Para escolher qual é a referência, passe a lista: `drop=["Centro"]`.
+- `sparse_output=False` devolve uma tabela comum. Com muitas categorias, o padrão (matriz esparsa, que guarda só os 1) economiza memória.
+- `.set_output(transform="pandas")` faz o encoder devolver um DataFrame, com o nome das colunas.
+
+::: {.callout-warning}
+## Cuidado ao juntar `drop="first"` com `handle_unknown="ignore"`
+A categoria nova vira tudo zero, e tudo zero é justamente o código da categoria de referência. Ou seja, o vendedor do Norte vai ser tratado como se fosse do Centro. O scikit-learn avisa isso com uma mensagem (*"These unknown categories will be encoded as all zeros"*). Às vezes é aceitável, mas é bom saber que está acontecendo.
+:::
+
+### Tudo junto num Pipeline
+
+Na prática, a base tem colunas de texto e colunas numéricas misturadas. O `ColumnTransformer` aplica o encoder só nas colunas de texto, e o `Pipeline` amarra a transformação e o modelo num objeto só. Vamos simular 400 vendedores de uma rede de lojas, com região, canal de venda e anos de experiência:
+
+```python
+import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.compose import ColumnTransformer
+from sklearn.pipeline import Pipeline
+from sklearn.metrics import mean_absolute_error
+
+# dados simulados
+rng = np.random.default_rng(2026)
+n = 400
+regiao = rng.choice(["Centro", "Leste", "Norte", "Oeste", "Sul"], size=n, p=[.3, .25, .2, .15, .1])
+canal = rng.choice(["Loja física", "Online", "Telefone"], size=n, p=[.5, .35, .15])
+anos = rng.integers(0, 16, size=n)
+codigo = rng.integers(1, 201, size=n)   # vamos usar mais adiante
+ef_regiao = {"Centro": 0, "Leste": 8, "Norte": -4, "Oeste": 3, "Sul": 16}
+ef_canal = {"Loja física": 0, "Online": 12, "Telefone": -6}
+vendas = (50 + pd.Series(regiao).map(ef_regiao) + pd.Series(canal).map(ef_canal)
+          + 1.5 * anos + rng.normal(0, 8, n))
+base = pd.DataFrame({"Região": regiao, "Canal": canal, "Anos": anos,
+                     "Código": codigo.astype(str), "Vendas": vendas.round(1)})
+
+# separa treino e teste ANTES de qualquer transformação
+X = base[["Região", "Canal", "Anos"]]
+y = base["Vendas"]
+X_treino, X_teste, y_treino, y_teste = train_test_split(X, y, test_size=0.25, random_state=42)
+
+preparo = ColumnTransformer(
+    [("categorias", OneHotEncoder(drop="first", handle_unknown="ignore"), ["Região", "Canal"])],
+    remainder="passthrough",   # a coluna Anos passa como está
+)
+modelo = Pipeline([("preparo", preparo), ("regressao", LinearRegression())])
+
+modelo.fit(X_treino, y_treino)   # o encoder aprende as categorias só aqui
+print("Erro médio no teste:", round(mean_absolute_error(y_teste, modelo.predict(X_teste)), 1))
+
+coefs = pd.Series(modelo["regressao"].coef_, index=modelo["preparo"].get_feature_names_out())
+print(coefs.round(1))
+print("Intercepto:", round(modelo["regressao"].intercept_, 1))
+```
+
+```text
+Erro médio no teste: 6.4
+categorias__Região_Leste       8.7
+categorias__Região_Norte      -2.8
+categorias__Região_Oeste       1.3
+categorias__Região_Sul        17.1
+categorias__Canal_Online      11.4
+categorias__Canal_Telefone    -4.9
+remainder__Anos                1.5
+dtype: float64
+Intercepto: 48.5
+```
+
+Como os dados são simulados, a gente sabe a verdade: o Sul vende 16 a mais que o Centro, o canal Online 12 a mais que a loja física, e cada ano de experiência soma 1,5. O modelo chegou perto disso (17,1; 11,4; 1,5). As referências são o Centro e a Loja física, que ficaram sem coluna.
+
+E o melhor: na hora de usar o modelo com um vendedor novo, você entrega a tabela **com texto mesmo**, e o Pipeline faz a transformação sozinho, do mesmo jeito que fez no treino:
+
+```python
+novo = pd.DataFrame({"Região": ["Sul"], "Canal": ["Online"], "Anos": [5]})
+print(modelo.predict(novo).round(1))
+```
+
+```text
+[84.8]
+```
+
+::: {.callout-tip}
+## A regra de ouro
+**Tudo o que aprende com os dados aprende só no treino.** O encoder, a padronização, a imputação de faltantes: `fit` no treino, `transform` no teste. O Pipeline garante isso sozinho, inclusive dentro de uma validação cruzada. No caso do one-hot, fazer `get_dummies` na base inteira antes de separar vaza pouca coisa (só a lista de categorias que existem). Mas o hábito é perigoso, porque com outras transformações o vazamento fica sério, como a gente vai ver daqui a pouco.
+:::
+
+---
+
+## Quando a ordem existe de verdade: OrdinalEncoder
+
+Tem categoria que tem ordem, sim: tamanho de camiseta (P, M, G, GG), nota de avaliação (ruim, regular, bom, ótimo), escolaridade. Nesses casos, trocar por 0, 1, 2, 3 faz sentido, e o `OrdinalEncoder` faz isso. Só que tem uma pegadinha:
+
+```python
+from sklearn.preprocessing import OrdinalEncoder
+
+tamanhos = pd.DataFrame({"Tamanho": ["P", "G", "M", "GG", "M"]})
+
+print(OrdinalEncoder().fit_transform(tamanhos).ravel())
+print(OrdinalEncoder(categories=[["P", "M", "G", "GG"]]).fit_transform(tamanhos).ravel())
+```
+
+```text
+[3. 0. 2. 1. 2.]
+[0. 2. 1. 3. 1.]
+```
+
+Sem dizer a ordem, o encoder usa a **ordem alfabética**: G = 0, GG = 1, M = 2, P = 3. O P virou o maior de todos! Por isso, com o `OrdinalEncoder`, passe sempre a ordem certa em `categories`.
+
+E mais um cuidado: mesmo com a ordem certa, uma regressão linear vai supor que o passo de P para M é igual ao passo de G para GG. Se isso não for razoável, as dummies continuam sendo uma boa escolha. Já as árvores de decisão usam só a ordem (elas perguntam "é maior que M?"), então o código ordinal combina muito bem com elas.
+
+---
+
+## Quando são categorias demais
+
+Agora pense numa coluna "Cidade" com 500 cidades, ou "Código do produto" com 3.000 códigos. O one-hot cria uma coluna para cada uma, e muitas aparecem só uma ou duas vezes. O modelo fica com milhares de colunas, quase todas com um único 1, e não tem dado suficiente para aprender nada sobre elas.
+
+### Saída 1: agrupar as raras
+
+O `OneHotEncoder` tem um parâmetro para juntar as categorias pouco frequentes numa coluna só:
+
+```python
+encoder = OneHotEncoder(min_frequency=10, handle_unknown="infrequent_if_exist")
+```
+
+Toda categoria com menos de 10 aparições no treino vai para uma coluna chamada `infrequent_sklearn`. E com `handle_unknown="infrequent_if_exist"`, uma categoria nova no teste também cai nessa coluna, o que faz bastante sentido: uma cidade que ninguém viu é tão rara quanto as mais raras. Também existe o `max_categories`, que limita o número de colunas.
+
+### Saída 2: target encoding, com muito cuidado
+
+Outra ideia é trocar cada categoria por **um número só: a média do alvo naquela categoria**. Se os vendedores da cidade X vendem em média 60, a cidade X vira 60. É o *target encoding* (codificação pelo alvo).
+
+O problema aparece nas categorias com pouca gente. Uma cidade com 2 vendedores que venderam 90 em média vai ganhar o número 90, e essa média de 2 pessoas é pura sorte. Por isso se usa uma **média suavizada**, que puxa a média da categoria na direção da média geral:
+
+$$\text{código} = \frac{n \cdot \text{média da categoria} + m \cdot \text{média geral}}{n + m}$$
+
+onde $n$ é o número de vendedores da categoria e $m$ é o "peso" da média geral. Com média geral 50 e $m = 10$:
+
+- cidade com **2 vendedores** e média 90: $\frac{2 \times 90 + 10 \times 50}{2 + 10} = \frac{180 + 500}{12} = \frac{680}{12} \approx 56{,}7$
+- cidade com **200 vendedores** e média 60: $\frac{200 \times 60 + 10 \times 50}{200 + 10} = \frac{12.000 + 500}{210} = \frac{12.500}{210} \approx 59{,}5$
+
+A cidade pequena, com média 90, ficou com 56,7, bem perto da média geral, porque 2 pessoas dizem pouco. A cidade grande ficou com 59,5, quase a própria média, porque 200 pessoas dizem muito. É uma média ponderada pela quantidade de informação.
+
+::: {.callout-warning}
+## Aqui mora um vazamento de dados perigoso
+Quando a gente calcula a média do alvo usando **a própria linha**, a resposta entra disfarçada na variável. É um argumento circular: o modelo "prevê" as vendas usando uma coluna feita com as vendas.
+:::
+
+Para ver o tamanho do estrago, usei a coluna `Código` da nossa base simulada. É um código de vendedor sorteado ao acaso, de 1 a 200, que **não tem nenhuma relação com as vendas**. A maioria dos códigos aparece uma ou duas vezes no treino. Primeiro, o jeito ingênuo: troco cada código pela média de vendas dele, calculada no treino inteiro.
+
+```python
+Xc = base[["Código"]]
+Xc_treino, Xc_teste, yc_treino, yc_teste = train_test_split(Xc, y, test_size=0.25, random_state=42)
+
+# jeito ingênuo: média de vendas por código, calculada com o treino inteiro
+media_por_codigo = yc_treino.groupby(Xc_treino["Código"]).mean()
+media_geral = yc_treino.mean()
+enc_treino = Xc_treino["Código"].map(media_por_codigo).to_frame("enc")
+enc_teste = Xc_teste["Código"].map(media_por_codigo).fillna(media_geral).to_frame("enc")
+
+ingenuo = LinearRegression().fit(enc_treino, yc_treino)
+print("Ingênuo  | treino:", round(mean_absolute_error(yc_treino, ingenuo.predict(enc_treino)), 1),
+      "| teste:", round(mean_absolute_error(yc_teste, ingenuo.predict(enc_teste)), 1))
+```
+
+```text
+Ingênuo  | treino: 6.8 | teste: 13.8
+```
+
+No treino, o erro é de 6,8, parece um modelo ótimo! Um código que aparece uma vez só "sabe" exatamente as vendas daquele vendedor, porque a média dele **é** a venda dele. Quando chegam vendedores novos, o erro vai para 13,8, pior do que simplesmente chutar a média do treino para todo mundo (10,9).
+
+O scikit-learn tem o `TargetEncoder` (desde a versão 1.3), que faz a média suavizada e resolve esse vazamento com uma **validação cruzada interna**: no treino, ele divide os dados em partes (5, por padrão) e calcula o código de cada linha usando só as **outras** partes. Assim, nenhuma linha vê a própria resposta.
+
+```python
+from sklearn.preprocessing import TargetEncoder
+
+correto = Pipeline([
+    ("target", TargetEncoder(target_type="continuous", random_state=0)),
+    ("regressao", LinearRegression()),
+])
+correto.fit(Xc_treino, yc_treino)
+print("TargetEncoder | treino:", round(mean_absolute_error(yc_treino, correto.predict(Xc_treino)), 1),
+      "| teste:", round(mean_absolute_error(yc_teste, correto.predict(Xc_teste)), 1),
+      "| coeficiente:", round(correto["regressao"].coef_[0], 2))
+```
+
+```text
+TargetEncoder | treino: 11.3 | teste: 10.9 | coeficiente: 0.03
+```
+
+Agora o modelo percebe que o código não ajuda em nada: o coeficiente fica praticamente zero (0,03) e o erro no teste fica igual ao do chute pela média. Que é a resposta honesta para uma coluna de puro ruído.
+
+![](imagens/dummies_vazamento.png){fig-align="center" width="100%"}
+
+::: {.callout-note}
+## Um detalhe do TargetEncoder
+O `fit_transform` (que o Pipeline usa no treino) faz a validação cruzada interna. Já o `fit` seguido de `transform` na mesma tabela usa a base de treino inteira e traz o vazamento de volta. Por isso, deixe o `TargetEncoder` dentro de um Pipeline e não chame os dois métodos separados no treino.
+:::
+
+---
+
+## Resumindo: qual usar?
+
+| Situação | O que usar |
+|---|---|
+| Aprender o conceito, explorar uma tabela | `pd.get_dummies(..., dtype=int)` |
+| Regressão linear ou logística comum | dummies com $k - 1$ colunas (`drop_first=True` ou `drop="first"`) |
+| Modelo de machine learning que vai receber dados novos | `OneHotEncoder` dentro de um `Pipeline`, com `fit` só no treino |
+| Pode aparecer categoria nova | `handle_unknown="ignore"` ou `"infrequent_if_exist"` |
+| A ordem das categorias é real (P, M, G) | `OrdinalEncoder` com `categories=` na ordem certa |
+| Muitas categorias, várias raras | `min_frequency` ou `max_categories` no `OneHotEncoder` |
+| Muitas categorias e muitos dados | `TargetEncoder`, sempre dentro do `Pipeline` |
+
+Os códigos deste texto foram testados com pandas 3.0 e scikit-learn 1.8.
+
+---
+
+## Agora é com você: exercícios
+
+**1.** Um modelo de vendas por canal, com a Loja física como referência, ficou assim:
+
+$$\text{vendas} = 40 + 12 \cdot \text{Online} - 5 \cdot \text{Telefone}$$
+
+Quanto vende, em média, cada canal?
+
+**2.** Uma coluna "Estado" tem as 27 unidades da federação. Numa regressão linear com intercepto, quantas colunas dummy entram no modelo?
+
+**3.** Num modelo com o Centro como referência, o intercepto deu 45 e a média do Sul é 61. Monte a equação do Sul e encontre o coeficiente da dummy Sul, fazendo a mesma operação dos dois lados.
+
+**4.** Para a coluna "Escolaridade" (Fundamental, Médio, Superior), o que você usaria, e qual cuidado precisa tomar?
+
+::: {.callout-note collapse="true"}
+## Gabarito (clique para abrir)
+
+**1.** Loja física: as duas dummies valem 0, então $40$. Online: $40 + 12 = 52$. Telefone: $40 - 5 = 35$.
+
+**2.** $27 - 1 = 26$ colunas. O estado que ficou sem coluna é a referência, e o intercepto é o valor dele.
+
+**3.** No Sul, a dummy Sul vale 1: $45 + b = 61$. Subtraindo 45 dos dois lados: $45 + b - 45 = 61 - 45$, então $b = 16$. O Sul vende 16 a mais que o Centro.
+
+**4.** Como existe ordem, o `OrdinalEncoder` com `categories=[["Fundamental", "Médio", "Superior"]]`. Aqui a ordem alfabética até coincide com a ordem certa, mas por pura sorte; informe a ordem mesmo assim, para o código não depender disso. Numa regressão linear, lembre que o código ordinal supõe passos iguais entre os níveis. Se isso não for razoável, use dummies com $k - 1 = 2$ colunas.
+:::
+
+---
+
+## A aula em vídeo
+
+A parte do `get_dummies` está no vídeo, com o código feito ao vivo no Jupyter:
+
+<iframe width="100%" height="400" src="https://www.youtube.com/embed/TwVBewyylfk" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+---
+
+## Para fechar
+
+Recapitulando o que a gente fez:
+
+1. Trocar categorias por 1, 2, 3 inventa ordem e passos iguais, e o modelo muda conforme a numeração que você escolheu.
+2. As **dummies** resolvem isso com uma coluna de 0 e 1 por categoria. No pandas: `get_dummies`, `concat` com `axis=1` e `drop` da coluna original.
+3. Na regressão comum, use **$k - 1$ colunas**. Cada coeficiente vira a diferença para a categoria de referência.
+4. Para modelos que vão receber dados novos, use o **OneHotEncoder dentro de um Pipeline**: ele aprende as categorias no treino e mantém as mesmas colunas sempre.
+5. Ordem real pede **OrdinalEncoder** com a ordem informada. Categorias demais pedem **agrupar as raras** ou **TargetEncoder**, este sempre com o cuidado do vazamento.
+
+Rode os códigos aí no seu computador, mude os dados e veja o que acontece. E se ficar alguma dúvida, deixe nos comentários do vídeo ou [me mande uma mensagem](../contato.html). Vamos conversando!
+
+Valeu, abraço e até a próxima!
+
+---
+
+*Referências: G. James, D. Witten, T. Hastie e R. Tibshirani (2021), An Introduction to Statistical Learning, 2ª ed., Springer, seção 3.3.1 ("Qualitative Predictors"). Documentação do scikit-learn, guia do usuário, seção "Encoding categorical features". D. Micci-Barreca (2001), "A preprocessing scheme for high-cardinality categorical attributes in classification and prediction problems", ACM SIGKDD Explorations, 3(1). Todos os dados deste artigo são inventados ou simulados.*
