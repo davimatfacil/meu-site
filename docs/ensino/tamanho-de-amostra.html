@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Davi Rocha">
+
+<title>Quantos Pacientes Eu Preciso? Tamanho de Amostra Passo a Passo – Davi Rocha</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-d78c1b1a1365bc670140bb92c9e36f45.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Procurar"
+  }
+}</script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-C3WERYEY0W"></script>
+
+<script type="text/javascript">
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-C3WERYEY0W', { 'anonymize_ip': true});
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../css/styles.css">
+<meta property="og:title" content="Quantos Pacientes Eu Preciso? Tamanho de Amostra Passo a Passo – Davi Rocha">
+<meta property="og:description" content="Margem de erro, confiança, população finita e poder, com cinco casos de hospital, as contas à mão, o código em Python e uma calculadora para usar no seu estudo">
+<meta property="og:image" content="https://davimatfacil.github.io/meu-site/ensino/imagens/amostra_populacao.png">
+<meta property="og:site_name" content="Davi Rocha">
+<meta property="og:image:height" content="720">
+<meta property="og:image:width" content="1500">
+<meta name="twitter:title" content="Quantos Pacientes Eu Preciso? Tamanho de Amostra Passo a Passo – Davi Rocha">
+<meta name="twitter:description" content="Margem de erro, confiança, população finita e poder, com cinco casos de hospital, as contas à mão, o código em Python e uma calculadora para usar no seu estudo">
+<meta name="twitter:image" content="https://davimatfacil.github.io/meu-site/ensino/imagens/amostra_populacao.png">
+<meta name="twitter:image-height" content="720">
+<meta name="twitter:image-width" content="1500">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Davi Rocha</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Procurar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Alternar de navegação" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Início</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../servicos.html"> 
+<span class="menu-text">Serviços</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../projetos/index.html"> 
+<span class="menu-text">Casos</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../ensino/index.html"> 
+<span class="menu-text">Artigos</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">Sobre</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../contato.html"> 
+<span class="menu-text">Contato</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/davimatfacil"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/davi-rocha-27a24b33/"> <i class="bi bi-linkedin" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.youtube.com/@DaviRocha_ML"> <i class="bi bi-youtube" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="mailto:davimatfacil@gmail.com"> <i class="bi bi-envelope" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Nesta página</h2>
+   
+  <ul>
+  <li><a href="#a-pergunta-que-todo-projeto-faz" id="toc-a-pergunta-que-todo-projeto-faz" class="nav-link active" data-scroll-target="#a-pergunta-que-todo-projeto-faz">A pergunta que todo projeto faz</a></li>
+  <li><a href="#as-quatro-perguntas-antes-da-conta" id="toc-as-quatro-perguntas-antes-da-conta" class="nav-link" data-scroll-target="#as-quatro-perguntas-antes-da-conta">As quatro perguntas antes da conta</a></li>
+  <li><a href="#caso-1-auditoria-de-prontuários" id="toc-caso-1-auditoria-de-prontuários" class="nav-link" data-scroll-target="#caso-1-auditoria-de-prontuários">Caso 1: auditoria de prontuários</a>
+  <ul class="collapse">
+  <li><a href="#a-fórmula-montada-com-a-balança" id="toc-a-fórmula-montada-com-a-balança" class="nav-link" data-scroll-target="#a-fórmula-montada-com-a-balança">A fórmula, montada com a balança</a></li>
+  <li><a href="#por-que-usar-50-quando-não-sei-nada" id="toc-por-que-usar-50-quando-não-sei-nada" class="nav-link" data-scroll-target="#por-que-usar-50-quando-não-sei-nada">Por que usar 50% quando não sei nada</a></li>
+  <li><a href="#a-conta" id="toc-a-conta" class="nav-link" data-scroll-target="#a-conta">A conta</a></li>
+  </ul></li>
+  <li><a href="#a-correção-para-população-finita" id="toc-a-correção-para-população-finita" class="nav-link" data-scroll-target="#a-correção-para-população-finita">A correção para população finita</a></li>
+  <li><a href="#caso-2-prevalência-de-lesão-por-pressão-num-dia" id="toc-caso-2-prevalência-de-lesão-por-pressão-num-dia" class="nav-link" data-scroll-target="#caso-2-prevalência-de-lesão-por-pressão-num-dia">Caso 2: prevalência de lesão por pressão num dia</a></li>
+  <li><a href="#quanto-custa-mais-precisão" id="toc-quanto-custa-mais-precisão" class="nav-link" data-scroll-target="#quanto-custa-mais-precisão">Quanto custa mais precisão</a></li>
+  <li><a href="#caso-3-satisfação-dos-pacientes-uma-média" id="toc-caso-3-satisfação-dos-pacientes-uma-média" class="nav-link" data-scroll-target="#caso-3-satisfação-dos-pacientes-uma-média">Caso 3: satisfação dos pacientes (uma média)</a>
+  <ul class="collapse">
+  <li><a href="#e-quem-não-responde" id="toc-e-quem-não-responde" class="nav-link" data-scroll-target="#e-quem-não-responde">E quem não responde?</a></li>
+  </ul></li>
+  <li><a href="#caso-4-comparar-duas-taxas-e-o-poder-do-teste" id="toc-caso-4-comparar-duas-taxas-e-o-poder-do-teste" class="nav-link" data-scroll-target="#caso-4-comparar-duas-taxas-e-o-poder-do-teste">Caso 4: comparar duas taxas (e o poder do teste)</a></li>
+  <li><a href="#caso-5-comparar-duas-médias" id="toc-caso-5-comparar-duas-médias" class="nav-link" data-scroll-target="#caso-5-comparar-duas-médias">Caso 5: comparar duas médias</a></li>
+  <li><a href="#a-calculadora" id="toc-a-calculadora" class="nav-link" data-scroll-target="#a-calculadora">A calculadora</a></li>
+  <li><a href="#como-escolher-quem-entra-na-amostra" id="toc-como-escolher-quem-entra-na-amostra" class="nav-link" data-scroll-target="#como-escolher-quem-entra-na-amostra">Como escolher quem entra na amostra</a></li>
+  <li><a href="#no-python-passo-a-passo" id="toc-no-python-passo-a-passo" class="nav-link" data-scroll-target="#no-python-passo-a-passo">No Python, passo a passo</a>
+  <ul class="collapse">
+  <li><a href="#sorteando-a-amostra" id="toc-sorteando-a-amostra" class="nav-link" data-scroll-target="#sorteando-a-amostra">Sorteando a amostra</a></li>
+  </ul></li>
+  <li><a href="#cinco-tropeços-comuns" id="toc-cinco-tropeços-comuns" class="nav-link" data-scroll-target="#cinco-tropeços-comuns">Cinco tropeços comuns</a></li>
+  <li><a href="#exercícios" id="toc-exercícios" class="nav-link" data-scroll-target="#exercícios">Exercícios</a></li>
+  <li><a href="#para-fechar" id="toc-para-fechar" class="nav-link" data-scroll-target="#para-fechar">Para fechar</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Quantos Pacientes Eu Preciso? Tamanho de Amostra Passo a Passo</h1>
+<p class="subtitle lead">Margem de erro, confiança, população finita e poder, com cinco casos de hospital, as contas à mão, o código em Python e uma calculadora para usar no seu estudo</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">Estatística</div>
+    <div class="quarto-category">Amostragem</div>
+    <div class="quarto-category">Saúde</div>
+    <div class="quarto-category">Python</div>
+  </div>
+  </div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Autor</div>
+    <div class="quarto-title-meta-contents">
+             <p>Davi Rocha </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Data de Publicação</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">19 de agosto de 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Em resumo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>O tamanho da amostra sai de quatro respostas: o que você quer medir, com quanta precisão, com quanta confiança e em quantas pessoas no total. Para comparar dois grupos, entram mais duas: qual diferença importa e qual chance você quer de enxergá-la. Com isso em mãos, a conta cabe numa linha, e a calculadora no fim do texto faz o resto.</p>
+</div>
+</div>
+<section id="a-pergunta-que-todo-projeto-faz" class="level2">
+<h2 class="anchored" data-anchor-id="a-pergunta-que-todo-projeto-faz">A pergunta que todo projeto faz</h2>
+<p>“Quantos prontuários eu preciso olhar?” “Quantos pacientes eu tenho que incluir?” Essa costuma ser a primeira pergunta de um projeto de pesquisa ou de qualidade, e muita gente responde no chute: 100 porque é redondo, 10% porque parece razoável, ou “o máximo que der”.</p>
+<p>O problema do chute aparece dos dois lados. Uma amostra pequena demais dá uma resposta tão imprecisa que não serve para decidir nada. Uma amostra grande demais gasta horas de equipe revisando prontuário que não mudaria o resultado. O cálculo do tamanho da amostra existe para achar o ponto em que a resposta fica boa o bastante com o menor esforço possível.</p>
+<p>Neste texto vamos fazer esse cálculo em <strong>cinco casos de um hospital fictício</strong>, sempre com a conta à mão primeiro e o Python depois. Todos os números são inventados para fins didáticos.</p>
+<hr>
+</section>
+<section id="as-quatro-perguntas-antes-da-conta" class="level2">
+<h2 class="anchored" data-anchor-id="as-quatro-perguntas-antes-da-conta">As quatro perguntas antes da conta</h2>
+<p>Antes de abrir qualquer fórmula, responda:</p>
+<ol type="1">
+<li><strong>O que eu quero medir?</strong> Uma <strong>proporção</strong> (porcentagem de prontuários completos, de pacientes com lesão por pressão) ou uma <strong>média</strong> (nota de satisfação, tempo de espera em minutos).</li>
+<li><strong>Quanta precisão eu preciso?</strong> Essa é a <strong>margem de erro</strong>, o “mais ou menos” do resultado. Dizer “62% ± 5 pontos” significa que o valor verdadeiro deve estar entre 57% e 67%.</li>
+<li><strong>Quanta confiança eu quero?</strong> O <strong>nível de confiança</strong> é a frequência com que o método acerta a faixa. Com 95%, se repetíssemos a amostragem muitas vezes, cerca de 95 em cada 100 faixas conteriam o valor verdadeiro. Cada nível de confiança tem um número <span class="math inline">\(z\)</span> associado: 1,645 para 90%, <strong>1,96 para 95%</strong> e 2,576 para 99%.</li>
+<li><strong>Qual o tamanho da população?</strong> É o total de onde a amostra sai: prontuários do trimestre, pacientes internados hoje, consultas do mês. Chamamos esse total de <span class="math inline">\(N\)</span>.</li>
+</ol>
+<p>Quando o objetivo é <strong>comparar</strong> dois grupos, aparecem mais duas perguntas, que veremos nos casos 4 e 5: qual é a menor diferença que importa e qual o <strong>poder</strong> desejado.</p>
+<hr>
+</section>
+<section id="caso-1-auditoria-de-prontuários" class="level2">
+<h2 class="anchored" data-anchor-id="caso-1-auditoria-de-prontuários">Caso 1: auditoria de prontuários</h2>
+<p>A equipe de qualidade de um hospital quer saber <strong>qual porcentagem dos prontuários de alta tem a documentação completa</strong>. No último trimestre foram <strong>2.400 altas</strong>. Ninguém sabe o resultado esperado, e a equipe quer uma margem de erro de <strong>5 pontos</strong> com <strong>95% de confiança</strong>.</p>
+<section id="a-fórmula-montada-com-a-balança" class="level3">
+<h3 class="anchored" data-anchor-id="a-fórmula-montada-com-a-balança">A fórmula, montada com a balança</h3>
+<p>A margem de erro de uma proporção é</p>
+<p><span class="math display">\[
+E = z \times \sqrt{\frac{p\,(1-p)}{n}}
+\]</span></p>
+<p>em que <span class="math inline">\(p\)</span> é a proporção esperada e <span class="math inline">\(n\)</span> é o tamanho da amostra. Queremos descobrir <span class="math inline">\(n\)</span>. Uma equação funciona como uma balança em equilíbrio: tudo o que fizermos de um lado, fazemos do outro, e o equilíbrio continua.</p>
+<p>Elevamos os dois lados ao quadrado, para sumir com a raiz:</p>
+<p><span class="math display">\[
+E^2 = z^2 \times \frac{p\,(1-p)}{n}
+\]</span></p>
+<p>Multiplicamos os dois lados por <span class="math inline">\(n\)</span>:</p>
+<p><span class="math display">\[
+n \times E^2 = z^2 \times p\,(1-p)
+\]</span></p>
+<p>Dividimos os dois lados por <span class="math inline">\(E^2\)</span>:</p>
+<p><span class="math display">\[
+n_0 = \frac{z^2 \times p\,(1-p)}{E^2}
+\]</span></p>
+<p>O índice <span class="math inline">\(0\)</span> lembra que esse é o tamanho para uma população muito grande. Já, já fazemos o ajuste para as 2.400 altas.</p>
+</section>
+<section id="por-que-usar-50-quando-não-sei-nada" class="level3">
+<h3 class="anchored" data-anchor-id="por-que-usar-50-quando-não-sei-nada">Por que usar 50% quando não sei nada</h3>
+<p>O produto <span class="math inline">\(p(1-p)\)</span> fica no numerador, então quanto maior ele for, maior a amostra. Veja o que acontece com alguns valores:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><span class="math inline">\(p\)</span></th>
+<th><span class="math inline">\(1-p\)</span></th>
+<th><span class="math inline">\(p(1-p)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0,10</td>
+<td>0,90</td>
+<td>0,09</td>
+</tr>
+<tr class="even">
+<td>0,30</td>
+<td>0,70</td>
+<td>0,21</td>
+</tr>
+<tr class="odd">
+<td><strong>0,50</strong></td>
+<td><strong>0,50</strong></td>
+<td><strong>0,25</strong></td>
+</tr>
+<tr class="even">
+<td>0,70</td>
+<td>0,30</td>
+<td>0,21</td>
+</tr>
+<tr class="odd">
+<td>0,90</td>
+<td>0,10</td>
+<td>0,09</td>
+</tr>
+</tbody>
+</table>
+<p>O maior valor acontece em <span class="math inline">\(p = 0{,}5\)</span>. Por isso, quando não há nenhuma pista do resultado, usamos 50%: é a escolha que garante a margem de erro pedida qualquer que seja a resposta verdadeira.</p>
+</section>
+<section id="a-conta" class="level3">
+<h3 class="anchored" data-anchor-id="a-conta">A conta</h3>
+<p>Com <span class="math inline">\(z = 1{,}96\)</span>, <span class="math inline">\(p = 0{,}5\)</span> e <span class="math inline">\(E = 0{,}05\)</span>:</p>
+<p><span class="math display">\[
+n_0 = \frac{1{,}96^2 \times 0{,}5 \times 0{,}5}{0{,}05^2} = \frac{3{,}8416 \times 0{,}25}{0{,}0025} = \frac{0{,}9604}{0{,}0025} = 384{,}16
+\]</span></p>
+<p>Tamanho de amostra se arredonda <strong>sempre para cima</strong>, porque 384 ficaria um pouquinho abaixo da precisão pedida. Então <span class="math inline">\(n_0 = 385\)</span>. Esse é o famoso “385” que aparece em tantas pesquisas.</p>
+<hr>
+</section>
+</section>
+<section id="a-correção-para-população-finita" class="level2">
+<h2 class="anchored" data-anchor-id="a-correção-para-população-finita">A correção para população finita</h2>
+<p>O hospital tem 2.400 altas, e 385 delas já são 16% do total. Quando a amostra é uma fatia considerável da população, cada prontuário sorteado traz mais informação, e dá para olhar menos. A correção é:</p>
+<p><span class="math display">\[
+n = \frac{n_0}{1 + \dfrac{n_0 - 1}{N}}
+\]</span></p>
+<p>Para as 2.400 altas:</p>
+<p><span class="math display">\[
+n = \frac{384{,}16}{1 + \dfrac{383{,}16}{2.400}} = \frac{384{,}16}{1 + 0{,}15965} = \frac{384{,}16}{1{,}15965} = 331{,}27
+\]</span></p>
+<p>Arredondando para cima, <strong>332 prontuários</strong>. A correção economizou 53 revisões.</p>
+<p>Repare que a conta usa o <span class="math inline">\(n_0\)</span> antes do arredondamento (384,16). Arredondamos uma vez só, no fim.</p>
+<p>O gráfico mostra quando a correção faz diferença:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagens/amostra_populacao.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+<p>Com 10.000 pessoas na população, a amostra quase não muda (370). Com 100.000 ou com um milhão, fica praticamente em 385. É por isso que uma pesquisa eleitoral de um país inteiro e a de uma cidade média usam amostras de tamanho parecido: o que manda é a precisão pedida, e o tamanho da população só pesa quando ele é pequeno.</p>
+<hr>
+</section>
+<section id="caso-2-prevalência-de-lesão-por-pressão-num-dia" class="level2">
+<h2 class="anchored" data-anchor-id="caso-2-prevalência-de-lesão-por-pressão-num-dia">Caso 2: prevalência de lesão por pressão num dia</h2>
+<p>Agora a equipe de enfermagem quer estimar a <strong>prevalência de lesão por pressão</strong> num dia de visita. O hospital tem 180 leitos e, no dia escolhido, <strong>160 pacientes internados</strong>. Um levantamento piloto apontou algo perto de <strong>10%</strong>, e a equipe aceita margem de <strong>5 pontos</strong> com 95% de confiança.</p>
+<p>Com uma pista do valor, usamos <span class="math inline">\(p = 0{,}10\)</span> no lugar de 0,5:</p>
+<p><span class="math display">\[
+n_0 = \frac{3{,}8416 \times 0{,}10 \times 0{,}90}{0{,}0025} = \frac{0{,}345744}{0{,}0025} = 138{,}30
+\]</span></p>
+<p>Corrigindo para os 160 internados:</p>
+<p><span class="math display">\[
+n = \frac{138{,}30}{1 + \dfrac{137{,}30}{160}} = \frac{138{,}30}{1{,}858} = 74{,}4 \;\Rightarrow\; 75 \text{ pacientes}
+\]</span></p>
+<p>E se a equipe quisesse margem de <strong>3 pontos</strong>? O <span class="math inline">\(n_0\)</span> sobe para 384,16 e, depois da correção, a amostra vira <strong>114 dos 160</strong> pacientes. Aqui vale o bom senso: sortear e avaliar 71% dos internados dá quase o mesmo trabalho de avaliar todos. Quando a conta pede mais da metade da população, o mais simples costuma ser fazer o <strong>censo</strong>, examinando todo mundo.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Dica</span>Margem de erro com proporções pequenas
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Uma margem de 5 pontos em cima de 10% é grande: a faixa iria de 5% a 15%. Quando a proporção esperada é pequena, pense se a margem faz sentido para a decisão. Muitas vezes 2 ou 3 pontos é o que a equipe realmente precisa, e aí o censo vira a resposta natural em unidades pequenas.</p>
+</div>
+</div>
+<hr>
+</section>
+<section id="quanto-custa-mais-precisão" class="level2">
+<h2 class="anchored" data-anchor-id="quanto-custa-mais-precisão">Quanto custa mais precisão</h2>
+<p>A margem de erro tem uma raiz quadrada de <span class="math inline">\(n\)</span> no denominador. A consequência prática é forte: <strong>para cortar a margem pela metade, a amostra precisa ficar quatro vezes maior</strong>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagens/amostra_margem.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+<p>Com 97 pessoas, a margem fica em 10 pontos. Com 385, em 5. Para chegar em 2,5 pontos, são 1.537. Cada passo de precisão custa quatro vezes o anterior, e é por isso que vale discutir com a equipe qual precisão a decisão realmente exige.</p>
+<p>A mesma fórmula responde à pergunta ao contrário. Se a equipe só tem fôlego para revisar <strong>200 prontuários</strong>, qual margem ela terá?</p>
+<p><span class="math display">\[
+E = 1{,}96 \times \sqrt{\frac{0{,}25}{200}} = 1{,}96 \times \sqrt{0{,}00125} = 1{,}96 \times 0{,}03536 = 0{,}0693
+\]</span></p>
+<p>Cerca de <strong>7 pontos</strong>. Às vezes é suficiente, e saber disso antes de começar evita surpresa na hora de apresentar o resultado.</p>
+<hr>
+</section>
+<section id="caso-3-satisfação-dos-pacientes-uma-média" class="level2">
+<h2 class="anchored" data-anchor-id="caso-3-satisfação-dos-pacientes-uma-média">Caso 3: satisfação dos pacientes (uma média)</h2>
+<p>O hospital vai medir a <strong>satisfação no ambulatório</strong> com uma nota de 0 a 10. Agora o resultado é uma <strong>média</strong>, e a fórmula troca <span class="math inline">\(p(1-p)\)</span> pelo <strong>desvio padrão</strong> <span class="math inline">\(\sigma\)</span>, que mede o quanto as notas costumam variar. Uma pesquisa piloto com 30 pacientes deu desvio padrão de cerca de <strong>2 pontos</strong>. A equipe quer a média com margem de <strong>0,3 ponto</strong> e 95% de confiança.</p>
+<p>A margem de erro de uma média é <span class="math inline">\(E = z \times \dfrac{\sigma}{\sqrt{n}}\)</span>. Usando a balança de novo:</p>
+<p>Multiplicamos os dois lados por <span class="math inline">\(\sqrt{n}\)</span>: <span class="math inline">\(\;E\sqrt{n} = z\,\sigma\)</span>.</p>
+<p>Dividimos os dois lados por <span class="math inline">\(E\)</span>: <span class="math inline">\(\;\sqrt{n} = \dfrac{z\,\sigma}{E}\)</span>.</p>
+<p>Elevamos os dois lados ao quadrado: <span class="math inline">\(\;n_0 = \left(\dfrac{z\,\sigma}{E}\right)^2\)</span>.</p>
+<p>Com os números:</p>
+<p><span class="math display">\[
+n_0 = \left(\frac{1{,}96 \times 2}{0{,}3}\right)^2 = \left(\frac{3{,}92}{0{,}3}\right)^2 = 13{,}067^2 = 170{,}7 \;\Rightarrow\; 171
+\]</span></p>
+<section id="e-quem-não-responde" class="level3">
+<h3 class="anchored" data-anchor-id="e-quem-não-responde">E quem não responde?</h3>
+<p>Pesquisa de satisfação tem recusa. Se a experiência mostra que só <strong>60%</strong> dos pacientes convidados respondem, precisamos convidar mais gente para terminar com 171 respostas:</p>
+<p><span class="math display">\[
+\text{convites} = \frac{171}{0{,}60} = 285
+\]</span></p>
+<p>O mesmo vale para estudos com perda de seguimento: se você espera perder 15% dos participantes, divida o tamanho calculado por 0,85. Esquecer as perdas é um dos jeitos mais comuns de terminar um estudo com menos pacientes do que o cálculo pediu.</p>
+<hr>
+</section>
+</section>
+<section id="caso-4-comparar-duas-taxas-e-o-poder-do-teste" class="level2">
+<h2 class="anchored" data-anchor-id="caso-4-comparar-duas-taxas-e-o-poder-do-teste">Caso 4: comparar duas taxas (e o poder do teste)</h2>
+<p>O centro cirúrgico vai adotar um novo protocolo de preparo da pele. A <strong>taxa de infecção de sítio cirúrgico</strong> hoje é de cerca de <strong>10%</strong>, e a equipe acredita que o protocolo pode baixá-la para <strong>5%</strong>. Quantos pacientes por grupo são necessários para mostrar essa diferença?</p>
+<p>Quando comparamos grupos, aparece o <strong>poder</strong>: a chance de o estudo detectar a diferença, se ela existir de verdade. O padrão é 80%. Um estudo com pouco poder pode terminar com “não encontramos diferença” mesmo com um protocolo que funciona, só porque olhou pacientes de menos. Para quem leu <a href="acuracia-que-engana.html">A Acurácia que Engana</a>, o poder faz pelo estudo o que o recall faz pelo alerta: mede quantas diferenças verdadeiras ele consegue achar.</p>
+<p>O poder também tem seu número <span class="math inline">\(z\)</span>, chamado <span class="math inline">\(z_\beta\)</span>: 0,8416 para 80% e 1,2816 para 90%. A fórmula clássica para duas proporções é:</p>
+<p><span class="math display">\[
+n = \frac{\left(z \sqrt{2\,\bar{p}\,(1-\bar{p})} \;+\; z_\beta \sqrt{p_1(1-p_1) + p_2(1-p_2)}\right)^2}{(p_1 - p_2)^2}
+\]</span></p>
+<p>em que <span class="math inline">\(\bar{p}\)</span> é a média das duas taxas. Vamos por partes, com <span class="math inline">\(p_1 = 0{,}10\)</span> e <span class="math inline">\(p_2 = 0{,}05\)</span>:</p>
+<ol type="1">
+<li><strong>Taxa média:</strong> <span class="math inline">\(\bar{p} = \dfrac{0{,}10 + 0{,}05}{2} = 0{,}075\)</span>.</li>
+<li><strong>Parte da confiança:</strong> <span class="math inline">\(1{,}96 \times \sqrt{2 \times 0{,}075 \times 0{,}925} = 1{,}96 \times \sqrt{0{,}13875} = 1{,}96 \times 0{,}3725 = 0{,}7301\)</span>.</li>
+<li><strong>Parte do poder:</strong> <span class="math inline">\(0{,}8416 \times \sqrt{0{,}10 \times 0{,}90 + 0{,}05 \times 0{,}95} = 0{,}8416 \times \sqrt{0{,}1375} = 0{,}8416 \times 0{,}3708 = 0{,}3121\)</span>.</li>
+<li><strong>Soma ao quadrado:</strong> <span class="math inline">\((0{,}7301 + 0{,}3121)^2 = 1{,}0422^2 = 1{,}0861\)</span>.</li>
+<li><strong>Divide pela diferença ao quadrado:</strong> <span class="math inline">\(\dfrac{1{,}0861}{0{,}05^2} = \dfrac{1{,}0861}{0{,}0025} = 434{,}4\)</span>.</li>
+</ol>
+<p>Arredondando para cima, <strong>435 pacientes por grupo</strong>, ou <strong>870 no total</strong>. Se a equipe quiser poder de 90%, o número sobe para 582 por grupo.</p>
+<p>Esse resultado costuma assustar, e a explicação está no denominador: a diferença entre 10% e 5% é de 5 pontos, e ela entra <strong>ao quadrado</strong>. Procurar uma diferença pela metade (de 10% para 7,5%) exigiria cerca de quatro vezes mais pacientes. Diferenças pequenas pedem amostras grandes.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Programas diferentes, números um pouco diferentes
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Existem outras fórmulas para comparar duas proporções. O <code>statsmodels</code>, por exemplo, usa uma transformação chamada arco-seno e chega a cerca de 424 por grupo neste mesmo caso. As duas respostas são aceitas. O importante é registrar no projeto qual fórmula e quais valores você usou, para que qualquer revisor consiga refazer a conta.</p>
+</div>
+</div>
+<hr>
+</section>
+<section id="caso-5-comparar-duas-médias" class="level2">
+<h2 class="anchored" data-anchor-id="caso-5-comparar-duas-médias">Caso 5: comparar duas médias</h2>
+<p>Última situação: o pronto-socorro vai testar um novo fluxo de acolhimento e quer saber se ele reduz o <strong>tempo de espera</strong> em pelo menos <strong>15 minutos</strong>. Dados anteriores mostram desvio padrão de cerca de <strong>40 minutos</strong>. Com 95% de confiança e 80% de poder:</p>
+<p><span class="math display">\[
+n = \frac{2\,(z + z_\beta)^2\,\sigma^2}{\Delta^2} = \frac{2 \times (1{,}96 + 0{,}8416)^2 \times 40^2}{15^2} = \frac{2 \times 7{,}849 \times 1.600}{225} = 111{,}6
+\]</span></p>
+<p>São <strong>112 pacientes por grupo</strong>. O <span class="math inline">\(\Delta\)</span> (delta) é a menor diferença que importa para a decisão, e quem define esse número é a equipe clínica: 15 minutos de espera a menos muda a rotina do PS? Se a resposta for “só vale a pena com 30 minutos”, a amostra cai para um quarto.</p>
+<hr>
+</section>
+<section id="a-calculadora" class="level2">
+<h2 class="anchored" data-anchor-id="a-calculadora">A calculadora</h2>
+<p>Os valores que vêm preenchidos são os dos casos deste texto. Troque os números e acompanhe a conta passo a passo logo abaixo do resultado.</p>
+<!-- ============================================================
+     Calculadora de tamanho de amostra
+     Bloco autocontido: CSS + HTML + JS, sem bibliotecas externas.
+     Para trocar as cores, mude as variáveis em .calc-amostra { --ca-... }.
+     Todas as classes começam com "ca-" para não brigar com o tema do site.
+     ============================================================ -->
+<style>
+.calc-amostra{
+  --ca-cor:#1f4e79;        /* cor principal (títulos, botão ativo, resultado) */
+  --ca-cor-clara:#e8f0f8;  /* fundo do resultado */
+  --ca-borda:#d0d7de;
+  --ca-texto:#1f2328;
+  --ca-suave:#57606a;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color:var(--ca-texto);border:1px solid var(--ca-borda);border-radius:12px;
+  padding:20px;max-width:760px;margin:24px auto;background:#fff;line-height:1.45;
+}
+.calc-amostra *{box-sizing:border-box}
+.calc-amostra h3{margin:0 0 4px;color:var(--ca-cor);font-size:1.25rem}
+.calc-amostra .ca-sub{margin:0 0 16px;color:var(--ca-suave);font-size:.92rem}
+.calc-amostra .ca-abas{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.calc-amostra .ca-aba{border:1px solid var(--ca-borda);background:#f6f8fa;color:var(--ca-texto);
+  border-radius:999px;padding:6px 12px;font-size:.9rem;cursor:pointer}
+.calc-amostra .ca-aba[aria-selected="true"]{background:var(--ca-cor);border-color:var(--ca-cor);color:#fff}
+.calc-amostra .ca-campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 16px}
+.calc-amostra label{display:block;font-size:.88rem;font-weight:600;margin-bottom:4px}
+.calc-amostra .ca-dica{display:block;font-weight:400;color:var(--ca-suave);font-size:.8rem}
+.calc-amostra input,.calc-amostra select{width:100%;padding:7px 9px;border:1px solid var(--ca-borda);
+  border-radius:8px;font-size:.95rem;background:#fff;color:var(--ca-texto)}
+.calc-amostra .ca-oculto{display:none}
+.calc-amostra .ca-res{margin-top:18px;background:var(--ca-cor-clara);border-radius:10px;padding:14px 16px}
+.calc-amostra .ca-num{font-size:2rem;font-weight:700;color:var(--ca-cor);line-height:1.1}
+.calc-amostra .ca-rot{font-size:.9rem;color:var(--ca-suave)}
+.calc-amostra .ca-passos{margin-top:12px;font-size:.88rem}
+.calc-amostra .ca-passos ol{margin:6px 0 0 18px;padding:0}
+.calc-amostra .ca-passos li{margin-bottom:4px}
+.calc-amostra .ca-aviso{margin-top:10px;font-size:.85rem;color:#8a4b00}
+.calc-amostra .ca-erro{color:#b42318;font-weight:600}
+.calc-amostra .ca-rodape{margin-top:12px;font-size:.78rem;color:var(--ca-suave)}
+</style>
+
+<div class="calc-amostra" id="calc-amostra">
+  <h3 class="anchored">Calculadora de tamanho de amostra</h3>
+  <p class="ca-sub">Escolha o tipo de estudo, preencha os campos e veja o tamanho da amostra com a conta passo a passo.</p>
+
+  <div class="ca-abas" role="tablist">
+    <button type="button" class="ca-aba" role="tab" data-modo="prop" aria-selected="true">Estimar uma proporção</button>
+    <button type="button" class="ca-aba" role="tab" data-modo="media" aria-selected="false">Estimar uma média</button>
+    <button type="button" class="ca-aba" role="tab" data-modo="2prop" aria-selected="false">Comparar duas proporções</button>
+    <button type="button" class="ca-aba" role="tab" data-modo="2media" aria-selected="false">Comparar duas médias</button>
+  </div>
+
+  <div class="ca-campos">
+    <div>
+      <label for="ca-conf">Nível de confiança</label>
+      <select id="ca-conf">
+        <option value="0.90">90%</option>
+        <option value="0.95" selected="">95%</option>
+        <option value="0.99">99%</option>
+      </select>
+    </div>
+
+    <div class="ca-so" data-modos="prop">
+      <label for="ca-p">Proporção esperada (%)<span class="ca-dica">Sem ideia? Use 50 (o caso mais exigente).</span></label>
+      <input id="ca-p" type="number" min="0.1" max="99.9" step="0.1" value="50">
+    </div>
+    <div class="ca-so" data-modos="prop">
+      <label for="ca-ep">Margem de erro (pontos percentuais)<span class="ca-dica">Ex.: 5 = resultado ± 5 pontos.</span></label>
+      <input id="ca-ep" type="number" min="0.1" max="50" step="0.1" value="5">
+    </div>
+
+    <div class="ca-so ca-oculto" data-modos="media">
+      <label for="ca-sd">Desvio padrão esperado<span class="ca-dica">De um estudo piloto ou da literatura.</span></label>
+      <input id="ca-sd" type="number" min="0" step="any" value="2">
+    </div>
+    <div class="ca-so ca-oculto" data-modos="media">
+      <label for="ca-em">Margem de erro (na unidade da medida)<span class="ca-dica">Ex.: 0,3 ponto na nota de 0 a 10.</span></label>
+      <input id="ca-em" type="number" min="0" step="any" value="0.3">
+    </div>
+
+    <div class="ca-so" data-modos="prop media">
+      <label for="ca-N">Tamanho da população (opcional)<span class="ca-dica">Ex.: total de prontuários. Em branco = população grande.</span></label>
+      <input id="ca-N" type="number" min="1" step="1" value="2400">
+    </div>
+
+    <div class="ca-so ca-oculto" data-modos="2prop">
+      <label for="ca-p1">Proporção no grupo 1 (%)</label>
+      <input id="ca-p1" type="number" min="0.1" max="99.9" step="0.1" value="10">
+    </div>
+    <div class="ca-so ca-oculto" data-modos="2prop">
+      <label for="ca-p2">Proporção no grupo 2 (%)</label>
+      <input id="ca-p2" type="number" min="0.1" max="99.9" step="0.1" value="5">
+    </div>
+
+    <div class="ca-so ca-oculto" data-modos="2media">
+      <label for="ca-sd2">Desvio padrão (o mesmo nos dois grupos)</label>
+      <input id="ca-sd2" type="number" min="0" step="any" value="40">
+    </div>
+    <div class="ca-so ca-oculto" data-modos="2media">
+      <label for="ca-d">Diferença entre as médias que importa detectar</label>
+      <input id="ca-d" type="number" min="0" step="any" value="15">
+    </div>
+
+    <div class="ca-so ca-oculto" data-modos="2prop 2media">
+      <label for="ca-poder">Poder do teste<span class="ca-dica">Chance de detectar a diferença, se ela existir.</span></label>
+      <select id="ca-poder">
+        <option value="0.80" selected="">80%</option>
+        <option value="0.90">90%</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="ca-perda">Perdas ou recusas previstas (%)<span class="ca-dica">0 se não houver. Ex.: 40 = taxa de resposta de 60%.</span></label>
+      <input id="ca-perda" type="number" min="0" max="95" step="1" value="0">
+    </div>
+  </div>
+
+  <div class="ca-res" aria-live="polite">
+    <div class="ca-num" id="ca-num">332</div>
+    <div class="ca-rot" id="ca-rot">pessoas na amostra</div>
+    <div class="ca-passos" id="ca-passos"></div>
+    <div class="ca-aviso" id="ca-aviso"></div>
+  </div>
+  <p class="ca-rodape">Fórmulas clássicas com aproximação normal, amostragem aleatória simples e teste bilateral. Arredondamos sempre para cima. Para estudos com desenho mais complexo (estratos, conglomerados, medidas repetidas), converse com um estatístico.</p>
+</div>
+
+<script>
+/* ---------- Parte 1: as contas (sem depender da página) ---------- */
+var CalcAmostra = (function () {
+  // Quantil da normal padrão (algoritmo de Acklam, erro relativo < 1,2e-9)
+  function zQuantil(p) {
+    var a = [-3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02, 1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00];
+    var b = [-5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02, 6.680131188771972e+01, -1.328068155288572e+01];
+    var c = [-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e+00, -2.549732539343734e+00, 4.374664141464968e+00, 2.938163982698783e+00];
+    var d = [7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e+00, 3.754408661907416e+00];
+    var pl = 0.02425, q, r;
+    if (p < pl) { q = Math.sqrt(-2 * Math.log(p));
+      return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5]) / ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1); }
+    if (p > 1 - pl) { q = Math.sqrt(-2 * Math.log(1 - p));
+      return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5]) / ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1); }
+    q = p - 0.5; r = q * q;
+    return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q / (((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);
+  }
+  function zConf(conf) { return zQuantil(1 - (1 - conf) / 2); }   // ex.: 95% -> 1,96
+  function zPoder(poder) { return zQuantil(poder); }             // ex.: 80% -> 0,84
+  function teto(x) { return Math.ceil(x - 1e-9); }                // arredonda para cima sem tropeçar em 285,0000001
+  function corrigeN(n0, N) { return (N && N > 0) ? n0 / (1 + (n0 - 1) / N) : n0; }
+
+  function proporcao(p, E, conf, N) {                 // p e E em fração (0,5 e 0,05)
+    var z = zConf(conf), n0 = z * z * p * (1 - p) / (E * E), n = corrigeN(n0, N);
+    return { z: z, n0: n0, n: n, nInt: teto(n) };
+  }
+  function media(s, E, conf, N) {
+    var z = zConf(conf), n0 = Math.pow(z * s / E, 2), n = corrigeN(n0, N);
+    return { z: z, n0: n0, n: n, nInt: teto(n) };
+  }
+  function duasProporcoes(p1, p2, conf, poder) {
+    var za = zConf(conf), zb = zPoder(poder), pm = (p1 + p2) / 2;
+    var A = za * Math.sqrt(2 * pm * (1 - pm)), B = zb * Math.sqrt(p1 * (1 - p1) + p2 * (1 - p2));
+    var n = Math.pow(A + B, 2) / Math.pow(p1 - p2, 2);
+    return { za: za, zb: zb, pm: pm, A: A, B: B, n: n, nInt: teto(n) };
+  }
+  function duasMedias(s, dif, conf, poder) {
+    var za = zConf(conf), zb = zPoder(poder);
+    var n = 2 * Math.pow(za + zb, 2) * s * s / (dif * dif);
+    return { za: za, zb: zb, n: n, nInt: teto(n) };
+  }
+  function comPerdas(nInt, perda) { return perda > 0 ? teto(nInt / (1 - perda)) : nInt; }
+
+  return { zQuantil: zQuantil, zConf: zConf, zPoder: zPoder, proporcao: proporcao, media: media,
+           duasProporcoes: duasProporcoes, duasMedias: duasMedias, comPerdas: comPerdas };
+})();
+
+/* ---------- Parte 2: a tela ---------- */
+(function () {
+  var raiz = document.getElementById("calc-amostra");
+  if (!raiz) return;
+  var modo = "prop";
+  function $(id) { return document.getElementById(id); }
+  function num(id) { var v = $(id).value.replace(",", "."); return v === "" ? NaN : parseFloat(v); }
+  function br(x, casas) { return x.toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas }); }
+
+  function mostraCampos() {
+    raiz.querySelectorAll(".ca-so").forEach(function (el) {
+      el.classList.toggle("ca-oculto", el.getAttribute("data-modos").split(" ").indexOf(modo) < 0);
+    });
+    raiz.querySelectorAll(".ca-aba").forEach(function (b) {
+      b.setAttribute("aria-selected", b.getAttribute("data-modo") === modo ? "true" : "false");
+    });
+  }
+
+  function erro(msg) {
+    $("ca-num").textContent = "–"; $("ca-rot").textContent = "";
+    $("ca-passos").innerHTML = '<span class="ca-erro">' + msg + "</span>"; $("ca-aviso").textContent = "";
+  }
+
+  function calcula() {
+    var conf = parseFloat($("ca-conf").value), perdaPct = num("ca-perda");
+    if (isNaN(perdaPct)) perdaPct = 0;
+    if (perdaPct < 0 || perdaPct >= 100) return erro("As perdas devem ficar entre 0% e 99%.");
+    var perda = perdaPct / 100, passos = [], aviso = "", r, final, rotulo;
+
+    if (modo === "prop" || modo === "media") {
+      var N = num("ca-N"); if (isNaN(N) || N <= 0) N = null;
+      if (modo === "prop") {
+        var p = num("ca-p") / 100, E = num("ca-ep") / 100;
+        if (!(p > 0 && p < 1)) return erro("A proporção esperada deve ficar entre 0% e 100%.");
+        if (!(E > 0 && E < 1)) return erro("Informe uma margem de erro maior que zero.");
+        r = CalcAmostra.proporcao(p, E, conf, N);
+        passos.push("z para " + br(conf * 100, 0) + "% de confiança = " + br(r.z, 4));
+        passos.push("n₀ = z² × p × (1 − p) ÷ E² = " + br(r.z, 4) + "² × " + br(p, 3) + " × " + br(1 - p, 3) + " ÷ " + br(E, 3) + "² = " + br(r.n0, 2));
+      } else {
+        var s = num("ca-sd"), Em = num("ca-em");
+        if (!(s > 0)) return erro("Informe um desvio padrão maior que zero.");
+        if (!(Em > 0)) return erro("Informe uma margem de erro maior que zero.");
+        r = CalcAmostra.media(s, Em, conf, N);
+        passos.push("z para " + br(conf * 100, 0) + "% de confiança = " + br(r.z, 4));
+        passos.push("n₀ = (z × σ ÷ E)² = (" + br(r.z, 4) + " × " + br(s, 2) + " ÷ " + br(Em, 2) + ")² = " + br(r.n0, 2));
+      }
+      if (N) {
+        passos.push("Correção para população finita: n = n₀ ÷ [1 + (n₀ − 1) ÷ N] = " + br(r.n0, 2) + " ÷ [1 + " + br(r.n0 - 1, 2) + " ÷ " + br(N, 0) + "] = " + br(r.n, 2));
+        if (r.nInt / N > 0.5) aviso = "A amostra passa da metade da população. Vale considerar examinar todos (censo).";
+      }
+      passos.push("Arredondando para cima: " + r.nInt);
+      final = CalcAmostra.comPerdas(r.nInt, perda);
+      rotulo = "pessoas (ou registros) na amostra";
+    } else {
+      var poder = parseFloat($("ca-poder").value);
+      if (modo === "2prop") {
+        var p1 = num("ca-p1") / 100, p2 = num("ca-p2") / 100;
+        if (!(p1 > 0 && p1 < 1 && p2 > 0 && p2 < 1)) return erro("As proporções devem ficar entre 0% e 100%.");
+        if (p1 === p2) return erro("As duas proporções precisam ser diferentes.");
+        r = CalcAmostra.duasProporcoes(p1, p2, conf, poder);
+        passos.push("z da confiança = " + br(r.za, 4) + "; z do poder = " + br(r.zb, 4));
+        passos.push("p̄ = (p₁ + p₂) ÷ 2 = " + br(r.pm, 4));
+        passos.push("Parte da confiança: " + br(r.za, 4) + " × √(2 × " + br(r.pm, 4) + " × " + br(1 - r.pm, 4) + ") = " + br(r.A, 4));
+        passos.push("Parte do poder: " + br(r.zb, 4) + " × √(" + br(p1, 3) + " × " + br(1 - p1, 3) + " + " + br(p2, 3) + " × " + br(1 - p2, 3) + ") = " + br(r.B, 4));
+        passos.push("n por grupo = (" + br(r.A, 4) + " + " + br(r.B, 4) + ")² ÷ (" + br(p1, 3) + " − " + br(p2, 3) + ")² = " + br(r.n, 2));
+      } else {
+        var s2 = num("ca-sd2"), dif = num("ca-d");
+        if (!(s2 > 0)) return erro("Informe um desvio padrão maior que zero.");
+        if (!(dif > 0)) return erro("Informe uma diferença maior que zero.");
+        r = CalcAmostra.duasMedias(s2, dif, conf, poder);
+        passos.push("z da confiança = " + br(r.za, 4) + "; z do poder = " + br(r.zb, 4));
+        passos.push("n por grupo = 2 × (" + br(r.za, 4) + " + " + br(r.zb, 4) + ")² × " + br(s2, 2) + "² ÷ " + br(dif, 2) + "² = " + br(r.n, 2));
+      }
+      passos.push("Arredondando para cima: " + r.nInt + " por grupo");
+      final = CalcAmostra.comPerdas(r.nInt, perda);
+      rotulo = "por grupo, " + (2 * final).toLocaleString("pt-BR") + " no total";
+    }
+    if (perda > 0) passos.push("Com " + br(perdaPct, 0) + "% de perdas: " + r.nInt + " ÷ " + br(1 - perda, 2) + " = " + br(r.nInt / (1 - perda), 2) + ", para cima: " + final);
+    $("ca-num").textContent = final.toLocaleString("pt-BR");
+    $("ca-rot").textContent = rotulo;
+    $("ca-passos").innerHTML = "<strong>Conta passo a passo</strong><ol>" + passos.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ol>";
+    $("ca-aviso").textContent = aviso;
+  }
+
+  raiz.querySelectorAll(".ca-aba").forEach(function (b) {
+    b.addEventListener("click", function () { modo = b.getAttribute("data-modo"); mostraCampos(); calcula(); });
+  });
+  raiz.querySelectorAll("input, select").forEach(function (el) {
+    el.addEventListener("input", calcula); el.addEventListener("change", calcula);
+  });
+  mostraCampos(); calcula();
+})();
+</script>
+
+<hr>
+</section>
+<section id="como-escolher-quem-entra-na-amostra" class="level2">
+<h2 class="anchored" data-anchor-id="como-escolher-quem-entra-na-amostra">Como escolher quem entra na amostra</h2>
+<p>Saber quantos é metade do trabalho. A outra metade é <strong>como sortear</strong>, porque todas as fórmulas acima supõem que cada pessoa da população teve a mesma chance de ser escolhida. Uma amostra de 332 prontuários pegos “os primeiros da pilha” ou “os do plantão de quem estava disponível” tem o tamanho certo e pode ter um viés que nenhum cálculo conserta.</p>
+<p>Três jeitos comuns de sortear:</p>
+<ul>
+<li><strong>Aleatória simples:</strong> sorteia 332 números entre 1 e 2.400. É o desenho que as fórmulas deste texto supõem.</li>
+<li><strong>Sistemática:</strong> divide 2.400 por 332 (dá cerca de 7), sorteia um ponto de partida entre 1 e 7 e pega um a cada 7 prontuários da lista. Funciona bem quando a lista não tem um padrão que se repete no mesmo ritmo.</li>
+<li><strong>Estratificada:</strong> separa a população em grupos (setores, por exemplo) e sorteia dentro de cada um, na proporção do tamanho do grupo. Garante que nenhum setor fique de fora por azar.</li>
+</ul>
+<p>No caso 1, imagine que as 2.400 altas se dividem assim: 1.080 da clínica médica, 840 da cirúrgica, 300 da pediatria e 180 da obstetrícia. A cota de cada setor é a sua fatia do total vezes 332:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Setor</th>
+<th>Altas</th>
+<th>Fatia</th>
+<th>Cota (para cima)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Clínica médica</td>
+<td>1.080</td>
+<td>45,0%</td>
+<td>149,4 → 150</td>
+</tr>
+<tr class="even">
+<td>Cirúrgica</td>
+<td>840</td>
+<td>35,0%</td>
+<td>116,2 → 117</td>
+</tr>
+<tr class="odd">
+<td>Pediatria</td>
+<td>300</td>
+<td>12,5%</td>
+<td>41,5 → 42</td>
+</tr>
+<tr class="even">
+<td>Obstetrícia</td>
+<td>180</td>
+<td>7,5%</td>
+<td>24,9 → 25</td>
+</tr>
+<tr class="odd">
+<td><strong>Total</strong></td>
+<td><strong>2.400</strong></td>
+<td><strong>100%</strong></td>
+<td><strong>334</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Arredondar cada setor para cima deixa o total em 334, dois a mais que o cálculo, o que só melhora a precisão. Com alocação proporcional, a margem de erro fica igual ou melhor que a da aleatória simples, e a análise pode até mostrar o resultado por setor (com margens maiores, porque cada setor tem menos prontuários).</p>
+<hr>
+</section>
+<section id="no-python-passo-a-passo" class="level2">
+<h2 class="anchored" data-anchor-id="no-python-passo-a-passo">No Python, passo a passo</h2>
+<p>As contas acima cabem em poucas funções. O <code>scipy</code> entrega os valores de <span class="math inline">\(z\)</span> e o <code>math.ceil</code> faz o arredondamento para cima.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.stats <span class="im">import</span> norm</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> z_confianca(conf):</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> norm.ppf(<span class="dv">1</span> <span class="op">-</span> (<span class="dv">1</span> <span class="op">-</span> conf) <span class="op">/</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>norm.ppf</code> devolve o ponto da curva normal que deixa uma certa área à esquerda. Para 95% de confiança, sobram 5% divididos nas duas pontas, 2,5% em cada. Então queremos o ponto com 97,5% à esquerda: <code>1 - (1 - 0.95) / 2 = 0.975</code>, e <code>norm.ppf(0.975)</code> dá 1,96.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> amostra_proporcao(p, E, conf<span class="op">=</span><span class="fl">0.95</span>, N<span class="op">=</span><span class="va">None</span>):</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    z <span class="op">=</span> z_confianca(conf)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    n0 <span class="op">=</span> z<span class="op">**</span><span class="dv">2</span> <span class="op">*</span> p <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> p) <span class="op">/</span> E<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> N <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>:</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>        n0 <span class="op">=</span> n0 <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> (n0 <span class="op">-</span> <span class="dv">1</span>) <span class="op">/</span> N)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> math.ceil(n0)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><code>n0 = z**2 * p * (1 - p) / E**2</code> é a fórmula que montamos com a balança no caso 1.</li>
+<li>O <code>if N is not None</code> aplica a correção para população finita só quando você informa o tamanho da população.</li>
+<li><code>math.ceil</code> arredonda para cima, no fim, uma vez só.</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> amostra_media(sigma, E, conf<span class="op">=</span><span class="fl">0.95</span>, N<span class="op">=</span><span class="va">None</span>):</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    z <span class="op">=</span> z_confianca(conf)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    n0 <span class="op">=</span> (z <span class="op">*</span> sigma <span class="op">/</span> E)<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> N <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>:</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>        n0 <span class="op">=</span> n0 <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> (n0 <span class="op">-</span> <span class="dv">1</span>) <span class="op">/</span> N)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> math.ceil(n0)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> amostra_duas_proporcoes(p1, p2, conf<span class="op">=</span><span class="fl">0.95</span>, poder<span class="op">=</span><span class="fl">0.80</span>):</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    za <span class="op">=</span> z_confianca(conf)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    zb <span class="op">=</span> norm.ppf(poder)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    p_medio <span class="op">=</span> (p1 <span class="op">+</span> p2) <span class="op">/</span> <span class="dv">2</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    parte_conf <span class="op">=</span> za <span class="op">*</span> math.sqrt(<span class="dv">2</span> <span class="op">*</span> p_medio <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> p_medio))</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    parte_poder <span class="op">=</span> zb <span class="op">*</span> math.sqrt(p1 <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> p1) <span class="op">+</span> p2 <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> p2))</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> math.ceil((parte_conf <span class="op">+</span> parte_poder)<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> (p1 <span class="op">-</span> p2)<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> amostra_duas_medias(sigma, diferenca, conf<span class="op">=</span><span class="fl">0.95</span>, poder<span class="op">=</span><span class="fl">0.80</span>):</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    za <span class="op">=</span> z_confianca(conf)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    zb <span class="op">=</span> norm.ppf(poder)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> math.ceil(<span class="dv">2</span> <span class="op">*</span> (za <span class="op">+</span> zb)<span class="op">**</span><span class="dv">2</span> <span class="op">*</span> sigma<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> diferenca<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> com_perdas(n, perda):</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> math.ceil(n <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> perda))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Em <code>amostra_duas_proporcoes</code>, <code>zb = norm.ppf(poder)</code> usa a área inteira à esquerda (sem dividir por dois), porque o poder olha uma ponta só. Para 80%, dá 0,8416.</li>
+<li><code>parte_conf</code> e <code>parte_poder</code> são os passos 2 e 3 do caso 4, com os mesmos nomes para facilitar a conferência.</li>
+<li><code>com_perdas</code> divide pela fração que sobra: com 40% de perdas, divide por 0,60.</li>
+</ul>
+<p>Agora, os cinco casos:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(z_confianca(<span class="fl">0.95</span>), <span class="dv">4</span>))                 <span class="co"># 1.96</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(amostra_proporcao(<span class="fl">0.5</span>, <span class="fl">0.05</span>))                <span class="co"># caso 1, sem correção: 385</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(amostra_proporcao(<span class="fl">0.5</span>, <span class="fl">0.05</span>, N<span class="op">=</span><span class="dv">2400</span>))        <span class="co"># caso 1, com correção: 332</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(amostra_proporcao(<span class="fl">0.10</span>, <span class="fl">0.05</span>, N<span class="op">=</span><span class="dv">160</span>))        <span class="co"># caso 2: 75</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(com_perdas(amostra_media(<span class="dv">2</span>, <span class="fl">0.3</span>), <span class="fl">0.40</span>))     <span class="co"># caso 3, com 40% de recusa: 285</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(amostra_duas_proporcoes(<span class="fl">0.10</span>, <span class="fl">0.05</span>))         <span class="co"># caso 4: 435 por grupo</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(amostra_duas_medias(<span class="dv">40</span>, <span class="dv">15</span>))                 <span class="co"># caso 5: 112 por grupo</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>1.96
+385
+332
+75
+285
+435
+112</code></pre>
+<p>Todos batem com as contas à mão.</p>
+<section id="sorteando-a-amostra" class="level3">
+<h3 class="anchored" data-anchor-id="sorteando-a-amostra">Sorteando a amostra</h3>
+<p>Para sortear, montamos uma tabela com as 2.400 altas fictícias e usamos o <code>sample</code> do <code>pandas</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>setores <span class="op">=</span> ([<span class="st">"Clínica médica"</span>] <span class="op">*</span> <span class="dv">1080</span> <span class="op">+</span> [<span class="st">"Cirúrgica"</span>] <span class="op">*</span> <span class="dv">840</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>           <span class="op">+</span> [<span class="st">"Pediatria"</span>] <span class="op">*</span> <span class="dv">300</span> <span class="op">+</span> [<span class="st">"Obstetrícia"</span>] <span class="op">*</span> <span class="dv">180</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>altas <span class="op">=</span> pd.DataFrame({<span class="st">"prontuario"</span>: <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">2401</span>), <span class="st">"setor"</span>: setores})</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>amostra_simples <span class="op">=</span> altas.sample(n<span class="op">=</span><span class="dv">332</span>, random_state<span class="op">=</span><span class="dv">2026</span>)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(amostra_simples))                        <span class="co"># 332</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><code>range(1, 2401)</code> numera os prontuários de 1 a 2.400 (o último número do <code>range</code> fica de fora).</li>
+<li><code>sample(n=332)</code> sorteia 332 linhas sem repetição.</li>
+<li><code>random_state=2026</code> fixa a semente do sorteio. Com ela, quem rodar o código de novo sorteia os mesmos prontuários, e a auditoria fica reproduzível.</li>
+</ul>
+<p>A versão estratificada calcula a cota de cada setor e sorteia dentro dele:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>cota <span class="op">=</span> (altas[<span class="st">"setor"</span>].value_counts() <span class="op">/</span> <span class="bu">len</span>(altas) <span class="op">*</span> <span class="dv">332</span>).<span class="bu">apply</span>(math.ceil)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cota)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>partes <span class="op">=</span> []</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> setor, k <span class="kw">in</span> cota.items():</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    do_setor <span class="op">=</span> altas[altas[<span class="st">"setor"</span>] <span class="op">==</span> setor]</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    partes.append(do_setor.sample(n<span class="op">=</span>k, random_state<span class="op">=</span><span class="dv">2026</span>))</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>amostra_estratificada <span class="op">=</span> pd.concat(partes)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(amostra_estratificada))                  <span class="co"># 334</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>setor
+Clínica médica    150
+Cirúrgica         117
+Pediatria          42
+Obstetrícia        25
+Name: count, dtype: int64
+334</code></pre>
+<ul>
+<li><code>value_counts()</code> conta as altas de cada setor, e a divisão por <code>len(altas)</code> transforma a contagem em fatia.</li>
+<li>Multiplicar por 332 e aplicar <code>math.ceil</code> reproduz a última coluna da tabela de cotas.</li>
+<li>O <code>for</code> passa por cada setor, separa as linhas dele e sorteia a sua cota. O <code>pd.concat</code> junta tudo numa tabela só.</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="cinco-tropeços-comuns" class="level2">
+<h2 class="anchored" data-anchor-id="cinco-tropeços-comuns">Cinco tropeços comuns</h2>
+<ol type="1">
+<li><strong>Arredondar para baixo.</strong> 384,16 vira 385. Sempre.</li>
+<li><strong>Esquecer as perdas.</strong> Recusas, prontuários ilegíveis e perdas de seguimento entram no cálculo antes da coleta.</li>
+<li><strong>Confiar no tamanho e esquecer o sorteio.</strong> Uma amostra grande escolhida por conveniência continua enviesada.</li>
+<li><strong>Calcular depois de coletar.</strong> O cálculo de tamanho de amostra é parte do planejamento. Fazer a conta com os dados já coletados, para justificar o que se tem, não devolve a precisão nem o poder que faltaram.</li>
+<li><strong>Usar a fórmula simples num desenho complexo.</strong> Sorteio por conglomerados (por exemplo, sortear enfermarias e avaliar todos os pacientes delas), medidas repetidas no mesmo paciente e estudos com muitos grupos pedem ajustes. As fórmulas deste texto são o ponto de partida.</li>
+</ol>
+<hr>
+</section>
+<section id="exercícios" class="level2">
+<h2 class="anchored" data-anchor-id="exercícios">Exercícios</h2>
+<p><strong>1.</strong> Um ambulatório quer estimar a porcentagem de pacientes com vacinação em dia, sem nenhuma pista do resultado, com margem de 4 pontos e 95% de confiança. A população é grande. Qual o tamanho da amostra?</p>
+<p><strong>2.</strong> Refaça o exercício 1 para um ambulatório com 1.000 pacientes cadastrados.</p>
+<p><strong>3.</strong> Uma pesquisa de satisfação precisa de 240 respostas e a taxa de resposta esperada é de 75%. Quantos pacientes devem ser convidados?</p>
+<p><strong>4.</strong> No caso 5, quantos pacientes por grupo seriam necessários para detectar uma redução de 30 minutos no tempo de espera?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Gabarito (clique para abrir)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>1.</strong> <span class="math inline">\(n_0 = \dfrac{1{,}96^2 \times 0{,}25}{0{,}04^2} = \dfrac{0{,}9604}{0{,}0016} = 600{,}25\)</span>, para cima, <strong>601</strong>.</p>
+<p><strong>2.</strong> <span class="math inline">\(n = \dfrac{600{,}25}{1 + \dfrac{599{,}25}{1.000}} = \dfrac{600{,}25}{1{,}59925} = 375{,}3\)</span>, para cima, <strong>376</strong>.</p>
+<p><strong>3.</strong> <span class="math inline">\(\dfrac{240}{0{,}75} = 320\)</span> convites.</p>
+<p><strong>4.</strong> <span class="math inline">\(n = \dfrac{2 \times 7{,}849 \times 1.600}{30^2} = \dfrac{25.117}{900} = 27{,}9\)</span>, para cima, <strong>28 por grupo</strong>. Dobrar a diferença procurada dividiu a amostra por quatro (de 111,6 para 27,9).</p>
+</div>
+</div>
+</div>
+<hr>
+</section>
+<section id="para-fechar" class="level2">
+<h2 class="anchored" data-anchor-id="para-fechar">Para fechar</h2>
+<ol type="1">
+<li>O tamanho da amostra sai de quatro respostas: <strong>o que medir, a margem de erro, a confiança e o tamanho da população</strong>.</li>
+<li>Sem pista do resultado, use <strong>50%</strong>, o valor que exige a maior amostra.</li>
+<li>A <strong>correção para população finita</strong> só pesa quando a população é pequena. Se a conta pedir mais da metade, considere o censo.</li>
+<li><strong>Metade da margem custa quatro vezes a amostra.</strong> O mesmo vale para a diferença procurada numa comparação.</li>
+<li>Para comparar grupos, defina a <strong>menor diferença que importa</strong> e o <strong>poder</strong> (80% ou 90%).</li>
+<li>Some as <strong>perdas</strong> e <strong>sorteie</strong> de verdade, com semente registrada.</li>
+</ol>
+<p>Se você está planejando um estudo e quer conferir o cálculo da amostra, o plano de análise ou a escolha do desenho, <a href="../contato.html">me mande uma mensagem</a>. Esse é um dos serviços de <a href="../servicos.html">Bioestatística para pesquisa</a>.</p>
+<hr>
+<p><em>Referências: W. G. Cochran (1977), Sampling Techniques, 3ª ed., Wiley. S. K. Lwanga e S. Lemeshow (1991), Sample Size Determination in Health Studies: A Practical Manual, Organização Mundial da Saúde. J. L. Fleiss, B. Levin e M. C. Paik (2003), Statistical Methods for Rates and Proportions, 3ª ed., Wiley. Todos os números deste artigo são inventados para fins didáticos.</em></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiada");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiada");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/davimatfacil\.github\.io\/meu-site");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Davi Rocha | Estatística e Machine Learning</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Também ensino matemática e escrevo sobre fé e ciência: <a href="https://davimatfacil.github.io/prof-davi-rocha/">site Prof.&nbsp;Davi Rocha</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

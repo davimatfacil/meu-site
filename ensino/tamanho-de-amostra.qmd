@@ -1,0 +1,719 @@
+---
+title: "Quantos Pacientes Eu Preciso? Tamanho de Amostra Passo a Passo"
+subtitle: "Margem de erro, confiança, população finita e poder, com cinco casos de hospital, as contas à mão, o código em Python e uma calculadora para usar no seu estudo"
+author: "Davi Rocha"
+date: "2026-08-19"
+categories: [Estatística, Amostragem, Saúde, Python]
+lang: pt-BR
+---
+
+::: {.callout-note}
+## Em resumo
+
+O tamanho da amostra sai de quatro respostas: o que você quer medir, com quanta precisão, com quanta confiança e em quantas pessoas no total. Para comparar dois grupos, entram mais duas: qual diferença importa e qual chance você quer de enxergá-la. Com isso em mãos, a conta cabe numa linha, e a calculadora no fim do texto faz o resto.
+:::
+
+## A pergunta que todo projeto faz
+
+"Quantos prontuários eu preciso olhar?" "Quantos pacientes eu tenho que incluir?" Essa costuma ser a primeira pergunta de um projeto de pesquisa ou de qualidade, e muita gente responde no chute: 100 porque é redondo, 10% porque parece razoável, ou "o máximo que der".
+
+O problema do chute aparece dos dois lados. Uma amostra pequena demais dá uma resposta tão imprecisa que não serve para decidir nada. Uma amostra grande demais gasta horas de equipe revisando prontuário que não mudaria o resultado. O cálculo do tamanho da amostra existe para achar o ponto em que a resposta fica boa o bastante com o menor esforço possível.
+
+Neste texto vamos fazer esse cálculo em **cinco casos de um hospital fictício**, sempre com a conta à mão primeiro e o Python depois. Todos os números são inventados para fins didáticos.
+
+---
+
+## As quatro perguntas antes da conta
+
+Antes de abrir qualquer fórmula, responda:
+
+1. **O que eu quero medir?** Uma **proporção** (porcentagem de prontuários completos, de pacientes com lesão por pressão) ou uma **média** (nota de satisfação, tempo de espera em minutos).
+2. **Quanta precisão eu preciso?** Essa é a **margem de erro**, o "mais ou menos" do resultado. Dizer "62% ± 5 pontos" significa que o valor verdadeiro deve estar entre 57% e 67%.
+3. **Quanta confiança eu quero?** O **nível de confiança** é a frequência com que o método acerta a faixa. Com 95%, se repetíssemos a amostragem muitas vezes, cerca de 95 em cada 100 faixas conteriam o valor verdadeiro. Cada nível de confiança tem um número $z$ associado: 1,645 para 90%, **1,96 para 95%** e 2,576 para 99%.
+4. **Qual o tamanho da população?** É o total de onde a amostra sai: prontuários do trimestre, pacientes internados hoje, consultas do mês. Chamamos esse total de $N$.
+
+Quando o objetivo é **comparar** dois grupos, aparecem mais duas perguntas, que veremos nos casos 4 e 5: qual é a menor diferença que importa e qual o **poder** desejado.
+
+---
+
+## Caso 1: auditoria de prontuários
+
+A equipe de qualidade de um hospital quer saber **qual porcentagem dos prontuários de alta tem a documentação completa**. No último trimestre foram **2.400 altas**. Ninguém sabe o resultado esperado, e a equipe quer uma margem de erro de **5 pontos** com **95% de confiança**.
+
+### A fórmula, montada com a balança
+
+A margem de erro de uma proporção é
+
+$$
+E = z \times \sqrt{\frac{p\,(1-p)}{n}}
+$$
+
+em que $p$ é a proporção esperada e $n$ é o tamanho da amostra. Queremos descobrir $n$. Uma equação funciona como uma balança em equilíbrio: tudo o que fizermos de um lado, fazemos do outro, e o equilíbrio continua.
+
+Elevamos os dois lados ao quadrado, para sumir com a raiz:
+
+$$
+E^2 = z^2 \times \frac{p\,(1-p)}{n}
+$$
+
+Multiplicamos os dois lados por $n$:
+
+$$
+n \times E^2 = z^2 \times p\,(1-p)
+$$
+
+Dividimos os dois lados por $E^2$:
+
+$$
+n_0 = \frac{z^2 \times p\,(1-p)}{E^2}
+$$
+
+O índice $0$ lembra que esse é o tamanho para uma população muito grande. Já, já fazemos o ajuste para as 2.400 altas.
+
+### Por que usar 50% quando não sei nada
+
+O produto $p(1-p)$ fica no numerador, então quanto maior ele for, maior a amostra. Veja o que acontece com alguns valores:
+
+| $p$ | $1-p$ | $p(1-p)$ |
+|---|---|---|
+| 0,10 | 0,90 | 0,09 |
+| 0,30 | 0,70 | 0,21 |
+| **0,50** | **0,50** | **0,25** |
+| 0,70 | 0,30 | 0,21 |
+| 0,90 | 0,10 | 0,09 |
+
+O maior valor acontece em $p = 0{,}5$. Por isso, quando não há nenhuma pista do resultado, usamos 50%: é a escolha que garante a margem de erro pedida qualquer que seja a resposta verdadeira.
+
+### A conta
+
+Com $z = 1{,}96$, $p = 0{,}5$ e $E = 0{,}05$:
+
+$$
+n_0 = \frac{1{,}96^2 \times 0{,}5 \times 0{,}5}{0{,}05^2} = \frac{3{,}8416 \times 0{,}25}{0{,}0025} = \frac{0{,}9604}{0{,}0025} = 384{,}16
+$$
+
+Tamanho de amostra se arredonda **sempre para cima**, porque 384 ficaria um pouquinho abaixo da precisão pedida. Então $n_0 = 385$. Esse é o famoso "385" que aparece em tantas pesquisas.
+
+---
+
+## A correção para população finita
+
+O hospital tem 2.400 altas, e 385 delas já são 16% do total. Quando a amostra é uma fatia considerável da população, cada prontuário sorteado traz mais informação, e dá para olhar menos. A correção é:
+
+$$
+n = \frac{n_0}{1 + \dfrac{n_0 - 1}{N}}
+$$
+
+Para as 2.400 altas:
+
+$$
+n = \frac{384{,}16}{1 + \dfrac{383{,}16}{2.400}} = \frac{384{,}16}{1 + 0{,}15965} = \frac{384{,}16}{1{,}15965} = 331{,}27
+$$
+
+Arredondando para cima, **332 prontuários**. A correção economizou 53 revisões.
+
+Repare que a conta usa o $n_0$ antes do arredondamento (384,16). Arredondamos uma vez só, no fim.
+
+O gráfico mostra quando a correção faz diferença:
+
+![](imagens/amostra_populacao.png){fig-align="center" width="100%"}
+
+Com 10.000 pessoas na população, a amostra quase não muda (370). Com 100.000 ou com um milhão, fica praticamente em 385. É por isso que uma pesquisa eleitoral de um país inteiro e a de uma cidade média usam amostras de tamanho parecido: o que manda é a precisão pedida, e o tamanho da população só pesa quando ele é pequeno.
+
+---
+
+## Caso 2: prevalência de lesão por pressão num dia
+
+Agora a equipe de enfermagem quer estimar a **prevalência de lesão por pressão** num dia de visita. O hospital tem 180 leitos e, no dia escolhido, **160 pacientes internados**. Um levantamento piloto apontou algo perto de **10%**, e a equipe aceita margem de **5 pontos** com 95% de confiança.
+
+Com uma pista do valor, usamos $p = 0{,}10$ no lugar de 0,5:
+
+$$
+n_0 = \frac{3{,}8416 \times 0{,}10 \times 0{,}90}{0{,}0025} = \frac{0{,}345744}{0{,}0025} = 138{,}30
+$$
+
+Corrigindo para os 160 internados:
+
+$$
+n = \frac{138{,}30}{1 + \dfrac{137{,}30}{160}} = \frac{138{,}30}{1{,}858} = 74{,}4 \;\Rightarrow\; 75 \text{ pacientes}
+$$
+
+E se a equipe quisesse margem de **3 pontos**? O $n_0$ sobe para 384,16 e, depois da correção, a amostra vira **114 dos 160** pacientes. Aqui vale o bom senso: sortear e avaliar 71% dos internados dá quase o mesmo trabalho de avaliar todos. Quando a conta pede mais da metade da população, o mais simples costuma ser fazer o **censo**, examinando todo mundo.
+
+::: {.callout-tip}
+## Margem de erro com proporções pequenas
+
+Uma margem de 5 pontos em cima de 10% é grande: a faixa iria de 5% a 15%. Quando a proporção esperada é pequena, pense se a margem faz sentido para a decisão. Muitas vezes 2 ou 3 pontos é o que a equipe realmente precisa, e aí o censo vira a resposta natural em unidades pequenas.
+:::
+
+---
+
+## Quanto custa mais precisão
+
+A margem de erro tem uma raiz quadrada de $n$ no denominador. A consequência prática é forte: **para cortar a margem pela metade, a amostra precisa ficar quatro vezes maior**.
+
+![](imagens/amostra_margem.png){fig-align="center" width="100%"}
+
+Com 97 pessoas, a margem fica em 10 pontos. Com 385, em 5. Para chegar em 2,5 pontos, são 1.537. Cada passo de precisão custa quatro vezes o anterior, e é por isso que vale discutir com a equipe qual precisão a decisão realmente exige.
+
+A mesma fórmula responde à pergunta ao contrário. Se a equipe só tem fôlego para revisar **200 prontuários**, qual margem ela terá?
+
+$$
+E = 1{,}96 \times \sqrt{\frac{0{,}25}{200}} = 1{,}96 \times \sqrt{0{,}00125} = 1{,}96 \times 0{,}03536 = 0{,}0693
+$$
+
+Cerca de **7 pontos**. Às vezes é suficiente, e saber disso antes de começar evita surpresa na hora de apresentar o resultado.
+
+---
+
+## Caso 3: satisfação dos pacientes (uma média)
+
+O hospital vai medir a **satisfação no ambulatório** com uma nota de 0 a 10. Agora o resultado é uma **média**, e a fórmula troca $p(1-p)$ pelo **desvio padrão** $\sigma$, que mede o quanto as notas costumam variar. Uma pesquisa piloto com 30 pacientes deu desvio padrão de cerca de **2 pontos**. A equipe quer a média com margem de **0,3 ponto** e 95% de confiança.
+
+A margem de erro de uma média é $E = z \times \dfrac{\sigma}{\sqrt{n}}$. Usando a balança de novo:
+
+Multiplicamos os dois lados por $\sqrt{n}$: $\;E\sqrt{n} = z\,\sigma$.
+
+Dividimos os dois lados por $E$: $\;\sqrt{n} = \dfrac{z\,\sigma}{E}$.
+
+Elevamos os dois lados ao quadrado: $\;n_0 = \left(\dfrac{z\,\sigma}{E}\right)^2$.
+
+Com os números:
+
+$$
+n_0 = \left(\frac{1{,}96 \times 2}{0{,}3}\right)^2 = \left(\frac{3{,}92}{0{,}3}\right)^2 = 13{,}067^2 = 170{,}7 \;\Rightarrow\; 171
+$$
+
+### E quem não responde?
+
+Pesquisa de satisfação tem recusa. Se a experiência mostra que só **60%** dos pacientes convidados respondem, precisamos convidar mais gente para terminar com 171 respostas:
+
+$$
+\text{convites} = \frac{171}{0{,}60} = 285
+$$
+
+O mesmo vale para estudos com perda de seguimento: se você espera perder 15% dos participantes, divida o tamanho calculado por 0,85. Esquecer as perdas é um dos jeitos mais comuns de terminar um estudo com menos pacientes do que o cálculo pediu.
+
+---
+
+## Caso 4: comparar duas taxas (e o poder do teste)
+
+O centro cirúrgico vai adotar um novo protocolo de preparo da pele. A **taxa de infecção de sítio cirúrgico** hoje é de cerca de **10%**, e a equipe acredita que o protocolo pode baixá-la para **5%**. Quantos pacientes por grupo são necessários para mostrar essa diferença?
+
+Quando comparamos grupos, aparece o **poder**: a chance de o estudo detectar a diferença, se ela existir de verdade. O padrão é 80%. Um estudo com pouco poder pode terminar com "não encontramos diferença" mesmo com um protocolo que funciona, só porque olhou pacientes de menos. Para quem leu [A Acurácia que Engana](acuracia-que-engana.html), o poder faz pelo estudo o que o recall faz pelo alerta: mede quantas diferenças verdadeiras ele consegue achar.
+
+O poder também tem seu número $z$, chamado $z_\beta$: 0,8416 para 80% e 1,2816 para 90%. A fórmula clássica para duas proporções é:
+
+$$
+n = \frac{\left(z \sqrt{2\,\bar{p}\,(1-\bar{p})} \;+\; z_\beta \sqrt{p_1(1-p_1) + p_2(1-p_2)}\right)^2}{(p_1 - p_2)^2}
+$$
+
+em que $\bar{p}$ é a média das duas taxas. Vamos por partes, com $p_1 = 0{,}10$ e $p_2 = 0{,}05$:
+
+1. **Taxa média:** $\bar{p} = \dfrac{0{,}10 + 0{,}05}{2} = 0{,}075$.
+2. **Parte da confiança:** $1{,}96 \times \sqrt{2 \times 0{,}075 \times 0{,}925} = 1{,}96 \times \sqrt{0{,}13875} = 1{,}96 \times 0{,}3725 = 0{,}7301$.
+3. **Parte do poder:** $0{,}8416 \times \sqrt{0{,}10 \times 0{,}90 + 0{,}05 \times 0{,}95} = 0{,}8416 \times \sqrt{0{,}1375} = 0{,}8416 \times 0{,}3708 = 0{,}3121$.
+4. **Soma ao quadrado:** $(0{,}7301 + 0{,}3121)^2 = 1{,}0422^2 = 1{,}0861$.
+5. **Divide pela diferença ao quadrado:** $\dfrac{1{,}0861}{0{,}05^2} = \dfrac{1{,}0861}{0{,}0025} = 434{,}4$.
+
+Arredondando para cima, **435 pacientes por grupo**, ou **870 no total**. Se a equipe quiser poder de 90%, o número sobe para 582 por grupo.
+
+Esse resultado costuma assustar, e a explicação está no denominador: a diferença entre 10% e 5% é de 5 pontos, e ela entra **ao quadrado**. Procurar uma diferença pela metade (de 10% para 7,5%) exigiria cerca de quatro vezes mais pacientes. Diferenças pequenas pedem amostras grandes.
+
+::: {.callout-note}
+## Programas diferentes, números um pouco diferentes
+
+Existem outras fórmulas para comparar duas proporções. O `statsmodels`, por exemplo, usa uma transformação chamada arco-seno e chega a cerca de 424 por grupo neste mesmo caso. As duas respostas são aceitas. O importante é registrar no projeto qual fórmula e quais valores você usou, para que qualquer revisor consiga refazer a conta.
+:::
+
+---
+
+## Caso 5: comparar duas médias
+
+Última situação: o pronto-socorro vai testar um novo fluxo de acolhimento e quer saber se ele reduz o **tempo de espera** em pelo menos **15 minutos**. Dados anteriores mostram desvio padrão de cerca de **40 minutos**. Com 95% de confiança e 80% de poder:
+
+$$
+n = \frac{2\,(z + z_\beta)^2\,\sigma^2}{\Delta^2} = \frac{2 \times (1{,}96 + 0{,}8416)^2 \times 40^2}{15^2} = \frac{2 \times 7{,}849 \times 1.600}{225} = 111{,}6
+$$
+
+São **112 pacientes por grupo**. O $\Delta$ (delta) é a menor diferença que importa para a decisão, e quem define esse número é a equipe clínica: 15 minutos de espera a menos muda a rotina do PS? Se a resposta for "só vale a pena com 30 minutos", a amostra cai para um quarto.
+
+---
+
+## A calculadora
+
+Os valores que vêm preenchidos são os dos casos deste texto. Troque os números e acompanhe a conta passo a passo logo abaixo do resultado.
+
+```{=html}
+<!-- ============================================================
+     Calculadora de tamanho de amostra
+     Bloco autocontido: CSS + HTML + JS, sem bibliotecas externas.
+     Para trocar as cores, mude as variáveis em .calc-amostra { --ca-... }.
+     Todas as classes começam com "ca-" para não brigar com o tema do site.
+     ============================================================ -->
+<style>
+.calc-amostra{
+  --ca-cor:#1f4e79;        /* cor principal (títulos, botão ativo, resultado) */
+  --ca-cor-clara:#e8f0f8;  /* fundo do resultado */
+  --ca-borda:#d0d7de;
+  --ca-texto:#1f2328;
+  --ca-suave:#57606a;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color:var(--ca-texto);border:1px solid var(--ca-borda);border-radius:12px;
+  padding:20px;max-width:760px;margin:24px auto;background:#fff;line-height:1.45;
+}
+.calc-amostra *{box-sizing:border-box}
+.calc-amostra h3{margin:0 0 4px;color:var(--ca-cor);font-size:1.25rem}
+.calc-amostra .ca-sub{margin:0 0 16px;color:var(--ca-suave);font-size:.92rem}
+.calc-amostra .ca-abas{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.calc-amostra .ca-aba{border:1px solid var(--ca-borda);background:#f6f8fa;color:var(--ca-texto);
+  border-radius:999px;padding:6px 12px;font-size:.9rem;cursor:pointer}
+.calc-amostra .ca-aba[aria-selected="true"]{background:var(--ca-cor);border-color:var(--ca-cor);color:#fff}
+.calc-amostra .ca-campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 16px}
+.calc-amostra label{display:block;font-size:.88rem;font-weight:600;margin-bottom:4px}
+.calc-amostra .ca-dica{display:block;font-weight:400;color:var(--ca-suave);font-size:.8rem}
+.calc-amostra input,.calc-amostra select{width:100%;padding:7px 9px;border:1px solid var(--ca-borda);
+  border-radius:8px;font-size:.95rem;background:#fff;color:var(--ca-texto)}
+.calc-amostra .ca-oculto{display:none}
+.calc-amostra .ca-res{margin-top:18px;background:var(--ca-cor-clara);border-radius:10px;padding:14px 16px}
+.calc-amostra .ca-num{font-size:2rem;font-weight:700;color:var(--ca-cor);line-height:1.1}
+.calc-amostra .ca-rot{font-size:.9rem;color:var(--ca-suave)}
+.calc-amostra .ca-passos{margin-top:12px;font-size:.88rem}
+.calc-amostra .ca-passos ol{margin:6px 0 0 18px;padding:0}
+.calc-amostra .ca-passos li{margin-bottom:4px}
+.calc-amostra .ca-aviso{margin-top:10px;font-size:.85rem;color:#8a4b00}
+.calc-amostra .ca-erro{color:#b42318;font-weight:600}
+.calc-amostra .ca-rodape{margin-top:12px;font-size:.78rem;color:var(--ca-suave)}
+</style>
+
+<div class="calc-amostra" id="calc-amostra">
+  <h3>Calculadora de tamanho de amostra</h3>
+  <p class="ca-sub">Escolha o tipo de estudo, preencha os campos e veja o tamanho da amostra com a conta passo a passo.</p>
+
+  <div class="ca-abas" role="tablist">
+    <button type="button" class="ca-aba" role="tab" data-modo="prop" aria-selected="true">Estimar uma proporção</button>
+    <button type="button" class="ca-aba" role="tab" data-modo="media" aria-selected="false">Estimar uma média</button>
+    <button type="button" class="ca-aba" role="tab" data-modo="2prop" aria-selected="false">Comparar duas proporções</button>
+    <button type="button" class="ca-aba" role="tab" data-modo="2media" aria-selected="false">Comparar duas médias</button>
+  </div>
+
+  <div class="ca-campos">
+    <div>
+      <label for="ca-conf">Nível de confiança</label>
+      <select id="ca-conf">
+        <option value="0.90">90%</option>
+        <option value="0.95" selected>95%</option>
+        <option value="0.99">99%</option>
+      </select>
+    </div>
+
+    <div class="ca-so" data-modos="prop">
+      <label for="ca-p">Proporção esperada (%)<span class="ca-dica">Sem ideia? Use 50 (o caso mais exigente).</span></label>
+      <input id="ca-p" type="number" min="0.1" max="99.9" step="0.1" value="50">
+    </div>
+    <div class="ca-so" data-modos="prop">
+      <label for="ca-ep">Margem de erro (pontos percentuais)<span class="ca-dica">Ex.: 5 = resultado ± 5 pontos.</span></label>
+      <input id="ca-ep" type="number" min="0.1" max="50" step="0.1" value="5">
+    </div>
+
+    <div class="ca-so ca-oculto" data-modos="media">
+      <label for="ca-sd">Desvio padrão esperado<span class="ca-dica">De um estudo piloto ou da literatura.</span></label>
+      <input id="ca-sd" type="number" min="0" step="any" value="2">
+    </div>
+    <div class="ca-so ca-oculto" data-modos="media">
+      <label for="ca-em">Margem de erro (na unidade da medida)<span class="ca-dica">Ex.: 0,3 ponto na nota de 0 a 10.</span></label>
+      <input id="ca-em" type="number" min="0" step="any" value="0.3">
+    </div>
+
+    <div class="ca-so" data-modos="prop media">
+      <label for="ca-N">Tamanho da população (opcional)<span class="ca-dica">Ex.: total de prontuários. Em branco = população grande.</span></label>
+      <input id="ca-N" type="number" min="1" step="1" value="2400">
+    </div>
+
+    <div class="ca-so ca-oculto" data-modos="2prop">
+      <label for="ca-p1">Proporção no grupo 1 (%)</label>
+      <input id="ca-p1" type="number" min="0.1" max="99.9" step="0.1" value="10">
+    </div>
+    <div class="ca-so ca-oculto" data-modos="2prop">
+      <label for="ca-p2">Proporção no grupo 2 (%)</label>
+      <input id="ca-p2" type="number" min="0.1" max="99.9" step="0.1" value="5">
+    </div>
+
+    <div class="ca-so ca-oculto" data-modos="2media">
+      <label for="ca-sd2">Desvio padrão (o mesmo nos dois grupos)</label>
+      <input id="ca-sd2" type="number" min="0" step="any" value="40">
+    </div>
+    <div class="ca-so ca-oculto" data-modos="2media">
+      <label for="ca-d">Diferença entre as médias que importa detectar</label>
+      <input id="ca-d" type="number" min="0" step="any" value="15">
+    </div>
+
+    <div class="ca-so ca-oculto" data-modos="2prop 2media">
+      <label for="ca-poder">Poder do teste<span class="ca-dica">Chance de detectar a diferença, se ela existir.</span></label>
+      <select id="ca-poder">
+        <option value="0.80" selected>80%</option>
+        <option value="0.90">90%</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="ca-perda">Perdas ou recusas previstas (%)<span class="ca-dica">0 se não houver. Ex.: 40 = taxa de resposta de 60%.</span></label>
+      <input id="ca-perda" type="number" min="0" max="95" step="1" value="0">
+    </div>
+  </div>
+
+  <div class="ca-res" aria-live="polite">
+    <div class="ca-num" id="ca-num">332</div>
+    <div class="ca-rot" id="ca-rot">pessoas na amostra</div>
+    <div class="ca-passos" id="ca-passos"></div>
+    <div class="ca-aviso" id="ca-aviso"></div>
+  </div>
+  <p class="ca-rodape">Fórmulas clássicas com aproximação normal, amostragem aleatória simples e teste bilateral. Arredondamos sempre para cima. Para estudos com desenho mais complexo (estratos, conglomerados, medidas repetidas), converse com um estatístico.</p>
+</div>
+
+<script>
+/* ---------- Parte 1: as contas (sem depender da página) ---------- */
+var CalcAmostra = (function () {
+  // Quantil da normal padrão (algoritmo de Acklam, erro relativo < 1,2e-9)
+  function zQuantil(p) {
+    var a = [-3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02, 1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00];
+    var b = [-5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02, 6.680131188771972e+01, -1.328068155288572e+01];
+    var c = [-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e+00, -2.549732539343734e+00, 4.374664141464968e+00, 2.938163982698783e+00];
+    var d = [7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e+00, 3.754408661907416e+00];
+    var pl = 0.02425, q, r;
+    if (p < pl) { q = Math.sqrt(-2 * Math.log(p));
+      return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5]) / ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1); }
+    if (p > 1 - pl) { q = Math.sqrt(-2 * Math.log(1 - p));
+      return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5]) / ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1); }
+    q = p - 0.5; r = q * q;
+    return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q / (((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);
+  }
+  function zConf(conf) { return zQuantil(1 - (1 - conf) / 2); }   // ex.: 95% -> 1,96
+  function zPoder(poder) { return zQuantil(poder); }             // ex.: 80% -> 0,84
+  function teto(x) { return Math.ceil(x - 1e-9); }                // arredonda para cima sem tropeçar em 285,0000001
+  function corrigeN(n0, N) { return (N && N > 0) ? n0 / (1 + (n0 - 1) / N) : n0; }
+
+  function proporcao(p, E, conf, N) {                 // p e E em fração (0,5 e 0,05)
+    var z = zConf(conf), n0 = z * z * p * (1 - p) / (E * E), n = corrigeN(n0, N);
+    return { z: z, n0: n0, n: n, nInt: teto(n) };
+  }
+  function media(s, E, conf, N) {
+    var z = zConf(conf), n0 = Math.pow(z * s / E, 2), n = corrigeN(n0, N);
+    return { z: z, n0: n0, n: n, nInt: teto(n) };
+  }
+  function duasProporcoes(p1, p2, conf, poder) {
+    var za = zConf(conf), zb = zPoder(poder), pm = (p1 + p2) / 2;
+    var A = za * Math.sqrt(2 * pm * (1 - pm)), B = zb * Math.sqrt(p1 * (1 - p1) + p2 * (1 - p2));
+    var n = Math.pow(A + B, 2) / Math.pow(p1 - p2, 2);
+    return { za: za, zb: zb, pm: pm, A: A, B: B, n: n, nInt: teto(n) };
+  }
+  function duasMedias(s, dif, conf, poder) {
+    var za = zConf(conf), zb = zPoder(poder);
+    var n = 2 * Math.pow(za + zb, 2) * s * s / (dif * dif);
+    return { za: za, zb: zb, n: n, nInt: teto(n) };
+  }
+  function comPerdas(nInt, perda) { return perda > 0 ? teto(nInt / (1 - perda)) : nInt; }
+
+  return { zQuantil: zQuantil, zConf: zConf, zPoder: zPoder, proporcao: proporcao, media: media,
+           duasProporcoes: duasProporcoes, duasMedias: duasMedias, comPerdas: comPerdas };
+})();
+
+/* ---------- Parte 2: a tela ---------- */
+(function () {
+  var raiz = document.getElementById("calc-amostra");
+  if (!raiz) return;
+  var modo = "prop";
+  function $(id) { return document.getElementById(id); }
+  function num(id) { var v = $(id).value.replace(",", "."); return v === "" ? NaN : parseFloat(v); }
+  function br(x, casas) { return x.toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas }); }
+
+  function mostraCampos() {
+    raiz.querySelectorAll(".ca-so").forEach(function (el) {
+      el.classList.toggle("ca-oculto", el.getAttribute("data-modos").split(" ").indexOf(modo) < 0);
+    });
+    raiz.querySelectorAll(".ca-aba").forEach(function (b) {
+      b.setAttribute("aria-selected", b.getAttribute("data-modo") === modo ? "true" : "false");
+    });
+  }
+
+  function erro(msg) {
+    $("ca-num").textContent = "–"; $("ca-rot").textContent = "";
+    $("ca-passos").innerHTML = '<span class="ca-erro">' + msg + "</span>"; $("ca-aviso").textContent = "";
+  }
+
+  function calcula() {
+    var conf = parseFloat($("ca-conf").value), perdaPct = num("ca-perda");
+    if (isNaN(perdaPct)) perdaPct = 0;
+    if (perdaPct < 0 || perdaPct >= 100) return erro("As perdas devem ficar entre 0% e 99%.");
+    var perda = perdaPct / 100, passos = [], aviso = "", r, final, rotulo;
+
+    if (modo === "prop" || modo === "media") {
+      var N = num("ca-N"); if (isNaN(N) || N <= 0) N = null;
+      if (modo === "prop") {
+        var p = num("ca-p") / 100, E = num("ca-ep") / 100;
+        if (!(p > 0 && p < 1)) return erro("A proporção esperada deve ficar entre 0% e 100%.");
+        if (!(E > 0 && E < 1)) return erro("Informe uma margem de erro maior que zero.");
+        r = CalcAmostra.proporcao(p, E, conf, N);
+        passos.push("z para " + br(conf * 100, 0) + "% de confiança = " + br(r.z, 4));
+        passos.push("n₀ = z² × p × (1 − p) ÷ E² = " + br(r.z, 4) + "² × " + br(p, 3) + " × " + br(1 - p, 3) + " ÷ " + br(E, 3) + "² = " + br(r.n0, 2));
+      } else {
+        var s = num("ca-sd"), Em = num("ca-em");
+        if (!(s > 0)) return erro("Informe um desvio padrão maior que zero.");
+        if (!(Em > 0)) return erro("Informe uma margem de erro maior que zero.");
+        r = CalcAmostra.media(s, Em, conf, N);
+        passos.push("z para " + br(conf * 100, 0) + "% de confiança = " + br(r.z, 4));
+        passos.push("n₀ = (z × σ ÷ E)² = (" + br(r.z, 4) + " × " + br(s, 2) + " ÷ " + br(Em, 2) + ")² = " + br(r.n0, 2));
+      }
+      if (N) {
+        passos.push("Correção para população finita: n = n₀ ÷ [1 + (n₀ − 1) ÷ N] = " + br(r.n0, 2) + " ÷ [1 + " + br(r.n0 - 1, 2) + " ÷ " + br(N, 0) + "] = " + br(r.n, 2));
+        if (r.nInt / N > 0.5) aviso = "A amostra passa da metade da população. Vale considerar examinar todos (censo).";
+      }
+      passos.push("Arredondando para cima: " + r.nInt);
+      final = CalcAmostra.comPerdas(r.nInt, perda);
+      rotulo = "pessoas (ou registros) na amostra";
+    } else {
+      var poder = parseFloat($("ca-poder").value);
+      if (modo === "2prop") {
+        var p1 = num("ca-p1") / 100, p2 = num("ca-p2") / 100;
+        if (!(p1 > 0 && p1 < 1 && p2 > 0 && p2 < 1)) return erro("As proporções devem ficar entre 0% e 100%.");
+        if (p1 === p2) return erro("As duas proporções precisam ser diferentes.");
+        r = CalcAmostra.duasProporcoes(p1, p2, conf, poder);
+        passos.push("z da confiança = " + br(r.za, 4) + "; z do poder = " + br(r.zb, 4));
+        passos.push("p̄ = (p₁ + p₂) ÷ 2 = " + br(r.pm, 4));
+        passos.push("Parte da confiança: " + br(r.za, 4) + " × √(2 × " + br(r.pm, 4) + " × " + br(1 - r.pm, 4) + ") = " + br(r.A, 4));
+        passos.push("Parte do poder: " + br(r.zb, 4) + " × √(" + br(p1, 3) + " × " + br(1 - p1, 3) + " + " + br(p2, 3) + " × " + br(1 - p2, 3) + ") = " + br(r.B, 4));
+        passos.push("n por grupo = (" + br(r.A, 4) + " + " + br(r.B, 4) + ")² ÷ (" + br(p1, 3) + " − " + br(p2, 3) + ")² = " + br(r.n, 2));
+      } else {
+        var s2 = num("ca-sd2"), dif = num("ca-d");
+        if (!(s2 > 0)) return erro("Informe um desvio padrão maior que zero.");
+        if (!(dif > 0)) return erro("Informe uma diferença maior que zero.");
+        r = CalcAmostra.duasMedias(s2, dif, conf, poder);
+        passos.push("z da confiança = " + br(r.za, 4) + "; z do poder = " + br(r.zb, 4));
+        passos.push("n por grupo = 2 × (" + br(r.za, 4) + " + " + br(r.zb, 4) + ")² × " + br(s2, 2) + "² ÷ " + br(dif, 2) + "² = " + br(r.n, 2));
+      }
+      passos.push("Arredondando para cima: " + r.nInt + " por grupo");
+      final = CalcAmostra.comPerdas(r.nInt, perda);
+      rotulo = "por grupo, " + (2 * final).toLocaleString("pt-BR") + " no total";
+    }
+    if (perda > 0) passos.push("Com " + br(perdaPct, 0) + "% de perdas: " + r.nInt + " ÷ " + br(1 - perda, 2) + " = " + br(r.nInt / (1 - perda), 2) + ", para cima: " + final);
+    $("ca-num").textContent = final.toLocaleString("pt-BR");
+    $("ca-rot").textContent = rotulo;
+    $("ca-passos").innerHTML = "<strong>Conta passo a passo</strong><ol>" + passos.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ol>";
+    $("ca-aviso").textContent = aviso;
+  }
+
+  raiz.querySelectorAll(".ca-aba").forEach(function (b) {
+    b.addEventListener("click", function () { modo = b.getAttribute("data-modo"); mostraCampos(); calcula(); });
+  });
+  raiz.querySelectorAll("input, select").forEach(function (el) {
+    el.addEventListener("input", calcula); el.addEventListener("change", calcula);
+  });
+  mostraCampos(); calcula();
+})();
+</script>
+
+```
+
+---
+
+## Como escolher quem entra na amostra
+
+Saber quantos é metade do trabalho. A outra metade é **como sortear**, porque todas as fórmulas acima supõem que cada pessoa da população teve a mesma chance de ser escolhida. Uma amostra de 332 prontuários pegos "os primeiros da pilha" ou "os do plantão de quem estava disponível" tem o tamanho certo e pode ter um viés que nenhum cálculo conserta.
+
+Três jeitos comuns de sortear:
+
+- **Aleatória simples:** sorteia 332 números entre 1 e 2.400. É o desenho que as fórmulas deste texto supõem.
+- **Sistemática:** divide 2.400 por 332 (dá cerca de 7), sorteia um ponto de partida entre 1 e 7 e pega um a cada 7 prontuários da lista. Funciona bem quando a lista não tem um padrão que se repete no mesmo ritmo.
+- **Estratificada:** separa a população em grupos (setores, por exemplo) e sorteia dentro de cada um, na proporção do tamanho do grupo. Garante que nenhum setor fique de fora por azar.
+
+No caso 1, imagine que as 2.400 altas se dividem assim: 1.080 da clínica médica, 840 da cirúrgica, 300 da pediatria e 180 da obstetrícia. A cota de cada setor é a sua fatia do total vezes 332:
+
+| Setor | Altas | Fatia | Cota (para cima) |
+|---|---|---|---|
+| Clínica médica | 1.080 | 45,0% | 149,4 → 150 |
+| Cirúrgica | 840 | 35,0% | 116,2 → 117 |
+| Pediatria | 300 | 12,5% | 41,5 → 42 |
+| Obstetrícia | 180 | 7,5% | 24,9 → 25 |
+| **Total** | **2.400** | **100%** | **334** |
+
+Arredondar cada setor para cima deixa o total em 334, dois a mais que o cálculo, o que só melhora a precisão. Com alocação proporcional, a margem de erro fica igual ou melhor que a da aleatória simples, e a análise pode até mostrar o resultado por setor (com margens maiores, porque cada setor tem menos prontuários).
+
+---
+
+## No Python, passo a passo
+
+As contas acima cabem em poucas funções. O `scipy` entrega os valores de $z$ e o `math.ceil` faz o arredondamento para cima.
+
+```python
+import math
+from scipy.stats import norm
+
+def z_confianca(conf):
+    return norm.ppf(1 - (1 - conf) / 2)
+```
+
+`norm.ppf` devolve o ponto da curva normal que deixa uma certa área à esquerda. Para 95% de confiança, sobram 5% divididos nas duas pontas, 2,5% em cada. Então queremos o ponto com 97,5% à esquerda: `1 - (1 - 0.95) / 2 = 0.975`, e `norm.ppf(0.975)` dá 1,96.
+
+```python
+def amostra_proporcao(p, E, conf=0.95, N=None):
+    z = z_confianca(conf)
+    n0 = z**2 * p * (1 - p) / E**2
+    if N is not None:
+        n0 = n0 / (1 + (n0 - 1) / N)
+    return math.ceil(n0)
+```
+
+- `n0 = z**2 * p * (1 - p) / E**2` é a fórmula que montamos com a balança no caso 1.
+- O `if N is not None` aplica a correção para população finita só quando você informa o tamanho da população.
+- `math.ceil` arredonda para cima, no fim, uma vez só.
+
+```python
+def amostra_media(sigma, E, conf=0.95, N=None):
+    z = z_confianca(conf)
+    n0 = (z * sigma / E)**2
+    if N is not None:
+        n0 = n0 / (1 + (n0 - 1) / N)
+    return math.ceil(n0)
+
+def amostra_duas_proporcoes(p1, p2, conf=0.95, poder=0.80):
+    za = z_confianca(conf)
+    zb = norm.ppf(poder)
+    p_medio = (p1 + p2) / 2
+    parte_conf = za * math.sqrt(2 * p_medio * (1 - p_medio))
+    parte_poder = zb * math.sqrt(p1 * (1 - p1) + p2 * (1 - p2))
+    return math.ceil((parte_conf + parte_poder)**2 / (p1 - p2)**2)
+
+def amostra_duas_medias(sigma, diferenca, conf=0.95, poder=0.80):
+    za = z_confianca(conf)
+    zb = norm.ppf(poder)
+    return math.ceil(2 * (za + zb)**2 * sigma**2 / diferenca**2)
+
+def com_perdas(n, perda):
+    return math.ceil(n / (1 - perda))
+```
+
+- Em `amostra_duas_proporcoes`, `zb = norm.ppf(poder)` usa a área inteira à esquerda (sem dividir por dois), porque o poder olha uma ponta só. Para 80%, dá 0,8416.
+- `parte_conf` e `parte_poder` são os passos 2 e 3 do caso 4, com os mesmos nomes para facilitar a conferência.
+- `com_perdas` divide pela fração que sobra: com 40% de perdas, divide por 0,60.
+
+Agora, os cinco casos:
+
+```python
+print(round(z_confianca(0.95), 4))                 # 1.96
+print(amostra_proporcao(0.5, 0.05))                # caso 1, sem correção: 385
+print(amostra_proporcao(0.5, 0.05, N=2400))        # caso 1, com correção: 332
+print(amostra_proporcao(0.10, 0.05, N=160))        # caso 2: 75
+print(com_perdas(amostra_media(2, 0.3), 0.40))     # caso 3, com 40% de recusa: 285
+print(amostra_duas_proporcoes(0.10, 0.05))         # caso 4: 435 por grupo
+print(amostra_duas_medias(40, 15))                 # caso 5: 112 por grupo
+```
+
+```
+1.96
+385
+332
+75
+285
+435
+112
+```
+
+Todos batem com as contas à mão.
+
+### Sorteando a amostra
+
+Para sortear, montamos uma tabela com as 2.400 altas fictícias e usamos o `sample` do `pandas`:
+
+```python
+import pandas as pd
+
+setores = (["Clínica médica"] * 1080 + ["Cirúrgica"] * 840
+           + ["Pediatria"] * 300 + ["Obstetrícia"] * 180)
+altas = pd.DataFrame({"prontuario": range(1, 2401), "setor": setores})
+
+amostra_simples = altas.sample(n=332, random_state=2026)
+print(len(amostra_simples))                        # 332
+```
+
+- `range(1, 2401)` numera os prontuários de 1 a 2.400 (o último número do `range` fica de fora).
+- `sample(n=332)` sorteia 332 linhas sem repetição.
+- `random_state=2026` fixa a semente do sorteio. Com ela, quem rodar o código de novo sorteia os mesmos prontuários, e a auditoria fica reproduzível.
+
+A versão estratificada calcula a cota de cada setor e sorteia dentro dele:
+
+```python
+cota = (altas["setor"].value_counts() / len(altas) * 332).apply(math.ceil)
+print(cota)
+
+partes = []
+for setor, k in cota.items():
+    do_setor = altas[altas["setor"] == setor]
+    partes.append(do_setor.sample(n=k, random_state=2026))
+amostra_estratificada = pd.concat(partes)
+print(len(amostra_estratificada))                  # 334
+```
+
+```
+setor
+Clínica médica    150
+Cirúrgica         117
+Pediatria          42
+Obstetrícia        25
+Name: count, dtype: int64
+334
+```
+
+- `value_counts()` conta as altas de cada setor, e a divisão por `len(altas)` transforma a contagem em fatia.
+- Multiplicar por 332 e aplicar `math.ceil` reproduz a última coluna da tabela de cotas.
+- O `for` passa por cada setor, separa as linhas dele e sorteia a sua cota. O `pd.concat` junta tudo numa tabela só.
+
+---
+
+## Cinco tropeços comuns
+
+1. **Arredondar para baixo.** 384,16 vira 385. Sempre.
+2. **Esquecer as perdas.** Recusas, prontuários ilegíveis e perdas de seguimento entram no cálculo antes da coleta.
+3. **Confiar no tamanho e esquecer o sorteio.** Uma amostra grande escolhida por conveniência continua enviesada.
+4. **Calcular depois de coletar.** O cálculo de tamanho de amostra é parte do planejamento. Fazer a conta com os dados já coletados, para justificar o que se tem, não devolve a precisão nem o poder que faltaram.
+5. **Usar a fórmula simples num desenho complexo.** Sorteio por conglomerados (por exemplo, sortear enfermarias e avaliar todos os pacientes delas), medidas repetidas no mesmo paciente e estudos com muitos grupos pedem ajustes. As fórmulas deste texto são o ponto de partida.
+
+---
+
+## Exercícios
+
+**1.** Um ambulatório quer estimar a porcentagem de pacientes com vacinação em dia, sem nenhuma pista do resultado, com margem de 4 pontos e 95% de confiança. A população é grande. Qual o tamanho da amostra?
+
+**2.** Refaça o exercício 1 para um ambulatório com 1.000 pacientes cadastrados.
+
+**3.** Uma pesquisa de satisfação precisa de 240 respostas e a taxa de resposta esperada é de 75%. Quantos pacientes devem ser convidados?
+
+**4.** No caso 5, quantos pacientes por grupo seriam necessários para detectar uma redução de 30 minutos no tempo de espera?
+
+::: {.callout-note collapse="true"}
+## Gabarito (clique para abrir)
+
+**1.** $n_0 = \dfrac{1{,}96^2 \times 0{,}25}{0{,}04^2} = \dfrac{0{,}9604}{0{,}0016} = 600{,}25$, para cima, **601**.
+
+**2.** $n = \dfrac{600{,}25}{1 + \dfrac{599{,}25}{1.000}} = \dfrac{600{,}25}{1{,}59925} = 375{,}3$, para cima, **376**.
+
+**3.** $\dfrac{240}{0{,}75} = 320$ convites.
+
+**4.** $n = \dfrac{2 \times 7{,}849 \times 1.600}{30^2} = \dfrac{25.117}{900} = 27{,}9$, para cima, **28 por grupo**. Dobrar a diferença procurada dividiu a amostra por quatro (de 111,6 para 27,9).
+:::
+
+---
+
+## Para fechar
+
+1. O tamanho da amostra sai de quatro respostas: **o que medir, a margem de erro, a confiança e o tamanho da população**.
+2. Sem pista do resultado, use **50%**, o valor que exige a maior amostra.
+3. A **correção para população finita** só pesa quando a população é pequena. Se a conta pedir mais da metade, considere o censo.
+4. **Metade da margem custa quatro vezes a amostra.** O mesmo vale para a diferença procurada numa comparação.
+5. Para comparar grupos, defina a **menor diferença que importa** e o **poder** (80% ou 90%).
+6. Some as **perdas** e **sorteie** de verdade, com semente registrada.
+
+Se você está planejando um estudo e quer conferir o cálculo da amostra, o plano de análise ou a escolha do desenho, [me mande uma mensagem](../contato.html). Esse é um dos serviços de [Bioestatística para pesquisa](../servicos.html).
+
+---
+
+*Referências: W. G. Cochran (1977), Sampling Techniques, 3ª ed., Wiley. S. K. Lwanga e S. Lemeshow (1991), Sample Size Determination in Health Studies: A Practical Manual, Organização Mundial da Saúde. J. L. Fleiss, B. Levin e M. C. Paik (2003), Statistical Methods for Rates and Proportions, 3ª ed., Wiley. Todos os números deste artigo são inventados para fins didáticos.*

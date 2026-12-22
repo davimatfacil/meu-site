@@ -11,6 +11,17 @@ Textos de estatística e machine learning com a conta feita à mão, o código p
 ::: {.grid}
 
 ::: {.g-col-12 .g-col-md-6}
+#### [Quantos Pacientes Eu Preciso? Tamanho de Amostra Passo a Passo](tamanho-de-amostra.html)
+[📅 ago/2026]{.text-muted .small}
+
+*Amostragem | Saúde | Python | Calculadora*
+
+Margem de erro, confiança, população finita e poder, com cinco casos de hospital, as contas à mão e uma calculadora para o seu estudo.
+
+[Ler artigo →](tamanho-de-amostra.html){.btn .btn-outline-primary}
+:::
+
+::: {.g-col-12 .g-col-md-6}
 #### [Quanto Vale uma Casa? A Estatística que Responde](precificando-imoveis.html)
 [📅 fev/2026]{.text-muted .small}
 
