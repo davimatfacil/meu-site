@@ -47,7 +47,7 @@ website:
 
 format:
   html:
-    theme: cosmo
+    theme: [cosmo, custom.scss]
     css: css/styles.css
     toc: true
     code-copy: true

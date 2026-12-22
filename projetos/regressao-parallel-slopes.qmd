@@ -6,7 +6,7 @@ date: "2026-03-04"
 lang: pt
 format:
   html:
-    theme: cosmo
+    theme: [cosmo, ../custom.scss]
     toc: true
     toc-location: left
     toc-title: "Sumário"
