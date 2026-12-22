@@ -1,7 +1,7 @@
 ---
 title: "Fale comigo"
 subtitle: "Conte o que você precisa e eu respondo por e-mail"
-description: "Envie uma mensagem para Davi Rocha: consultoria estatística, dashboards e projetos de machine learning."
+description: "Envie uma mensagem para Davi Rocha: bioestatística para pesquisa, painéis analíticos e de monitoramento e projetos de machine learning."
 toc: false
 ---
 
@@ -34,8 +34,8 @@ toc: false
   <div class="mb-3">
     <label for="assunto" class="form-label">Sobre o que você quer falar?</label>
     <select id="assunto" name="assunto" class="form-select">
-      <option value="Consultoria estatística">Consultoria estatística</option>
-      <option value="Dashboards e aplicações">Dashboards e aplicações</option>
+      <option value="Bioestatística para pesquisa">Bioestatística para pesquisa</option>
+      <option value="Painéis analíticos e de monitoramento">Painéis analíticos e de monitoramento</option>
       <option value="Machine Learning e IA">Machine Learning e IA</option>
       <option value="Outro assunto">Outro assunto</option>
     </select>
@@ -59,8 +59,8 @@ const status = document.getElementById("status");
 
 // Permite links como contato.html?assunto=aulas já com o assunto escolhido
 const atalhos = {
-  consultoria: "Consultoria estatística",
-  dashboards: "Dashboards e aplicações",
+  consultoria: "Bioestatística para pesquisa",
+  dashboards: "Painéis analíticos e de monitoramento",
   ia: "Machine Learning e IA",
   aulas: "Aulas particulares",
   site: "Site ou portfólio"

@@ -1,7 +1,7 @@
 ---
 title: "Davi Rocha"
 subtitle: "Estatística e machine learning para quem precisa decidir com dados"
-description: "Davi Rocha, cientista de dados e estatístico: consultoria estatística, dashboards em R-Shiny e Streamlit e modelos de machine learning, explicados para quem vai decidir."
+description: "Davi Rocha, cientista de dados e estatístico: bioestatística para pesquisa, painéis analíticos e de monitoramento e modelos de machine learning, explicados para quem vai decidir."
 page-layout: full
 toc: false
 ---
@@ -20,17 +20,17 @@ toc: false
 ::: {.grid}
 
 ::: {.g-col-12 .g-col-md-4}
-### 📈 Consultoria estatística
-Planejamento da análise, modelagem e interpretação para artigos, teses e relatórios.
+### 📈 Bioestatística para pesquisa
+Do dado ao artigo: plano de análise, modelagem estatística e interpretação clínica dos resultados, para pesquisadores, mestrandos e doutorandos.
 
-*Regressão, GLMM, análise de sobrevivência e séries temporais*
+*GLM, GLMM, inferência e resposta a revisores*
 :::
 
 ::: {.g-col-12 .g-col-md-4}
-### 📊 Dashboards e aplicações
-Painéis para acompanhar indicadores e apoiar decisões, ligados ao banco de dados.
+### 📊 Painéis analíticos e de monitoramento
+Painéis para acompanhar indicadores e o andamento de pesquisas, ligados ao banco de dados.
 
-*R-Shiny, Streamlit, REDCap, Vertica e Oracle*
+*Shiny, Streamlit, Plotly Dash, Tableau, Power BI e REDCap*
 :::
 
 ::: {.g-col-12 .g-col-md-4}

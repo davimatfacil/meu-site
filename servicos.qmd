@@ -1,7 +1,7 @@
 ---
 title: "Serviços"
-subtitle: "Estatística, dashboards e inteligência artificial aplicados ao seu problema real"
-description: "Consultoria estatística, dashboards em R-Shiny e Streamlit e modelos de Machine Learning, com Davi Rocha."
+subtitle: "Bioestatística, painéis e inteligência artificial aplicados ao seu problema real"
+description: "Bioestatística para pesquisa clínica, painéis analíticos e de monitoramento e modelos de Machine Learning, com Davi Rocha."
 ---
 
 Trabalho com dados desde a graduação em Matemática e hoje atuo com ciência de dados no Hospital das Clínicas da FMUSP e na 4Research. Se você tem dados (ou uma pergunta que deveria ser respondida com dados) e precisa de rigor estatístico com entrega prática, é aqui.
@@ -11,28 +11,30 @@ Trabalho com dados desde a graduação em Matemática e hoje atuo com ciência d
 ::: {.grid}
 
 ::: {.g-col-12 .g-col-md-4}
-### 📈 Consultoria estatística
-Planejamento da análise, modelagem e interpretação dos resultados para artigos, teses e relatórios.
+### 📈 Bioestatística para pesquisa
+Apoio pesquisadores, mestrandos e doutorandos a irem do dado ao artigo: plano de análise, modelagem estatística e interpretação clínica dos resultados.
 
-- Estatística descritiva e inferencial
-- Regressão, GLMM e análise de sobrevivência
-- Séries temporais e previsão
+- Plano de análise, inferência e checagem de pressupostos
+- GLM e GLMM para dados longitudinais e hierárquicos
+- Seção de métodos e resultados e resposta a revisores
+- Análise reproduzível integrada ao REDCap
 :::
 
 ::: {.g-col-12 .g-col-md-4}
-### 📊 Dashboards e aplicações
-Painéis interativos para acompanhar indicadores e apoiar decisões, sem planilhas soltas.
+### 📊 Painéis analíticos e de monitoramento
+Painéis para acompanhar indicadores e o andamento de pesquisas, ligados ao banco de dados e sem planilhas soltas.
 
-- Aplicações em **R-Shiny** e **Streamlit**
-- Integração com bancos de dados e REDCap
-- Painéis em Tableau
+- **R** (Shiny, flexdashboard) e **Python** (Streamlit, Plotly Dash)
+- Tableau e Power BI
+- Monitoramento de pesquisas no REDCap
+- Cargas e relatórios automatizados com ETL em Python
 :::
 
 ::: {.g-col-12 .g-col-md-4}
 ### 🤖 Machine Learning e IA
 Modelos preditivos e automações com IA, com validação e foco em uso prático.
 
-- Modelos preditivos em saúde e negócios
+- Modelos preditivos e de projeção (forecast) em saúde e negócios
 - Apps com LLMs e RAG
 - Treinamentos corporativos
 :::

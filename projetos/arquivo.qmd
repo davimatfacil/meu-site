@@ -272,7 +272,7 @@ Aulas de Matemática, Estatística e Programação.
 
 ---
 
-## 💼 Desenvolvimento de Sites & Dashboards
+## 💼 Desenvolvimento de Sites & Painéis
 
 ::: {.callout-important icon=false}
 ## 🌐 Gostou deste site?
@@ -296,8 +296,8 @@ Este portfólio foi desenvolvido com **Quarto** e publicado gratuitamente no **G
 :::
 
 ::: {.g-col-12 .g-col-md-6}
-#### 📊 Dashboards & Aplicações
-- Dashboards interativos (Shiny/Streamlit)
+#### 📊 Painéis & Aplicações
+- Painéis interativos (Shiny/Streamlit)
 - Aplicações analíticas customizadas
 - Ferramentas de visualização de dados
 - Automações e sistemas
@@ -339,7 +339,7 @@ Melhor visibilidade online
 
 ---
 
-### 📞 Interessado em criar seu site ou dashboard?
+### 📞 Interessado em criar seu site ou painel?
 
 [Solicitar Orçamento](../contato.html?assunto=site){.btn .btn-warning .btn-lg}
 

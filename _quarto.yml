@@ -7,7 +7,7 @@ execute:
 
 website:
   title: "Davi Rocha"
-  description: "Cientista de dados e estatístico: consultoria estatística, dashboards (R-Shiny/Streamlit) e machine learning."
+  description: "Cientista de dados e estatístico: bioestatística para pesquisa, painéis analíticos e de monitoramento e machine learning."
   # site-url é necessário para o Quarto gerar links absolutos nas prévias (og:url, og:image)
   site-url: "https://davimatfacil.github.io/meu-site"
   # prévia do link no WhatsApp, LinkedIn, Facebook e X

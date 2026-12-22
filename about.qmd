@@ -29,29 +29,46 @@ Atualmente, trabalho no **Hospital das Clínicas da FMUSP** e na **4Research**, 
 ## Experiência Profissional
 
 ### 🏥 Hospital das Clínicas da FMUSP
-**Cientista de Dados** | *2018 - Atual*
+**Cientista de Dados e Estatístico Sênior | Analytics e IA em Saúde** | *jul/2016 - Atual*
 
-No maior complexo hospitalar da América Latina, atuo na arquitetura e desenvolvimento de modelos preditivos:
+Transformo dados assistenciais e financeiros em decisões para a gestão do HC-FMUSP, combinando estatística, machine learning e engenharia de dados:
 
-* **IA e ML em Saúde:** Desenvolvimento de algoritmos para predição de desfechos clínicos e gestão de recursos hospitalares.
+* **Projeção e predição:** modelos de forecast e preditivos para indicadores financeiros e assistenciais, em R e Python.
 
-* **Engenharia de Dashboards:** Criação de painéis em tempo real (Shiny/Streamlit) para monitoramento de fluxo no Pronto-Socorro, Internação, ambulatorial e eficiência operacional.
+* **Assistencial e financeiro:** análises de correlação entre o desempenho assistencial e o financeiro.
 
-* **Big Data:** Manipulação e análise de grandes volumes de dados em ambientes **Vertica** e **Oracle**.
+* **Painéis analíticos e de monitoramento:** Tableau, R (Shiny, flexdashboard, RMarkdown) e Python (Streamlit, Plotly Dash), com especialização em Shiny.
+
+* **Engenharia de dados:** pipelines e ETL em Python, com automação de cargas, rotinas e relatórios recorrentes.
+
+* **Process mining e infraestrutura:** dados em **Vertica** e **Oracle**.
+
+* **Machine learning em saúde:** modelos aplicados em R e Python.
 
 ### 💻 4Research
-**Data Scientist & Developer** | *Atual*
+**Consultor de Bioestatística | GLMM, Inferência e Análise de Dados para Pesquisa Clínica** | *jan/2024 - Atual*
 
-Foco em tecnologia para pesquisa clínica e inteligência de dados:
+Apoio pesquisadores, mestrandos e doutorandos a irem do dado ao artigo: plano de análise, modelagem estatística e interpretação clínica dos resultados.
 
-* **Aplicações Analíticas:** Desenvolvimento de ferramentas interativas com **R-Shiny** e **Streamlit** para captura e análise de dados multicêntricos.
+* **Modelos mistos (GLMM):** para dados longitudinais e hierárquicos.
 
-* **Integração de Ecossistemas:** Conexão de plataformas de pesquisa (REDCap) com pipelines de análise automatizados.
+* **Inferência:** com checagem dos pressupostos de cada modelo.
+
+* **Artigos e teses:** seção de métodos e de resultados e resposta a revisores.
+
+* **Integração com o REDCap:** a análise num fluxo reproduzível, do dado coletado ao resultado.
+
+### 📊 REDCap Brasil
+**Desenvolvedor de Painéis de Monitoramento de Pesquisas** | *ago/2019 - Atual*
+
+* **Painéis de monitoramento:** aplicativos em **R-Shiny**, **Python-Streamlit**, Tableau e Power BI para acompanhar e gerenciar pesquisas médicas com dados coletados no REDCap.
+
+* **Projetos atendidos:** por demanda, via REDCap Brasil, em pesquisas do Hospital Israelita Albert Einstein, da Rede D'Or e do InCor (Instituto do Coração do HC-FMUSP).
 
 ### 🎓 Professor Universitário
 **Docente de Estatística e Matemática Aplicada** | *2010 - Atual*
 
-Há mais de 15 anos, leciono para cursos de **Administração, Marketing, Logística e RH**. 
+Desde 2010, leciono para cursos de **Administração, Marketing, Logística e RH**. 
 
 * **Versatilidade:** Minha atuação docente garante que eu mantenha a habilidade de aplicar a ciência de dados em contextos diversos de negócios, fora do nicho hospitalar.
 
