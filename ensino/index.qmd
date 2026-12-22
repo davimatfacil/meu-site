@@ -39,6 +39,17 @@ A mesma regressão com duas perguntas: explicar um efeito com incerteza ou preve
 :::
 
 ::: {.g-col-12 .g-col-md-6}
+#### [A Acurácia que Engana](acuracia-que-engana.html)
+[📅 jul/2026]{.text-muted .small}
+
+*Métricas | Saúde | Python*
+
+O modelo que não acha nenhum caso de sepse vence com 95% de acurácia. Matriz de confusão, recall, precisão, F1 e MCC com as contas à mão e o scikit-learn.
+
+[Ler artigo →](acuracia-que-engana.html){.btn .btn-outline-primary}
+:::
+
+::: {.g-col-12 .g-col-md-6}
 #### [Variáveis Dummy em Python](variaveis-dummy-em-python.html)
 [📅 abr/2026]{.text-muted .small}
 

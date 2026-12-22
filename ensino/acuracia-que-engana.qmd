@@ -1,0 +1,399 @@
+---
+title: "A Acurácia que Engana: Recall, Precisão, F1 e MCC"
+subtitle: "Quando o modelo que não acerta nenhum caso vence com 95%. Contas à mão e Python, com um exemplo de triagem no pronto-socorro"
+author: "Davi Rocha"
+date: "2026-07-15"
+categories: [Machine Learning, Métricas, Saúde, Python]
+lang: pt-BR
+---
+
+::: {.callout-note}
+## Em resumo
+
+Quando a doença é rara, um modelo que responde sempre "não tem" consegue acurácia alta sem encontrar um único paciente doente. Para escolher um modelo de classificação em saúde, olhe a matriz de confusão e use recall, precisão, F1 e MCC, cada uma respondendo a uma pergunta clínica diferente.
+:::
+
+## Dois modelos para a triagem
+
+Imagine um pronto-socorro que quer um alerta automático de **sepse** na triagem. A ideia é simples: o paciente chega, a enfermagem registra os sinais vitais e o sistema avisa quando o risco parece alto, para a equipe agir mais cedo.
+
+Dois modelos foram testados nos mesmos **1.000 pacientes**. Desses, **50 tinham sepse** de verdade, ou seja, uma prevalência de **5%**. (Os números são inventados para a conta ficar redonda, e não representam nenhum hospital.)
+
+- O **Modelo A** disparou 100 alertas. Acertou 40 dos 50 casos de sepse e deixou passar 10.
+- O **Modelo B** nunca disparou alerta nenhum. Para todo paciente, a resposta foi "sem sepse".
+
+Agora a pergunta que dá nome a este texto: **qual dos dois tem a maior acurácia?**
+
+| Modelo | Acurácia |
+|---|---|
+| A | 93% |
+| B | **95%** |
+
+O Modelo B, que não encontrou nenhum paciente com sepse, ganha. Se a escolha fosse feita só pela acurácia, o pronto-socorro ficaria com um alerta que nunca toca. Vamos entender por que isso acontece e quais métricas contam a história certa.
+
+---
+
+## A matriz de confusão: quatro caixinhas
+
+Toda métrica de classificação nasce de uma tabela 2 × 2 chamada **matriz de confusão**. Nas linhas fica o que o paciente tem de verdade. Nas colunas, o que o modelo disse.
+
+|  | Modelo disse "sepse" | Modelo disse "sem sepse" |
+|---|---|---|
+| **Tem sepse** | Verdadeiro Positivo (VP) | Falso Negativo (FN) |
+| **Não tem sepse** | Falso Positivo (FP) | Verdadeiro Negativo (VN) |
+
+Em palavras de pronto-socorro:
+
+- **VP**: o paciente tem sepse e o alerta tocou. É o acerto que a gente quer.
+- **FN**: o paciente tem sepse e o alerta ficou quieto. É o erro mais perigoso, porque o caso grave passa despercebido.
+- **FP**: o paciente não tem sepse e o alerta tocou. Custa tempo da equipe e, quando se repete muito, gera o famoso "cansaço de alarme".
+- **VN**: o paciente não tem sepse e o alerta ficou quieto. Acerto tranquilo.
+
+Com os números dos dois modelos:
+
+![](imagens/acuracia_matrizes.png){fig-align="center" width="100%"}
+
+Uma conferência rápida que vale sempre fazer: a primeira linha tem que somar o total de doentes, e a segunda, o total de não doentes. No Modelo A, $40 + 10 = 50$ e $60 + 890 = 950$. No Modelo B, $0 + 50 = 50$ e $0 + 950 = 950$. As contas fecham.
+
+---
+
+## Acurácia: a conta e a armadilha
+
+A acurácia é a fração de acertos, contando os dois tipos de acerto:
+
+$$\text{Acurácia} = \frac{VP + VN}{\text{total}}$$
+
+- Modelo A: $\dfrac{40 + 890}{1000} = \dfrac{930}{1000} = 0{,}93$, ou **93%**.
+- Modelo B: $\dfrac{0 + 950}{1000} = \dfrac{950}{1000} = 0{,}95$, ou **95%**.
+
+Repare de onde vêm os 95% do Modelo B: dos 950 pacientes sem sepse. Como eles são a grande maioria, quem acerta todos eles já sai na frente, mesmo errando todos os doentes. A acurácia dá a cada paciente o mesmo peso, então quem manda na conta é o grupo maior.
+
+Daí sai uma regra fácil de guardar. O modelo que responde sempre "não tem" acerta exatamente os não doentes, então:
+
+$$\text{Acurácia do "sempre não"} = 100\% - \text{prevalência}$$
+
+Com prevalência de 5%, ele tem 95%. Com 1%, tem 99%. Quanto mais rara a doença, mais bonito fica o número do modelo que não faz nada.
+
+![](imagens/acuracia_prevalencia.png){fig-align="center" width="100%"}
+
+Por isso, antes de comemorar uma acurácia, pergunte qual é a prevalência. Uma acurácia de 95% numa doença com 5% de prevalência é exatamente o que se consegue sem modelo nenhum.
+
+---
+
+## Recall: dos doentes, quantos eu achei?
+
+O **recall**, que na área de saúde se chama **sensibilidade**, olha só para a primeira linha da matriz, a dos pacientes que têm sepse:
+
+$$\text{Recall} = \frac{VP}{VP + FN}$$
+
+- Modelo A: $\dfrac{40}{40 + 10} = \dfrac{40}{50} = 0{,}80$. De cada 10 pacientes com sepse, o alerta encontra 8.
+- Modelo B: $\dfrac{0}{0 + 50} = \dfrac{0}{50} = 0$. Não encontra ninguém.
+
+Aqui o Modelo B aparece como ele é. Na triagem de sepse, o recall costuma ser a primeira métrica que o médico quer ver, porque cada falso negativo é um paciente grave que esperou mais do que devia.
+
+---
+
+## Precisão: dos alertas, quantos eram verdade?
+
+A **precisão**, que na área de saúde se chama **valor preditivo positivo (VPP)**, olha só para a primeira coluna, a dos pacientes em que o alerta tocou:
+
+$$\text{Precisão} = \frac{VP}{VP + FP}$$
+
+- Modelo A: $\dfrac{40}{40 + 60} = \dfrac{40}{100} = 0{,}40$. De cada 10 alertas, 4 são sepse de verdade e 6 são alarme falso.
+- Modelo B: $\dfrac{0}{0 + 0} = \dfrac{0}{0}$. **Indefinido.**
+
+Por que indefinido? Porque o Modelo B nunca disparou um alerta, então não existe alerta para conferir. É como perguntar a taxa de acerto nos pênaltis de um jogador que nunca bateu um pênalti: a pergunta não tem resposta. O scikit-learn, por convenção, devolve 0 nesse caso e mostra um aviso (dá para controlar isso com o parâmetro `zero_division`).
+
+A precisão é a métrica do plantão. Uma precisão de 40% quer dizer que a equipe vai atender 6 alarmes falsos para cada 4 verdadeiros. Se esse número cair muito, a equipe começa a ignorar o alerta, e aí até o recall bom deixa de ajudar.
+
+---
+
+## O outro lado da matriz: especificidade e VPN
+
+Duas métricas fazem o mesmo papel do recall e da precisão, só que olhando para os pacientes sem sepse:
+
+$$\text{Especificidade} = \frac{VN}{VN + FP} = \frac{890}{890 + 60} = \frac{890}{950} \approx 0{,}937$$
+
+De cada 1.000 pacientes sem sepse, o Modelo A deixa quieto cerca de 937.
+
+$$\text{VPN} = \frac{VN}{VN + FN} = \frac{890}{890 + 10} = \frac{890}{900} \approx 0{,}989$$
+
+O **valor preditivo negativo (VPN)** diz que, quando o alerta fica quieto, em 98,9% das vezes o paciente realmente não tem sepse. Para quem está na triagem, é o número que dá segurança no "pode aguardar".
+
+No Modelo B, a especificidade é $\frac{950}{950} = 1$ (ele nunca dá alarme falso, porque nunca dá alarme nenhum) e o VPN é $\frac{950}{1000} = 0{,}95$, igual à acurácia dele.
+
+---
+
+## F1: juntando precisão e recall num número só
+
+Muitas vezes a gente quer um número único que só fique alto quando precisão **e** recall estão altos juntos. Esse é o **F1**, a média harmônica das duas:
+
+$$F_1 = \frac{2 \times \text{Precisão} \times \text{Recall}}{\text{Precisão} + \text{Recall}}$$
+
+No Modelo A, passo a passo:
+
+- numerador: $2 \times 0{,}40 \times 0{,}80 = 0{,}64$
+- denominador: $0{,}40 + 0{,}80 = 1{,}20$
+- $F_1 = \dfrac{0{,}64}{1{,}20} \approx 0{,}533$
+
+Existe um jeito ainda mais rápido, direto das caixinhas, que dá o mesmo resultado:
+
+$$F_1 = \frac{2\,VP}{2\,VP + FP + FN} = \frac{2 \times 40}{2 \times 40 + 60 + 10} = \frac{80}{150} \approx 0{,}533$$
+
+No Modelo B, essa segunda fórmula dá $\dfrac{0}{0 + 0 + 50} = 0$.
+
+### Por que média harmônica?
+
+Porque ela pune o desequilíbrio. Pense num modelo que dispara um único alerta, acerta, e ignora todos os outros 49 casos. A precisão dele é $\frac{1}{1} = 1$ e o recall é $\frac{1}{50} = 0{,}02$.
+
+- Média comum: $\dfrac{1 + 0{,}02}{2} = 0{,}51$. Parece um modelo razoável.
+- Média harmônica: $\dfrac{2 \times 1 \times 0{,}02}{1 + 0{,}02} = \dfrac{0{,}04}{1{,}02} \approx 0{,}039$. Mostra que ele quase não serve.
+
+A média harmônica fica perto do **menor** dos dois valores, então só sobe quando os dois sobem.
+
+Um detalhe importante: o F1 não usa os verdadeiros negativos. Ele só enxerga a classe que a gente chamou de positiva. Se trocássemos os papéis e chamássemos "sem sepse" de positivo, o F1 do Modelo A seria $\frac{2 \times 890}{2 \times 890 + 10 + 60} = \frac{1780}{1850} \approx 0{,}962$. Mesmo modelo, mesmos acertos, outro número. Por isso, sempre diga qual classe é a positiva quando reportar um F1.
+
+---
+
+## MCC: a métrica que olha as quatro caixinhas
+
+O **coeficiente de correlação de Matthews (MCC)** usa as quatro caixinhas de uma vez:
+
+$$\text{MCC} = \frac{VP \times VN - FP \times FN}{\sqrt{(VP + FP)\,(VP + FN)\,(VN + FP)\,(VN + FN)}}$$
+
+Parece assustador, mas cada pedaço tem significado. O numerador compara os acertos cruzados ($VP \times VN$) com os erros cruzados ($FP \times FN$). Os quatro parênteses do denominador são os totais da matriz: total de alertas, total de doentes, total de não doentes e total de "sem alerta".
+
+No Modelo A, passo a passo:
+
+1. Acertos cruzados: $40 \times 890 = 35.600$
+2. Erros cruzados: $60 \times 10 = 600$
+3. Numerador: $35.600 - 600 = 35.000$
+4. Totais: $VP + FP = 100$, $VP + FN = 50$, $VN + FP = 950$, $VN + FN = 900$
+5. Produto: $100 \times 50 = 5.000$ e $950 \times 900 = 855.000$, então $5.000 \times 855.000 = 4.275.000.000$
+6. Raiz: $\sqrt{4.275.000.000} \approx 65.383$
+
+Uma dica para a raiz sem calculadora científica: tire a raiz de cada pedaço e multiplique, porque $\sqrt{a \times b} = \sqrt{a} \times \sqrt{b}$. Assim, $\sqrt{5.000} \approx 70{,}71$ e $\sqrt{855.000} \approx 924{,}66$, e $70{,}71 \times 924{,}66 \approx 65.383$.
+
+$$\text{MCC} = \frac{35.000}{65.383} \approx 0{,}535$$
+
+Como ler esse número? O MCC vai de **−1 a +1**:
+
+- **+1**: o modelo acerta tudo;
+- **0**: o modelo não é melhor do que um chute;
+- **−1**: o modelo erra tudo (e, curiosamente, bastaria inverter a resposta dele).
+
+O MCC é, na verdade, o **coeficiente de correlação** entre a resposta do modelo e a realidade, quando as duas são codificadas como 0 e 1 (na estatística ele também é chamado de coeficiente phi). Um MCC de 0,535 indica uma associação moderada, bem acima do acaso.
+
+No Modelo B, o numerador é $0 \times 950 - 0 \times 50 = 0$, e o denominador tem o fator $VP + FP = 0$, então a conta vira $\frac{0}{0}$: **indefinido**. O scikit-learn devolve 0 nesse caso, o que faz sentido, porque um modelo que dá sempre a mesma resposta não tem correlação nenhuma com a realidade.
+
+Uma vantagem do MCC sobre o F1: ele é **simétrico**. Se trocarmos os papéis e chamarmos "sem sepse" de positivo, o numerador vira $890 \times 40 - 10 \times 60 = 35.000$, e os quatro totais do denominador são os mesmos, só em outra ordem. O MCC continua 0,535.
+
+---
+
+## O placar final
+
+| Métrica | Pergunta que responde | Modelo A | Modelo B |
+|---|---|---|---|
+| Acurácia | Quantos acertos no total? | 0,930 | **0,950** |
+| Recall (sensibilidade) | Dos doentes, quantos achei? | **0,800** | 0 |
+| Precisão (VPP) | Dos alertas, quantos eram verdade? | **0,400** | indefinida |
+| Especificidade | Dos não doentes, quantos deixei quietos? | 0,937 | **1,000** |
+| VPN | Quando fiquei quieto, acertei quantas? | **0,989** | 0,950 |
+| F1 | Precisão e recall juntos | **0,533** | 0 |
+| MCC | As quatro caixinhas juntas | **0,535** | indefinido (0) |
+
+![](imagens/acuracia_metricas.png){fig-align="center" width="100%"}
+
+A acurácia e a especificidade preferem o Modelo B. Todas as métricas que olham para os pacientes com sepse mostram que ele não serve para a triagem.
+
+---
+
+## No Python, passo a passo
+
+Primeiro, montamos os dados dos dois modelos e conferimos a matriz de confusão. O `labels=[1, 0]` coloca a classe positiva na primeira linha, igual às tabelas deste texto (o padrão do scikit-learn é a ordem crescente, `[0, 1]`, que inverte a posição das caixinhas).
+
+```python
+import numpy as np
+from sklearn.metrics import confusion_matrix
+
+# 1.000 pacientes: 1 = tem sepse, 0 = não tem
+y_real = np.array([1] * 50 + [0] * 950)
+
+# Modelo A: acerta 40 dos 50 casos e dá 60 alarmes falsos
+y_modelo_a = np.array([1] * 40 + [0] * 10 + [1] * 60 + [0] * 890)
+
+# Modelo B: o "preguiçoso", que responde sempre "sem sepse"
+y_modelo_b = np.zeros(1000, dtype=int)
+
+print(confusion_matrix(y_real, y_modelo_a, labels=[1, 0]))
+```
+
+```text
+[[ 40  10]
+ [ 60 890]]
+```
+
+Agora, as mesmas contas que fizemos à mão, numa função. Ela recebe as quatro caixinhas e devolve um dicionário com as métricas. Quando aparece uma divisão por zero, a função devolve `None`, que a gente imprime como "indefinido".
+
+```python
+def metricas(vp, fn, fp, vn):
+    """Calcula as métricas a partir das quatro caixinhas."""
+    def divide(a, b):
+        return a / b if b != 0 else None   # None = indefinido (0/0)
+
+    n = vp + fn + fp + vn
+    precisao = divide(vp, vp + fp)
+    recall = divide(vp, vp + fn)
+    return {
+        "acurácia": (vp + vn) / n,
+        "recall": recall,
+        "precisão": precisao,
+        "especificidade": divide(vn, vn + fp),
+        "VPN": divide(vn, vn + fn),
+        "F1": divide(2 * vp, 2 * vp + fp + fn),
+        "MCC": divide(vp * vn - fp * fn,
+                      ((vp + fp) * (vp + fn) * (vn + fp) * (vn + fn)) ** 0.5),
+    }
+
+for nome, caixinhas in [("Modelo A", (40, 10, 60, 890)),
+                        ("Modelo B", (0, 50, 0, 950))]:
+    print(nome)
+    for metrica, valor in metricas(*caixinhas).items():
+        texto = "indefinido" if valor is None else f"{valor:.3f}"
+        print(f"  {metrica:<15} {texto}")
+```
+
+```text
+Modelo A
+  acurácia        0.930
+  recall          0.800
+  precisão        0.400
+  especificidade  0.937
+  VPN             0.989
+  F1              0.533
+  MCC             0.535
+Modelo B
+  acurácia        0.950
+  recall          0.000
+  precisão        indefinido
+  especificidade  1.000
+  VPN             0.950
+  F1              0.000
+  MCC             indefinido
+```
+
+Algumas coisas de Python que aparecem aqui e valem a pena notar:
+
+- a função `divide` está **dentro** de `metricas`. Ela só existe ali, porque só ali ela é necessária;
+- `** 0.5` é a raiz quadrada, sem precisar importar nada;
+- o `*caixinhas` desempacota a tupla `(40, 10, 60, 890)` nos quatro argumentos `vp, fn, fp, vn`, na ordem;
+- `f"{metrica:<15}"` alinha o texto à esquerda num espaço de 15 caracteres, e `f"{valor:.3f}"` mostra 3 casas decimais.
+
+Para conferir, fazemos as mesmas contas com as funções prontas do scikit-learn. Guardar as funções num dicionário deixa o código curto, e o `lambda` serve para fixar o parâmetro `zero_division=0` nas métricas que podem dar $\frac{0}{0}$.
+
+```python
+from sklearn.metrics import (accuracy_score, precision_score, recall_score,
+                             f1_score, matthews_corrcoef)
+
+funcoes = {
+    "acurácia": accuracy_score,
+    "precisão": lambda y, p: precision_score(y, p, zero_division=0),
+    "recall":   recall_score,
+    "F1":       lambda y, p: f1_score(y, p, zero_division=0),
+    "MCC":      matthews_corrcoef,
+}
+
+print(f"{'':<10}{'Modelo A':>10}{'Modelo B':>10}")
+for nome, f in funcoes.items():
+    print(f"{nome:<10}{f(y_real, y_modelo_a):>10.3f}{f(y_real, y_modelo_b):>10.3f}")
+```
+
+```text
+            Modelo A  Modelo B
+acurácia       0.930     0.950
+precisão       0.400     0.000
+recall         0.800     0.000
+F1             0.533     0.000
+MCC            0.535     0.000
+```
+
+Os números batem com as contas à mão. A única diferença está nos casos indefinidos, em que o scikit-learn usa a convenção de devolver 0.
+
+### O modelo preguiçoso já vem pronto
+
+O scikit-learn tem um "modelo" que faz exatamente o que o Modelo B faz: o `DummyClassifier`. Com `strategy="most_frequent"`, ele aprende qual é a classe mais comum no treino e responde sempre ela, sem olhar para os dados do paciente.
+
+```python
+from sklearn.dummy import DummyClassifier
+
+X = np.zeros((1000, 1))           # nenhuma informação sobre o paciente
+preguicoso = DummyClassifier(strategy="most_frequent")
+preguicoso.fit(X, y_real)
+y_prev = preguicoso.predict(X)
+
+print("acurácia:", accuracy_score(y_real, y_prev))
+print("recall  :", recall_score(y_real, y_prev))
+```
+
+```text
+acurácia: 0.95
+recall  : 0.0
+```
+
+Esse é um bom hábito para qualquer projeto: rodar o `DummyClassifier` primeiro e guardar as métricas dele como **linha de base**. Um modelo de verdade só merece atenção se passar dela com folga nas métricas que importam para o problema.
+
+---
+
+## Então, qual métrica usar?
+
+A escolha depende do custo de cada erro, e quem conhece esse custo é a equipe clínica. Algumas perguntas ajudam a conversa:
+
+- **Perder um caso é grave?** Olhe primeiro o **recall**. Em sepse, num exame de rastreamento ou na triagem de um câncer, ele costuma vir na frente.
+- **Alarme falso tem custo alto?** Olhe a **precisão**. Exames invasivos, isolamento de paciente ou excesso de alertas para a mesma equipe são exemplos.
+- **Precisa de um número só para comparar modelos?** O **MCC** é uma boa escolha, porque usa as quatro caixinhas e não muda quando se troca a classe positiva. O F1 também serve quando o foco é só a classe positiva.
+- **Vai apresentar para alguém?** Mostre a **matriz de confusão** e a **prevalência**. Com essas duas informações, qualquer pessoa consegue refazer todas as contas deste texto.
+
+Dois cuidados finais. O primeiro: todas essas métricas dependem do **limiar** que transforma a probabilidade do modelo em "alerta sim" ou "alerta não". Baixar o limiar costuma aumentar o recall e diminuir a precisão, e a escolha desse ponto também é uma decisão clínica. O segundo: as métricas só valem quando calculadas em pacientes que o modelo **não viu no treino**, e com variáveis que estariam disponíveis no momento da triagem. Uma variável que só aparece depois do diagnóstico (por exemplo, um exame pedido porque o médico já suspeitou de sepse) deixa qualquer métrica bonita e o modelo inútil.
+
+---
+
+## Exercícios
+
+Use a mesma triagem de 1.000 pacientes, com 50 casos de sepse.
+
+**1.** Um Modelo C disparou 195 alertas e acertou 45 dos 50 casos. Monte a matriz de confusão e calcule a acurácia, o recall e a precisão.
+
+**2.** Ainda no Modelo C, calcule o F1 pela fórmula das caixinhas. Ele ficou maior ou menor que o do Modelo A? Por quê?
+
+**3.** Numa clínica em que a doença tem prevalência de 2%, qual é a acurácia de um modelo que responde sempre "não tem"? Qual é o recall dele?
+
+**4.** Explique, com suas palavras, por que a precisão do Modelo B é indefinida e por que o recall dele é zero.
+
+::: {.callout-note collapse="true"}
+## Gabarito (clique para abrir)
+
+**1.** VP = 45, FN = 50 − 45 = 5, FP = 195 − 45 = 150, VN = 950 − 150 = 800. Conferência: $45 + 5 + 150 + 800 = 1000$. Acurácia: $\frac{45 + 800}{1000} = 0{,}845$. Recall: $\frac{45}{50} = 0{,}90$. Precisão: $\frac{45}{195} \approx 0{,}231$.
+
+**2.** $F_1 = \frac{2 \times 45}{2 \times 45 + 150 + 5} = \frac{90}{245} \approx 0{,}367$, menor que os 0,533 do Modelo A. O Modelo C acha mais casos (recall 0,90), mas a precisão caiu para 0,231, e a média harmônica fica perto do menor valor. Para conferir, o MCC dele é $\frac{45 \times 800 - 150 \times 5}{\sqrt{195 \times 50 \times 950 \times 805}} = \frac{35.250}{\approx 86.351} \approx 0{,}408$, também abaixo do Modelo A.
+
+**3.** Acurácia $= 100\% - 2\% = 98\%$. O recall é 0, porque ele não encontra nenhum doente.
+
+**4.** A precisão divide os acertos pelos alertas disparados. O Modelo B não disparou nenhum, então a conta vira $\frac{0}{0}$, que não tem resultado. O recall divide os acertos pelos doentes que existem. Existem 50 doentes e ele achou 0, então a conta é $\frac{0}{50} = 0$, que é um número bem definido.
+:::
+
+---
+
+## Para fechar
+
+1. A **matriz de confusão** é o ponto de partida. Toda métrica sai das quatro caixinhas.
+2. A **acurácia** é dominada pela classe maior. O modelo que responde sempre "não tem" chega a $100\% - \text{prevalência}$ sem achar ninguém.
+3. O **recall** responde "dos doentes, quantos achei?" e a **precisão** responde "dos alertas, quantos eram verdade?".
+4. O **F1** junta as duas com uma média harmônica e só sobe quando as duas sobem.
+5. O **MCC** usa as quatro caixinhas, vai de −1 a +1, vale 0 para um chute e não muda quando se troca a classe positiva.
+6. Antes de qualquer modelo, rode a **linha de base** com o `DummyClassifier`.
+
+Se você trabalha com modelos de classificação em saúde e quer conversar sobre a escolha das métricas do seu projeto, [me mande uma mensagem](../contato.html).
+
+---
+
+*Referências: B. W. Matthews (1975), "Comparison of the predicted and observed secondary structure of T4 phage lysozyme", Biochimica et Biophysica Acta, 405(2). D. Chicco e G. Jurman (2020), "The advantages of the Matthews correlation coefficient (MCC) over F1 score and accuracy in binary classification evaluation", BMC Genomics, 21(6). T. Saito e M. Rehmsmeier (2015), "The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets", PLOS ONE, 10(3). Documentação do scikit-learn, guia do usuário, seção "Metrics and scoring: quantifying the quality of predictions". Todos os números deste artigo são inventados para fins didáticos.*
