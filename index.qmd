@@ -1,94 +1,99 @@
 ---
 title: "Davi Rocha"
-subtitle: "Especialista em Dados | Matemático | Professor"
-description: "Cientista de dados e professor universitário. Consultoria estatística, dashboards em R-Shiny e Streamlit, IA em saúde e aulas de Matemática e Estatística."
+subtitle: "Estatística e machine learning para quem precisa decidir com dados"
+description: "Davi Rocha, cientista de dados e estatístico: consultoria estatística, dashboards em R-Shiny e Streamlit e modelos de machine learning, explicados para quem vai decidir."
 page-layout: full
+toc: false
 ---
 
+::: {.hero-ensino}
+[Sou cientista de dados no [Hospital das Clínicas da FMUSP](https://www.hc.fm.usp.br/) e na [4Research](https://www.4research.com.br/), e professor de Estatística desde 2010. Monto a análise, o painel ou o modelo e explico o resultado para quem vai decidir.]{.lead}
 
-
-## Olá! 👋
-
-Sou **Cientista de Dados** e **Professor Universitário**, com uma trajetória de 24 anos dedicada à Matemática. Atualmente, aplico Inteligência Artificial e Data Science no [Hospital das Clínicas da FMUSP](https://www.hc.fm.usp.br/) e na [4Research](https://www.4research.com.br/) atuando na fronteira entre a tecnologia e a saúde.
-
-Minha paixão é transformar dados complexos em soluções inteligentes e compartilhar esse conhecimento. Desde 2010, leciono Estatística e Matemática no ensino superior, unindo o rigor acadêmico à prática de mercado para solucionar desafios em diversos setores.
-
-### Atuação
-
-🏥 Inteligência Artificial & ML em Saúde: Desenvolvo modelos de Machine Learning e análises preditivas para apoiar decisões clínicas e administrativas.
-
-📈 Estatística: Modelagem estatística e análise descritiva e inferencial de dados de pesquisas.
-
-📊 Dashboards & Visualização: Criação de painéis interativos para monitoramento de indicadores hospitalares.
-
-💻 Desenvolvimento: Aplicações R-Shiny e Streamlit para qualidade de dados e monitoramento de pesquisa clínica, além de painéis em Tableau.
-
-🎓 Ensino: Formação de novos profissionais que possam usar matemática e estatística cumprindo seu papel na sociedade.
-
-### Formação
-
-- 🎓 **Mestre em Matemática Aplicada - USP**
-- 🎓 **Bacharel em Matemática - UNESP**
-
----
-
-## Projetos em Destaque
-
-:::{.grid}
-
-:::{.g-col-12 .g-col-md-6}
-### Sistema de Monitoramento Hospitalar
-Dashboard interativo para acompanhamento de fluxo de pacientes e indicadores operacionais do HCFMUSP.
-
-**Tecnologias:** R-Shiny, Vertica
-:::
-
-:::{.g-col-12 .g-col-md-6}
-### Modelos Preditivos em Saúde
-Desenvolvimento de modelos de Machine Learning para análise de dados clínicos e predição de desfechos.
-
-**Tecnologias:** Python, R
-:::
-
+[Conversar sobre um projeto](contato.html?assunto=consultoria){.btn .btn-success .btn-lg}
+[Ver os casos](projetos/index.qmd){.btn .btn-outline-primary .btn-lg}
 :::
 
 ---
 
-## Tecnologias
+## O que eu faço
 
-### Linguagens & Frameworks
+::: {.grid}
 
-![R](https://img.shields.io/badge/R-276DC3?style=for-the-badge&logo=r&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=postgresql&logoColor=white)
+::: {.g-col-12 .g-col-md-4}
+### 📈 Consultoria estatística
+Planejamento da análise, modelagem e interpretação para artigos, teses e relatórios.
 
-### Desenvolvimento de Apps
+*Regressão, GLMM, análise de sobrevivência e séries temporais*
+:::
 
-![Shiny](https://img.shields.io/badge/Shiny-3C8DBC?style=for-the-badge&logo=rstudio&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+::: {.g-col-12 .g-col-md-4}
+### 📊 Dashboards e aplicações
+Painéis para acompanhar indicadores e apoiar decisões, ligados ao banco de dados.
 
-### Bancos de Dados
+*R-Shiny, Streamlit, REDCap, Vertica e Oracle*
+:::
 
-![Vertica](https://img.shields.io/badge/Vertica-0E4C92?style=for-the-badge&logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAOCAYAAAAfSC3RAAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAA&logoColor=white)
-![Oracle](https://img.shields.io/badge/Oracle-F80000?style=for-the-badge&logo=oracle&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
+::: {.g-col-12 .g-col-md-4}
+### 🤖 Machine learning e IA
+Modelos preditivos validados e pensados para uso prático, sem vazamento de dados.
 
-### Ferramentas
+*Python, R, LLMs e RAG*
+:::
 
-![Tableau](https://img.shields.io/badge/Tableau-E97627?style=for-the-badge&logo=tableau&logoColor=white)
-![REDCap](https://img.shields.io/badge/REDCap-8B0000?style=for-the-badge&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
+:::
+
+[Ver os serviços em detalhe](servicos.qmd)
 
 ---
 
-## Entre em Contato
+## Casos
 
-Interessado em consultoria estatística, desenvolvimento de dashboards ou projetos de Data Science em saúde?
+::: {.grid}
 
-[Ver serviços](servicos.qmd){.btn .btn-success .btn-lg}
-[Enviar mensagem](contato.qmd){.btn .btn-outline-primary .btn-lg}
+::: {.g-col-12 .g-col-md-4}
+### Quatro hospitais empatados em 70%
+**Pergunta:** Os hospitais aparecem iguais no ranking. Merecem o mesmo plano de ação?
 
-📧 [davimatfacil@gmail.com](mailto:davimatfacil@gmail.com)  
-💼 [LinkedIn](https://www.linkedin.com/in/davi-rocha-27a24b33/)  
-🐙 [GitHub](https://github.com/davimatfacil)
+**Método:** k-means feito à mão, silhueta e padronização, com o código em Python.
+
+**O que muda na decisão:** Grupos com trajetórias diferentes pedem planos diferentes, mesmo com a mesma nota.
+
+[Ver o caso →](projetos/kmeans-hospitais.html){.btn .btn-outline-primary}
+:::
+
+::: {.g-col-12 .g-col-md-4}
+### Quando o total conta a história errada
+**Pergunta:** Um hospital pode ser melhor em cada grupo de pacientes e parecer pior no total?
+
+**Método:** Confundimento com DAG, padronização e regressão logística ajustada, simulada em R.
+
+**O que muda na decisão:** Indicadores só podem ser comparados depois de ajustados pelo perfil dos pacientes.
+
+[Ver o caso →](projetos/paradoxo-de-simpson.html){.btn .btn-outline-primary}
+:::
+
+::: {.g-col-12 .g-col-md-4}
+### Pressão arterial por idade e gênero
+**Pergunta:** Quanto da pressão arterial se explica pela idade e quanto pelo gênero?
+
+**Método:** Regressão de inclinações paralelas, comparação de modelos e análise de resíduos em R.
+
+**O que muda na decisão:** Idade e gênero entram juntos no modelo, e cada coeficiente ganha uma leitura prática, com as limitações à vista.
+
+[Ver o caso →](projetos/regressao-parallel-slopes.html){.btn .btn-outline-primary}
+:::
+
+:::
+
+
+---
+
+## Como funciona
+
+1. **Conversa inicial gratuita:** você conta o problema e o que precisa decidir.
+2. **Proposta:** escopo, prazo e investimento definidos antes de começar.
+3. **Entrega:** resultados explicados em linguagem clara, com o código ou o painel funcionando.
+4. **Acompanhamento:** dúvidas e ajustes depois da entrega.
+
+[Enviar mensagem](contato.html?assunto=consultoria){.btn .btn-success .btn-lg}
+[LinkedIn](https://www.linkedin.com/in/davi-rocha-27a24b33/){.btn .btn-outline-primary .btn-lg target="_blank"}

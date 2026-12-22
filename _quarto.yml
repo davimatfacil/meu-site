@@ -2,9 +2,12 @@ project:
   type: website
   output-dir: docs
 
+execute:
+  freeze: auto   # cada página roda o código uma vez; só roda de novo se o .qmd mudar
+
 website:
   title: "Davi Rocha"
-  description: "Cientista de dados e professor: consultoria estatística, dashboards (R-Shiny/Streamlit), IA em saúde e aulas de Matemática e Estatística."
+  description: "Cientista de dados e estatístico: consultoria estatística, dashboards (R-Shiny/Streamlit) e machine learning."
   # site-url é necessário para o Quarto gerar links absolutos nas prévias (og:url, og:image)
   site-url: "https://davimatfacil.github.io/meu-site"
   # prévia do link no WhatsApp, LinkedIn, Facebook e X
@@ -20,14 +23,12 @@ website:
         text: Início
       - href: servicos.qmd
         text: Serviços
+      - href: projetos/index.qmd
+        text: Casos
+      - href: ensino/index.qmd
+        text: Artigos
       - href: about.qmd
         text: Sobre
-      - href: projetos/index.qmd
-        text: Projetos
-      - href: ensino/index.qmd
-        text: Ensino
-      - href: jogos/index.qmd
-        text: Jogos
       - href: contato.qmd
         text: Contato
     right:
@@ -41,7 +42,8 @@ website:
         href: mailto:davimatfacil@gmail.com
 
   page-footer:
-    center: "© 2026 Davi Rocha | Professor e Data Scientist"
+    left: "© 2026 Davi Rocha | Estatística e Machine Learning"
+    right: "Também ensino matemática e escrevo sobre fé e ciência: [site Prof. Davi Rocha](https://davimatfacil.github.io/prof-davi-rocha/)"
 
 format:
   html:

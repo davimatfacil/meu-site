@@ -57,6 +57,8 @@ Há mais de 15 anos, leciono para cursos de **Administração, Marketing, Logís
 
 * **Mentoria:** Foco na formação de profissionais capazes de interpretar dados para além das ferramentas.
 
+* **Materiais de aula:** artigos de matemática, Fé e Ciência e jogos educativos ficam no site [Prof. Davi Rocha](https://davimatfacil.github.io/prof-davi-rocha/).
+
 ---
 
 ## Competências Técnicas
@@ -90,4 +92,4 @@ Estou disponível para colaborações em projetos de IA, consultoria estatístic
 🐙 **GitHub:** [github.com/davimatfacil](https://github.com/davimatfacil)
 
 ---
-*Última atualização: Outubro de 2026*
+*Última atualização: Dezembro de 2026*

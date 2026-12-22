@@ -1,7 +1,7 @@
 ---
 title: "Fale comigo"
 subtitle: "Conte o que você precisa e eu respondo por e-mail"
-description: "Envie uma mensagem para Davi Rocha: consultoria estatística, dashboards, projetos de dados e aulas de Matemática e Estatística."
+description: "Envie uma mensagem para Davi Rocha: consultoria estatística, dashboards e projetos de machine learning."
 toc: false
 ---
 
@@ -37,8 +37,6 @@ toc: false
       <option value="Consultoria estatística">Consultoria estatística</option>
       <option value="Dashboards e aplicações">Dashboards e aplicações</option>
       <option value="Machine Learning e IA">Machine Learning e IA</option>
-      <option value="Aulas particulares">Aulas particulares</option>
-      <option value="Site ou portfólio">Site ou portfólio</option>
       <option value="Outro assunto">Outro assunto</option>
     </select>
   </div>
@@ -51,6 +49,7 @@ toc: false
   <button id="enviar" type="submit" class="btn btn-success btn-lg">Enviar mensagem</button>
   <p id="status" role="status" aria-live="polite" class="fw-bold mt-3 mb-1"></p>
   <p class="text-muted small">Seu nome e e-mail são usados só para eu responder.</p>
+  <p class="small">Procura aulas particulares? Elas ficam no site <a href="https://davimatfacil.github.io/prof-davi-rocha/aulas.html">Prof. Davi Rocha</a>.</p>
 </form>
 
 <script>

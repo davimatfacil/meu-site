@@ -207,7 +207,7 @@ Agora o modelo é $\text{vendas} = a + b \cdot \text{Masculino}$, e a conta tem 
 
 $$30 + b = 24$$
 
-Para deixar o $b$ sozinho, **subtraímos 30 dos dois lados** (a ideia da balança, que explico com calma no artigo [Oferta e Demanda Linear](oferta-e-demanda-linear.html)):
+Para deixar o $b$ sozinho, **subtraímos 30 dos dois lados** (a ideia da balança, que explico com calma no artigo [Oferta e Demanda Linear](https://davimatfacil.github.io/prof-davi-rocha/matematica/oferta-e-demanda-linear.html)):
 
 $$30 + b - 30 = 24 - 30$$
 

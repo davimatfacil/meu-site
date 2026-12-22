@@ -2,31 +2,31 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://davimatfacil.github.io/meu-site/index.html</loc>
-    <lastmod>2026-10-29T18:36:58.726Z</lastmod>
+    <lastmod>2026-12-22T13:29:04.109Z</lastmod>
   </url>
   <url>
     <loc>https://davimatfacil.github.io/meu-site/servicos.html</loc>
-    <lastmod>2026-10-29T18:36:58.730Z</lastmod>
+    <lastmod>2026-12-22T13:29:04.110Z</lastmod>
   </url>
   <url>
     <loc>https://davimatfacil.github.io/meu-site/contato.html</loc>
-    <lastmod>2026-10-29T18:36:58.717Z</lastmod>
+    <lastmod>2026-12-22T13:29:04.111Z</lastmod>
   </url>
   <url>
     <loc>https://davimatfacil.github.io/meu-site/about.html</loc>
-    <lastmod>2026-10-29T18:36:58.717Z</lastmod>
+    <lastmod>2026-12-22T13:29:04.111Z</lastmod>
   </url>
   <url>
     <loc>https://davimatfacil.github.io/meu-site/ensino/index.html</loc>
-    <lastmod>2026-12-19T20:51:47.997Z</lastmod>
+    <lastmod>2026-12-22T13:29:04.110Z</lastmod>
   </url>
   <url>
     <loc>https://davimatfacil.github.io/meu-site/projetos/index.html</loc>
-    <lastmod>2026-12-15T11:25:47.269Z</lastmod>
+    <lastmod>2026-12-22T13:29:04.110Z</lastmod>
   </url>
   <url>
     <loc>https://davimatfacil.github.io/meu-site/jogos/index.html</loc>
-    <lastmod>2026-12-03T17:05:21.096Z</lastmod>
+    <lastmod>2026-12-22T13:29:04.111Z</lastmod>
   </url>
   <url>
     <loc>https://davimatfacil.github.io/meu-site/projetos/paradoxo-de-simpson.html</loc>
@@ -42,22 +42,34 @@
   </url>
   <url>
     <loc>https://davimatfacil.github.io/meu-site/ensino/comparando-numeros-naturais.html</loc>
-    <lastmod>2026-12-16T16:54:39.567Z</lastmod>
+    <lastmod>2026-12-22T13:29:04.111Z</lastmod>
   </url>
   <url>
     <loc>https://davimatfacil.github.io/meu-site/ensino/inferencia-vs-machine-learning.html</loc>
-    <lastmod>2026-12-17T23:12:49.088Z</lastmod>
+    <lastmod>2026-12-22T00:30:47.872Z</lastmod>
   </url>
   <url>
     <loc>https://davimatfacil.github.io/meu-site/ensino/problema-do-aniversario.html</loc>
-    <lastmod>2026-12-18T19:16:20.017Z</lastmod>
+    <lastmod>2026-12-22T13:29:04.111Z</lastmod>
   </url>
   <url>
     <loc>https://davimatfacil.github.io/meu-site/ensino/oferta-e-demanda-linear.html</loc>
-    <lastmod>2026-12-18T20:18:13.114Z</lastmod>
+    <lastmod>2026-12-22T13:29:04.111Z</lastmod>
   </url>
   <url>
     <loc>https://davimatfacil.github.io/meu-site/ensino/variaveis-dummy-em-python.html</loc>
-    <lastmod>2026-12-20T01:12:03.439Z</lastmod>
+    <lastmod>2026-12-22T13:29:04.111Z</lastmod>
+  </url>
+  <url>
+    <loc>https://davimatfacil.github.io/meu-site/projetos/arquivo.html</loc>
+    <lastmod>2026-12-22T13:29:04.110Z</lastmod>
+  </url>
+  <url>
+    <loc>https://davimatfacil.github.io/meu-site/ensino/galinheiro-de-descartes.html</loc>
+    <lastmod>2026-12-22T13:29:04.111Z</lastmod>
+  </url>
+  <url>
+    <loc>https://davimatfacil.github.io/meu-site/ensino/numeros-primos-atomos-e-criacao.html</loc>
+    <lastmod>2026-12-22T13:29:04.111Z</lastmod>
   </url>
 </urlset>

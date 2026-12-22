@@ -1,410 +1,51 @@
 ---
-title: "Projetos"
-description: "Portfólio de aplicações interativas, análises e estudos em Data Science & IA"
+title: "Casos"
+description: "Análises completas e reproduzíveis de Davi Rocha, no formato pergunta, método e decisão"
+toc: false
 ---
 
-## 📊 Projetos de Data Science
-
-::: {.callout-note}
-## 🔬 Análises Completas & Reproduzíveis
-Projetos de Data Science com código executável, análises detalhadas e interpretações clínicas/práticas.
-:::
-
-::: {.grid}
-
-::: {.g-col-12 .g-col-md-6}
-### Regressão de Inclinações Paralelas
-**Predição de Pressão Arterial por Idade e Gênero**
-
-Análise estatística completa aplicando parallel slopes regression para modelar a relação entre idade, gênero e pressão arterial. Inclui análise exploratória, comparação de modelos, validação e interpretações clínicas.
-
-**Técnicas aplicadas:**
-- Regressão linear múltipla
-- Parallel slopes regression
-- Análise de resíduos
-- Validação estatística
-- Visualizações com ggplot2
-
-**Tecnologias:** R, tidyverse, broom, moderndive
-
-[Ver Análise Completa →](regressao-parallel-slopes.html){.btn .btn-info}
-:::
-
-::: {.g-col-12 .g-col-md-6}
-### k-means na prática
-**Quatro hospitais empatados em 70%. Merecem o mesmo plano de ação?**
-
-Como a clusterização separa hospitais que parecem iguais no ranking, olhando o caminho e não só o ponto de chegada. O k-means feito à mão com 6 hospitais fictícios, a silhueta calculada passo a passo e o código em Python que confirma k = 3.
-
-**Técnicas aplicadas:**
-- Clusterização k-means
-- Distância euclidiana e padronização
-- Coeficiente de silhueta
-- Método do cotovelo
-- Checagem de vazamento de dados
-
-**Tecnologias:** Python, scikit-learn, matplotlib
-
-[Ver Análise Completa →](kmeans-hospitais.html){.btn .btn-info}
-:::
-
-::: {.g-col-12 .g-col-md-6}
-### Paradoxo de Simpson
-**Quando o total conta a história errada**
-
-Por que um hospital (ou tratamento) pode ser melhor em cada grupo de pacientes e, mesmo assim, parecer pior no total. Exemplo feito à mão com os dados clássicos dos cálculos renais, simulação em R com o efeito verdadeiro conhecido e lições para indicadores hospitalares.
-
-**Técnicas aplicadas:**
-- Confundimento e DAG
-- Padronização (ajuste direto)
-- Regressão logística bruta vs ajustada
-- Simulação com efeito conhecido
-- Checagem de vazamento de dados
-
-**Tecnologias:** R, ggplot2
-
-[Ver Análise Completa →](paradoxo-de-simpson.html){.btn .btn-info}
-:::
-
-:::
-
----
-
-::: {.callout-tip}
-## 🚀 Aplicações Interativas
-Experimente as aplicações web que desenvolvi. Todas são interativas e funcionais!
-:::
-
----
-
-## 🎯 Apps Shiny (R)
-
-::: {.grid}
-
-::: {.g-col-12 .g-col-md-6}
-### DEA Analyzer
-**Análise Envoltória de Dados (DEA)**
-
-Aplicativo completo para análise de eficiência de DMUs. Permite entrada customizada de dados, cálculo de scores DEA e recomendações de benchmarking.
-
-**Funcionalidades:**
-- Entrada dinâmica de inputs/outputs
-- Cálculo automático de eficiência
-- Visualizações gráficas
-- Recomendações de melhoria
-
-[Experimentar App →](https://davirocha.shinyapps.io/top_DEA/){.btn .btn-success}
-:::
-
-::: {.g-col-12 .g-col-md-6}
-### Regressão Linear Interativa
-**PIB vs Expectativa de Vida**
-
-App demonstrativo de análise de regressão linear com dados reais. Explore a correlação entre indicadores econômicos e de saúde.
-
-**Funcionalidades:**
-- Visualização interativa de dados
-- Análise de regressão em tempo real
-- Interpretação de resultados
-
-[Experimentar App →](https://davirocha.shinyapps.io/app_regressao_linear/){.btn .btn-success}
-:::
-
-:::
-
----
-
-## 🐍 Apps Streamlit (Python)
-
-::: {.grid}
-
-::: {.g-col-12 .g-col-md-6}
-### Monitor de Fraudes
-**Sistema de Detecção de Anomalias**
-
-Aplicação para identificação de padrões suspeitos em transações financeiras usando técnicas de Machine Learning.
-
-[Experimentar App →](https://encontrafraude.streamlit.app/){.btn .btn-success}
-:::
-
-::: {.g-col-12 .g-col-md-6}
-### Previsão de Consumo Energético
-**Séries Temporais & Forecasting**
-
-Análise e previsão de consumo de energia elétrica.
-
-**Funcionalidades:**
-- Aba de dados e KPIs
-- Aba de previsões
-- Visualizações interativas
-
-[Experimentar App →](https://app-model-energy.streamlit.app/){.btn .btn-success}
-:::
-
-::: {.g-col-12 .g-col-md-6}
-### Simulador de Financiamento Imobiliário
-**Calculadora SAC vs Price**
-
-Ferramenta prática para comparação de sistemas de amortização e planejamento de financiamento.
-
-[Experimentar App →](https://davisimulafinanciamovel.streamlit.app/){.btn .btn-success}
-:::
-
-::: {.g-col-12 .g-col-md-6}
-### Gerador de Petições
-**Automação com Python**
-
-Demonstração de automação de documentos jurídicos usando processamento de texto em Python.
-
-[Experimentar App →](https://geradorpeticao.streamlit.app/){.btn .btn-success}
-:::
-
-:::
-
----
-
-## 🤖 Inteligência Artificial & LLMs
-
-::: {.callout-note}
-## Conteúdos Avançados em IA
-Materiais didáticos sobre IA Generativa, LLMs e aplicações práticas.
-:::
-
-::: {.grid}
-
-::: {.g-col-12 .g-col-md-6}
-### Curso: IA na Saúde (HCFMUSP)
-**Apresentação oficial no HCX**
-
-Material completo do curso ministrado na escola do Hospital das Clínicas. Aborda aplicações práticas de IA Generativa no contexto de saúde, casos de uso, limitações e considerações éticas.
-
-**Tópicos:** Fundamentos de LLMs, Prompt Engineering, Aplicações clínicas, RAG, Fine-tuning
-
-[Acessar Curso →](https://davimatfacil.github.io/ia-saude-apresentacao/){.btn .btn-info}
-:::
-
-::: {.g-col-12 .g-col-md-6}
-### Agentes de IA
-**Teoria e Prática**
-
-Introdução ao conceito de agentes autônomos em IA. Inclui explicação conceitual e exemplo prático de implementação de agente simulado.
-
-**Conteúdo:** Definição de agentes, arquiteturas, frameworks, exemplo interativo
-
-[Explorar Conteúdo →](https://davimatfacil.github.io/agentes_de_ia/){.btn .btn-info}
-:::
-
-::: {.g-col-12 .g-col-md-6}
-### Fundamentos para Apps de IA
-**Desenvolvimento Seguro e Responsável**
-
-Guia completo sobre pré-requisitos técnicos e conceituais para criar aplicações de IA robustas. Cobre desde fundamentos até tópicos avançados como guardrails e segurança.
-
-**Tópicos:** Arquitetura de LLMs, Guardrails, Segurança, Boas práticas, Casos de uso
-
-[Ler Guia →](https://davimatfacil.github.io/fundamentos_sao_importantes_ia/){.btn .btn-info}
-:::
-
-::: {.g-col-12 .g-col-md-6}
-### Model Context Protocol (MCP)
-**Protocolo Emergente da Anthropic**
-
-Explicação do MCP, protocolo que permite LLMs se conectarem a fontes de dados externas de forma padronizada. Essencial para criar aplicações de IA que interagem com sistemas corporativos.
-
-**Relevância:** Integração de dados, Extensibilidade, Padrão da indústria
-
-[Entender MCP →](https://davimatfacil.github.io/Mcp_IA/){.btn .btn-info}
-:::
-
-:::
-
----
-
-## 📚 Estudos & Análises (RPubs)
-
-### 🤖 Machine Learning & Algoritmos
+Cada caso usa dados fictícios ou públicos e mostra o caminho inteiro: a pergunta de quem decide, o método com a conta à mão, o código que reproduz tudo e a checagem de vazamento de dados.
 
 ::: {.grid}
 
 ::: {.g-col-12 .g-col-md-4}
-**K-Nearest Neighbors (KNN)**
+### Quatro hospitais empatados em 70%
+**Pergunta:** Os hospitais aparecem iguais no ranking. Merecem o mesmo plano de ação?
 
-Implementação didática do algoritmo KNN em R.
+**Método:** k-means feito à mão, silhueta e padronização, com o código em Python.
 
-[Ver Estudo →](https://rpubs.com/davimat/knn_no_r){.btn .btn-primary .btn-sm}
+**O que muda na decisão:** Grupos com trajetórias diferentes pedem planos diferentes, mesmo com a mesma nota.
+
+[Ver o caso →](kmeans-hospitais.html){.btn .btn-outline-primary}
 :::
 
 ::: {.g-col-12 .g-col-md-4}
-**Gradient Descent**
+### Quando o total conta a história errada
+**Pergunta:** Um hospital pode ser melhor em cada grupo de pacientes e parecer pior no total?
 
-Explicação visual do método do gradiente descendente.
+**Método:** Confundimento com DAG, padronização e regressão logística ajustada, simulada em R.
 
-[Ver Estudo →](https://rpubs.com/davimat/gradient_descent){.btn .btn-primary .btn-sm}
+**O que muda na decisão:** Indicadores só podem ser comparados depois de ajustados pelo perfil dos pacientes.
+
+[Ver o caso →](paradoxo-de-simpson.html){.btn .btn-outline-primary}
 :::
 
 ::: {.g-col-12 .g-col-md-4}
-**Classes Desbalanceadas**
+### Pressão arterial por idade e gênero
+**Pergunta:** Quanto da pressão arterial se explica pela idade e quanto pelo gênero?
 
-Técnicas para datasets desbalanceados com Naive Bayes.
+**Método:** Regressão de inclinações paralelas, comparação de modelos e análise de resíduos em R.
 
-[Ver Estudo →](https://rpubs.com/davimat/desbalanceadas_naive){.btn .btn-primary .btn-sm}
+**O que muda na decisão:** Idade e gênero entram juntos no modelo, e cada coeficiente ganha uma leitura prática, com as limitações à vista.
+
+[Ver o caso →](regressao-parallel-slopes.html){.btn .btn-outline-primary}
 :::
 
 :::
 
-### 🏥 Estatística & Healthcare
-
-::: {.grid}
-
-::: {.g-col-12 .g-col-md-4}
-**Estatística Salva Vidas**
-
-Caso histórico: análise estatística da higienização das mãos.
-
-[Ver Estudo →](https://rpubs.com/davimat/estat_lavar_maos){.btn .btn-primary .btn-sm}
-:::
-
-::: {.g-col-12 .g-col-md-4}
-**Análise de Sobrevivência**
-
-Curva de Kaplan-Meier explicada.
-
-[Ver Estudo →](https://rpubs.com/davimat/conceito_kaplan_meier){.btn .btn-primary .btn-sm}
-:::
-
-::: {.g-col-12 .g-col-md-4}
-**Fluxos Hospitalares**
-
-Simulação de análise operacional.
-
-[Ver Estudo →](https://rpubs.com/davimat/fluxos_instituto){.btn .btn-primary .btn-sm}
-:::
-
-:::
-
-### 📊 Data Science Fundamentals
-
-::: {.grid}
-
-::: {.g-col-12 .g-col-md-4}
-**Quarteto de Anscombe**
-
-Por que visualização é essencial.
-
-[Ver Estudo →](https://rpubs.com/davimat/importa_visualizar){.btn .btn-primary .btn-sm}
-:::
-
-::: {.g-col-12 .g-col-md-4}
-**Preparação de Dados**
-
-Pipeline de limpeza e transformação.
-
-[Ver Estudo →](https://rpubs.com/davimat/prepara_dados){.btn .btn-primary .btn-sm}
-:::
-
-::: {.g-col-12 .g-col-md-4}
-**MAPE**
-
-Métricas de erro em modelos preditivos.
-
-[Ver Estudo →](https://rpubs.com/davimat/mape){.btn .btn-primary .btn-sm}
-:::
-
-:::
 
 ---
 
-## 🔗 Mais Conteúdo
+Aplicações interativas, materiais de IA e estudos no RPubs estão no [arquivo de projetos](arquivo.qmd).
 
-::: {.grid}
-
-::: {.g-col-12 .g-col-md-6}
-### 📖 RPubs Profile
-Biblioteca completa de análises e tutoriais em R.
-
-[Visitar Perfil →](https://rpubs.com/davimat){.btn .btn-outline-primary}
-:::
-
-::: {.g-col-12 .g-col-md-6}
-### 🎥 Canal YouTube
-Aulas de Matemática, Estatística e Programação.
-
-[Assistir Vídeos →](https://www.youtube.com/@DaviRocha_ML){.btn .btn-outline-danger}
-:::
-
-:::
-
----
-
-## 💼 Desenvolvimento de Sites & Dashboards
-
-::: {.callout-important icon=false}
-## 🌐 Gostou deste site?
-
-Este portfólio foi desenvolvido com **Quarto** e publicado gratuitamente no **GitHub Pages**. É um exemplo do que posso criar para você ou sua organização!
-:::
-
-### O que posso desenvolver para você:
-
-::: {.grid}
-
-::: {.g-col-12 .g-col-md-6}
-#### 🌐 Sites Profissionais
-- **Portfólios pessoais** como este
-- Sites institucionais/corporativos
-- Landing pages
-- Blogs técnicos e documentação
-
-**Tecnologias:** Quarto, GitHub Pages  
-**Hospedagem:** Gratuita (GitHub) ou customizada
-:::
-
-::: {.g-col-12 .g-col-md-6}
-#### 📊 Dashboards & Aplicações
-- Dashboards interativos (Shiny/Streamlit)
-- Aplicações analíticas customizadas
-- Ferramentas de visualização de dados
-- Automações e sistemas
-
-**Tecnologias:** R Shiny, Streamlit, Python, R
-:::
-
-:::
-
-### 💰 Diferenciais
-
-::: {.grid}
-
-::: {.g-col-12 .g-col-md-3}
-**✅ Custo acessível**
-
-Hospedagem gratuita no GitHub Pages
-:::
-
-::: {.g-col-12 .g-col-md-3}
-**✅ Design profissional**
-
-Layout responsivo e moderno
-:::
-
-::: {.g-col-12 .g-col-md-3}
-**✅ Fácil manutenção**
-
-Você pode atualizar depois
-:::
-
-::: {.g-col-12 .g-col-md-3}
-**✅ SEO otimizado**
-
-Melhor visibilidade online
-:::
-
-:::
-
----
-
-### 📞 Interessado em criar seu site ou dashboard?
-
-[Solicitar Orçamento](../contato.html?assunto=site){.btn .btn-warning .btn-lg}
-
-*Atendo profissionais, pesquisadores, pequenas empresas e organizações.*
+Precisa de uma análise assim? [Fale comigo](../contato.html?assunto=consultoria){.btn .btn-success}
